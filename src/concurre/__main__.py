@@ -31,6 +31,7 @@ def main(argv: list[str] | None = None) -> None:
     c.add_argument("--fuente", action="append", choices=sorted(FUENTES))
     c.add_argument("--local", action="append", default=[], metavar="FUENTE|MES=RUTA")
     c.add_argument("--forzar", action="store_true")
+    c.add_argument("--tolerar", action="store_true", help="si no se puede descargar, avisa y sigue")
     c.add_argument("--resumen", type=Path)
     s.add_parser("transformar", help="modelos y pruebas de dbt")
     for n in ("traer", "publicar"):
@@ -84,7 +85,9 @@ def main(argv: list[str] | None = None) -> None:
     if a.orden == "cargar":
         from . import orquesta
 
-        rs = orquesta.cargar(_pares(a), locales=dict(x.split("=", 1) for x in a.local), forzar=a.forzar)
+        rs = orquesta.cargar(
+            _pares(a), locales=dict(x.split("=", 1) for x in a.local), forzar=a.forzar, tolerar=a.tolerar
+        )
         texto = json.dumps([r.dict() for r in rs], default=str, ensure_ascii=False, indent=1)
         print(texto)
         if a.resumen:

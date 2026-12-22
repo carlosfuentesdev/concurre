@@ -117,6 +117,9 @@ jobs:
       - uses: actions/setup-python@v7
         with: {python-version: "3.12", cache: pip, cache-dependency-path: pyproject.toml}
       - run: pip install -q -e ".[proceso,modelo,hf]"
+      # Las predicciones ya registradas no se tocan nunca, tampoco al rehacer la historia.
+      # Va antes que las tablas porque `traer` vacía la carpeta.
+      - run: python -m concurre traer "$ALMACEN" --solo predicciones
       - run: gh run download "${{ needs.plan.outputs.consolidado || github.run_id }}" -R "$GITHUB_REPOSITORY" -n consolidado -D .
       - run: python -m concurre ted --desde 2024-01
       - run: python -m concurre transformar

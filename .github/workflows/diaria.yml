@@ -29,8 +29,9 @@ jobs:
       - run: pip install -q -e ".[proceso,modelo,hf]"
       - run: python -m concurre traer "$ALMACEN"
       # Se relee el mes entero: si un día falla, el siguiente lo recupera sin hacer nada.
-      - run: python -m concurre cargar --resumen salida/resumen.json
-      - run: python -m concurre ted
+      - run: python -m concurre cargar --tolerar --resumen salida/resumen.json
+      # Solo es un contraste: si TED no responde, valen los avisos de ayer.
+      - run: python -m concurre ted || echo "::warning::TED no responde; se mantienen sus datos anteriores"
       - run: python -m concurre transformar
       - run: python -m concurre evaluar --si-falta
       - run: python -m concurre anotar --clase ${{ github.event_name == 'schedule' && 'programada' || 'manual' }}
