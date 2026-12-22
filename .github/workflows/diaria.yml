@@ -1,0 +1,89 @@
+name: Pasada diaria
+# Trae las tablas, relee el mes en curso, prueba, predice, publica y despliega. Si algo falla no se
+# publica nada: la web sigue con los datos del día anterior y se abre una incidencia.
+on:
+  schedule:
+    - cron: "23 5 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: almacen
+  cancel-in-progress: false
+env:
+  ALMACEN: ${{ vars.ALMACEN || format('releases:{0}', github.repository) }}
+  GH_TOKEN: ${{ github.token }}
+  HF_TOKEN: ${{ secrets.HF_TOKEN }}
+  CONCURRE_MEMORIA: 11GB
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    permissions: {contents: write}
+    outputs:
+      parada: ${{ steps.frescura.outputs.parada }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: "3.12", cache: pip, cache-dependency-path: pyproject.toml}
+      - run: pip install -q -e ".[proceso,modelo,hf]"
+      - run: python -m concurre traer "$ALMACEN"
+      # Se relee el mes entero: si un día falla, el siguiente lo recupera sin hacer nada.
+      - run: python -m concurre cargar --resumen salida/resumen.json
+      - run: python -m concurre ted
+      - run: python -m concurre transformar
+      - run: python -m concurre evaluar --si-falta
+      - run: python -m concurre anotar --clase ${{ github.event_name == 'schedule' && 'programada' || 'manual' }}
+      - run: python -m concurre demo
+      - run: python -m concurre compactar
+      - run: python -m concurre publicar "$ALMACEN" --mensaje "Pasada diaria $(date -u +%F)"
+      - id: frescura
+        name: ¿Sigue publicando la fuente?
+        run: |
+          python - <<'P' >> "$GITHUB_OUTPUT"
+          import json
+          from datetime import UTC, datetime
+          fs = json.load(open("lago/web/salud.json", encoding="utf-8"))["fuentes"]
+          dias = {f["fuente"]: (datetime.now(UTC) - datetime.fromisoformat(f["ultimo_dato"])).days for f in fs}
+          print("parada=" + ", ".join(f"{k} ({v} días)" for k, v in dias.items() if v >= 3))
+          P
+      - name: Resumen y bitácora
+        run: |
+          { echo '```json'; cat salida/resumen.json; tail -1 lago/ejecuciones/ejecuciones.jsonl; echo '```'; du -sh lago lago/*; } >> "$GITHUB_STEP_SUMMARY"
+          # GitHub apaga los flujos programados de los repos públicos tras 60 días sin actividad.
+          # La bitácora, en su propia rama, sirve de constancia y evita que eso pare la demo.
+          cp lago/ejecuciones/ejecuciones.jsonl /tmp/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch -q --depth 1 origin bitacora; then git checkout -q -f -B bitacora FETCH_HEAD; else git checkout -q --orphan bitacora && git rm -rqf .; fi
+          cp /tmp/ejecuciones.jsonl . && git add ejecuciones.jsonl
+          git commit -q -m "Pasada del $(date -u +%F)" && git push -q origin bitacora
+  web:
+    needs: datos
+    uses: ./.github/workflows/web.yml
+    permissions: {contents: read, pages: write, id-token: write}
+    secrets: inherit
+  avisos:
+    needs: [datos, web]
+    if: always()
+    runs-on: ubuntu-latest
+    permissions: {issues: write}
+    env:
+      GH_REPO: ${{ github.repository }}
+      EJECUCION: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      PARADA: ${{ needs.datos.outputs.parada }}
+      DATOS: ${{ needs.datos.result }}
+      WEB: ${{ needs.web.result }}
+    steps:
+      - name: Una incidencia por problema, que se cierra sola
+        run: |
+          aviso() { # título, hay problema (1/0), texto
+            n=$(gh issue list --state open --search "in:title \"$1\"" --json number -q '.[0].number // empty')
+            if [ "$2" = 1 ] && [ -z "$n" ]; then gh issue create --title "$1" --body "$3"; fi
+            if [ "$2" = 0 ] && [ -n "$n" ]; then gh issue close "$n" --comment "Resuelto en $EJECUCION"; fi
+          }
+          [ "$DATOS" = success ] && [ "$WEB" = success ] && mal=0 || mal=1
+          aviso "La pasada diaria ha fallado" "$mal" "La web sigue con los datos anteriores. Ejecución: $EJECUCION"
+          if [ "$DATOS" = success ]; then
+            aviso "Una fuente lleva días sin publicar" "$([ -n "$PARADA" ] && echo 1 || echo 0)" "Sin novedades: $PARADA. El proceso funciona; es la Plataforma la que no publica. Ejecución: $EJECUCION"
+          fi
