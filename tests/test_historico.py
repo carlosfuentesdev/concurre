@@ -1,4 +1,5 @@
 import pytest
+from deltalake import DeltaTable
 
 from concurre.carga import cargar_mes
 from concurre.historico import CLAVES, comparar, comprobar_completo, consolidar_duckdb, consolidar_spark, extraer
@@ -46,6 +47,19 @@ def test_no_consolida_si_falta_un_mes(extraido):
     with pytest.raises(RuntimeError, match="agregadas 2026-11"):
         comprobar_completo(extraido, ["2026-11", "2026-12"])
     comprobar_completo(extraido, ["2026-12"])
+
+
+def test_comparar_cuenta_lo_que_no_coincide(tmp_path, extraido):
+    a, b = tmp_path / "a", tmp_path / "b"
+    consolidar_duckdb(extraido, a)
+    consolidar_duckdb(extraido, b)
+    assert all(x["filas_distintas"] == 0 for x in comparar(a, b).values())
+    t = DeltaTable(str(b / "versiones"))
+    clave = t.to_pyarrow_table(columns=["id", "huella"]).slice(0, 2).to_pylist()
+    t.delete(f"id = '{clave[0]['id']}' and huella = '{clave[0]['huella']}'")
+    t.update({"titulo": "'otro'"}, predicate=f"id = '{clave[1]['id']}' and huella = '{clave[1]['huella']}'")
+    # Una fila que solo está en `a` y otra cambiada, que cuenta en las dos.
+    assert comparar(a, b)["versiones"]["filas_distintas"] == 3
 
 
 def test_toda_tabla_tiene_clave():

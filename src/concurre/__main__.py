@@ -57,7 +57,11 @@ def main(argv: list[str] | None = None) -> None:
     x.add_argument("entrada", type=Path)
     x.add_argument("desde", type=validar_mes)
     x.add_argument("hasta", type=validar_mes)
-    x.add_argument("--comparar", type=Path, help="consolida también con DuckDB en esta carpeta y compara")
+    x.add_argument("--motor", choices=("spark", "duckdb"), default="spark")
+    x.add_argument("--salida", type=Path, help="carpeta de las tablas; por defecto, la del lago")
+    x = s.add_parser("comparar", help="comprueba que dos consolidaciones tienen las mismas filas")
+    x.add_argument("a", type=Path)
+    x.add_argument("b", type=Path)
     a = p.parse_args(argv)
 
     if a.orden == "extraer":
@@ -125,13 +129,23 @@ def main(argv: list[str] | None = None) -> None:
     elif a.orden == "consolidar":
         from .historico import consolidar
 
-        texto = json.dumps(
-            consolidar(a.entrada, lago.raiz, meses(a.desde, a.hasta), a.comparar), ensure_ascii=False, indent=1
-        )
-        print(texto)
-        salida = carpeta_salida()
-        salida.mkdir(parents=True, exist_ok=True)
-        (salida / "historico.json").write_text(texto, encoding="utf-8")
+        r = consolidar(a.entrada, a.salida or lago.raiz, meses(a.desde, a.hasta), a.motor)
+        _guardar(f"historico-{a.motor}.json", r)
+    elif a.orden == "comparar":
+        from .historico import comparar
+
+        r = comparar(a.a, a.b)
+        _guardar("historico-comparacion.json", r)
+        if any(x["filas_distintas"] for x in r.values()):
+            raise SystemExit("las dos consolidaciones no coinciden")
+
+
+def _guardar(nombre: str, r: dict) -> None:
+    texto = json.dumps(r, ensure_ascii=False, indent=1)
+    print(texto)
+    salida = carpeta_salida()
+    salida.mkdir(parents=True, exist_ok=True)
+    (salida / nombre).write_text(texto, encoding="utf-8")
 
 
 if __name__ == "__main__":
