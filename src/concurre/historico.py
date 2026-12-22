@@ -9,7 +9,7 @@ resultado de la comparación está en docs/historico.md.
 
 from __future__ import annotations
 
-import json
+import tempfile
 import time
 from datetime import UTC, datetime
 from pathlib import Path
@@ -71,17 +71,33 @@ def _anotar_cargas(entrada: Path, lago: Path) -> None:
     write_deltalake(str(lago / "cargas"), t, mode="overwrite", writer_properties=_ZSTD)
 
 
+def _duckdb(memoria: str = "8GB") -> duckdb.DuckDBPyConnection:
+    c = duckdb.connect()
+    c.execute(f"set memory_limit = '{memoria}'; set temp_directory = '{Path(tempfile.gettempdir()).as_posix()}/duck'")
+    c.execute("set preserve_insertion_order = false; set TimeZone = 'UTC'")
+    return c
+
+
 def consolidar_duckdb(entrada: Path, lago: Path) -> dict[str, float]:
     tiempos = {}
-    with duckdb.connect() as c:
-        c.execute("set preserve_insertion_order = false; set TimeZone = 'UTC'")
+    with _duckdb() as c:
         for nombre, esquema in ESQUEMAS.items():
             t0 = time.monotonic()
             clave = ", ".join(CLAVES[nombre])
-            lector = c.execute(
-                f"""select * from read_parquet('{entrada.as_posix()}/{nombre}__*.parquet')
-                    qualify row_number() over (partition by {clave} order by fichero, visto) = 1"""
-            ).to_arrow_reader(200_000)
+            origen = (
+                f"read_parquet('{entrada.as_posix()}/{nombre}__*.parquet', filename = true, file_row_number = true)"
+            )
+            # Primero se elige la fila de cada clave, con pocas columnas; después se leen enteras solo esas.
+            c.execute(
+                f"""create or replace temp table elegidas as
+                    select unnest(arg_min({{'fich': filename, 'fila': file_row_number}},
+                                          {{'a': fichero, 'b': visto, 'c': file_row_number}}))
+                    from {origen} group by {clave}"""
+            )
+            lector = c.sql(
+                f"""select o.* exclude (filename, file_row_number) from {origen} o
+                    semi join elegidas e on o.filename = e.fich and o.file_row_number = e.fila"""
+            ).to_arrow_reader(100_000)
             write_deltalake(
                 str(lago / nombre),
                 pa.RecordBatchReader.from_batches(esquema, (b.cast(esquema) for b in lector)),
@@ -89,6 +105,7 @@ def consolidar_duckdb(entrada: Path, lago: Path) -> dict[str, float]:
                 writer_properties=_ZSTD,
             )
             tiempos[nombre] = round(time.monotonic() - t0, 1)
+            print(f"duckdb {nombre}: {tiempos[nombre]} s", flush=True)
     _anotar_cargas(entrada, lago)
     return tiempos
 
@@ -107,7 +124,7 @@ def sesion_spark():
         # delta-rs y DuckDB esperan microsegundos, no el INT96 antiguo.
         .config("spark.sql.parquet.outputTimestampType", "TIMESTAMP_MICROS")
         .config("spark.sql.parquet.compression.codec", "zstd")
-        .config("spark.driver.memory", "10g")
+        .config("spark.driver.memory", "9g")
         .config("spark.sql.shuffle.partitions", "32")
         .config("spark.ui.enabled", "false")
     )
@@ -133,12 +150,13 @@ def consolidar_spark(entrada: Path, lago: Path) -> dict[str, float]:
     try:
         for nombre in ESQUEMAS:
             t0 = time.monotonic()
-            w = Window.partitionBy(*CLAVES[nombre]).orderBy("fichero", "visto")
+            w = Window.partitionBy(*CLAVES[nombre]).orderBy("fichero", "visto", "_fila")
             (
                 spark.read.parquet(f"{entrada.resolve().as_posix()}/{nombre}__*.parquet")
+                .withColumn("_fila", F.col("_metadata.row_index"))
                 .withColumn("_n", F.row_number().over(w))
                 .where("_n = 1")
-                .drop("_n")
+                .drop("_n", "_fila")
                 # Un fichero por partición: son meses pequeños y luego se leen enteros.
                 .repartition("fuente", "mes")
                 .write.format("delta")
@@ -146,6 +164,7 @@ def consolidar_spark(entrada: Path, lago: Path) -> dict[str, float]:
                 .save((lago / nombre).resolve().as_posix())
             )
             tiempos[nombre] = round(time.monotonic() - t0, 1)
+            print(f"spark {nombre}: {tiempos[nombre]} s", flush=True)
     finally:
         spark.stop()
     _anotar_cargas(entrada, lago)
@@ -153,36 +172,49 @@ def consolidar_spark(entrada: Path, lago: Path) -> dict[str, float]:
 
 
 def comparar(a: Path, b: Path) -> dict[str, dict]:
-    """Mismas filas en las dos versiones, columna a columna."""
+    """¿Tienen las dos versiones las mismas filas?
+
+    De cada partición se compara el número de filas y la suma de sus huellas, que no depende del orden y no
+    obliga a tener las tablas en memoria. Solo donde no coinciden se cuentan las filas distintas.
+    """
     out = {}
-    with duckdb.connect() as c:
-        c.execute("set TimeZone = 'UTC'")
+    with _duckdb() as c:
         for nombre, esquema in ESQUEMAS.items():
             cols = ", ".join(f'"{x}"' for x in esquema.names)
+            resumen = {}
             for alias, lago in (("a", a), ("b", b)):
                 c.register(f"{nombre}_{alias}", DeltaTable(str(lago / nombre)).to_pyarrow_dataset())
-            na, nb = (c.execute(f"select count(*) from {nombre}_{x}").fetchall()[0][0] for x in "ab")
-            distintas = c.execute(
-                f"""select count(*) from (
-                    (select {cols} from {nombre}_a except all select {cols} from {nombre}_b)
-                    union all (select {cols} from {nombre}_b except all select {cols} from {nombre}_a))"""
-            ).fetchall()[0][0]
+                filas = c.execute(
+                    f"select fuente, mes, count(*), sum(hash({cols})::hugeint) from {nombre}_{alias} group by all"
+                ).fetchall()
+                resumen[alias] = {(f, m): (n, h) for f, m, n, h in filas}
+            distintas = 0
+            for k in resumen["a"].keys() | resumen["b"].keys():
+                if resumen["a"].get(k) == resumen["b"].get(k):
+                    continue
+                x, y = (
+                    f"""select {cols} from {nombre}_{z}
+                        where fuente is not distinct from $1 and mes is not distinct from $2"""
+                    for z in "ab"
+                )
+                distintas += c.execute(
+                    f"select count(*) from (({x} except all {y}) union all ({y} except all {x}))", list(k)
+                ).fetchall()[0][0]
+            na, nb = (sum(n for n, _ in resumen[z].values()) for z in "ab")
             out[nombre] = {"spark": na, "duckdb": nb, "filas_distintas": distintas}
+            print(nombre, out[nombre], flush=True)
     return out
 
 
-def consolidar(entrada: Path, lago: Path, meses: list[str], alternativa: Path | None = None) -> dict:
+def consolidar(entrada: Path, lago: Path, meses: list[str], motor: str) -> dict:
+    """Un motor por proceso: la máquina virtual de Spark no devuelve la memoria hasta que el proceso acaba."""
     comprobar_completo(entrada, meses)
     t0 = time.monotonic()
-    ts = consolidar_spark(entrada, lago)
-    r = {"spark": ts, "segundos_spark": round(time.monotonic() - t0, 1)}
-    r["bytes_entrada"] = sum(f.stat().st_size for f in entrada.glob("*.parquet"))
-    r["ficheros_entrada"] = sum(1 for _ in entrada.glob("versiones__*.parquet"))
-    if alternativa:
-        t0 = time.monotonic()
-        r["duckdb"] = consolidar_duckdb(entrada, alternativa)
-        r["segundos_duckdb"] = round(time.monotonic() - t0, 1)
-        r["comparacion"] = comparar(lago, alternativa)
-        if any(x["filas_distintas"] for x in r["comparacion"].values()):
-            raise RuntimeError(f"las dos consolidaciones no coinciden: {json.dumps(r['comparacion'])}")
-    return r
+    tablas = {"spark": consolidar_spark, "duckdb": consolidar_duckdb}[motor](entrada, lago)
+    return {
+        "motor": motor,
+        "segundos": round(time.monotonic() - t0, 1),
+        "por_tabla": tablas,
+        "meses": len(meses),
+        "bytes_entrada": sum(f.stat().st_size for f in entrada.glob("*.parquet")),
+    }

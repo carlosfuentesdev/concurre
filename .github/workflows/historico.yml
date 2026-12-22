@@ -1,11 +1,11 @@
 name: Carga histórica
-# Un trabajo por fuente y mes; al final, PySpark consolida y se compara con DuckDB.
+# Un trabajo por fuente y mes; luego PySpark consolida y se compara con DuckDB; al final se evalúa y se publica.
 on:
   workflow_dispatch:
     inputs:
       desde: {description: "Primer mes (AAAA-MM)", default: "2022-01"}
       hasta: {description: "Último mes (AAAA-MM)", required: true}
-      aprovechar: {description: "Ejecución anterior (id) de la que reutilizar los meses ya extraídos", default: ""}
+      aprovechar: {description: "Ejecuciones anteriores (ids separados por espacios) de las que reutilizar lo ya hecho", default: ""}
 permissions:
   contents: write
   actions: read
@@ -21,16 +21,21 @@ jobs:
     outputs:
       matriz: ${{ steps.m.outputs.matriz }}
       faltan: ${{ steps.m.outputs.faltan }}
+      consolidado: ${{ steps.m.outputs.consolidado }}
     steps:
       - uses: actions/checkout@v7
       - id: m
         env: {DESDE: "${{ inputs.desde }}", HASTA: "${{ inputs.hasta }}", ANTERIOR: "${{ inputs.aprovechar }}"}
         run: |
           : > hechos.txt
-          if [ -n "$ANTERIOR" ]; then
-            gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$ANTERIOR/artifacts?per_page=100" \
-              -q '.artifacts[] | select(.expired | not) | .name' > hechos.txt
-          fi
+          consolidado=
+          for id in $ANTERIOR; do
+            gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts?per_page=100" \
+              -q '.artifacts[] | select(.expired | not) | .name' > nombres.txt
+            cat nombres.txt >> hechos.txt
+            if grep -qx consolidado nombres.txt; then consolidado=$id; fi
+          done
+          echo "consolidado=$consolidado" >> "$GITHUB_OUTPUT"
           PYTHONPATH=src python3 - <<'P' >> "$GITHUB_OUTPUT"
           import json, os
           from concurre.fuentes import FUENTES, meses
@@ -42,7 +47,7 @@ jobs:
           P
   extraer:
     needs: plan
-    if: needs.plan.outputs.faltan != '0'
+    if: needs.plan.outputs.faltan != '0' && needs.plan.outputs.consolidado == ''
     runs-on: ubuntu-latest
     timeout-minutes: 180
     strategy:
@@ -65,7 +70,45 @@ jobs:
           compression-level: 0
   consolidar:
     needs: [plan, extraer]
-    if: ${{ !cancelled() && needs.plan.result == 'success' && contains(fromJson('["success", "skipped"]'), needs.extraer.result) }}
+    if: >-
+      ${{ !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.consolidado == ''
+      && contains(fromJson('["success", "skipped"]'), needs.extraer.result) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: "3.12", cache: pip, cache-dependency-path: pyproject.toml}
+      - uses: actions/setup-java@v5
+        with: {distribution: temurin, java-version: "21"}
+      - run: pip install -q -e ".[spark]"
+      - name: Reunir los meses extraídos
+        env: {ANTERIOR: "${{ inputs.aprovechar }}"}
+        run: |
+          mkdir -p extraido
+          for id in $ANTERIOR $GITHUB_RUN_ID; do
+            gh run download "$id" -R "$GITHUB_REPOSITORY" -p 'extraido-*' -D bajado || echo "nada en $id"
+            find bajado -name '*.parquet' -exec mv -t extraido {} + 2>/dev/null || true
+            rm -rf bajado
+          done
+          df -h / | tail -1; free -g | head -2; du -sh extraido; ls extraido | wc -l
+      - run: python -m concurre consolidar extraido ${{ inputs.desde }} ${{ inputs.hasta }} --motor spark
+        timeout-minutes: 40
+      - run: python -m concurre consolidar extraido ${{ inputs.desde }} ${{ inputs.hasta }} --motor duckdb --salida /tmp/duck
+        timeout-minutes: 30
+      - run: python -m concurre comparar lago /tmp/duck
+        timeout-minutes: 20
+      - run: |
+          { echo '```json'; cat salida/historico-*.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          du -sh lago lago/*
+          mkdir consolidado && mv lago salida consolidado/
+      - uses: actions/upload-artifact@v7
+        with: {name: consolidado, path: consolidado/, include-hidden-files: true, if-no-files-found: error, retention-days: 7}
+  publicar:
+    needs: [plan, consolidar]
+    if: >-
+      ${{ !cancelled() && needs.plan.result == 'success'
+      && (needs.consolidar.result == 'success' || needs.plan.outputs.consolidado != '') }}
     runs-on: ubuntu-latest
     timeout-minutes: 340
     concurrency: {group: almacen, cancel-in-progress: false}
@@ -73,35 +116,21 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with: {python-version: "3.12", cache: pip, cache-dependency-path: pyproject.toml}
-      - uses: actions/setup-java@v5
-        with: {distribution: temurin, java-version: "21"}
-      - run: pip install -q -e ".[proceso,modelo,spark,hf]"
-      - uses: actions/download-artifact@v8
-        with: {pattern: "extraido-*", path: extraido, merge-multiple: true}
-      - uses: actions/download-artifact@v8
-        if: inputs.aprovechar != ''
-        with:
-          pattern: "extraido-*"
-          path: extraido
-          merge-multiple: true
-          run-id: ${{ inputs.aprovechar }}
-          github-token: ${{ github.token }}
-      - run: df -h / | tail -1; du -sh extraido; ls extraido | wc -l
-      - run: python -m concurre consolidar extraido ${{ inputs.desde }} ${{ inputs.hasta }} --comparar /tmp/duck
-      - run: rm -rf extraido /tmp/duck; du -sh lago lago/*
+      - run: pip install -q -e ".[proceso,modelo,hf]"
+      - run: gh run download "${{ needs.plan.outputs.consolidado || github.run_id }}" -R "$GITHUB_REPOSITORY" -n consolidado -D .
       - run: python -m concurre ted --desde 2024-01
       - run: python -m concurre transformar
-        env: {CONCURRE_MEMORIA: 11GB}
+        env: {CONCURRE_MEMORIA: 9GB}
       - run: python -m concurre evaluar
       - run: python -m concurre anotar --clase manual
       - run: python -m concurre demo
       - run: python -m concurre publicar "$ALMACEN" --mensaje "Carga histórica ${{ inputs.desde }} a ${{ inputs.hasta }}"
-      - run: "{ echo '```json'; cat salida/historico.json; echo '```'; } >> $GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
         with: {name: modelos, path: salida/, retention-days: 7}
   web:
-    needs: consolidar
-    if: ${{ !cancelled() && needs.consolidar.result == 'success' }}
+    needs: publicar
+    if: ${{ !cancelled() && needs.publicar.result == 'success' }}
     uses: ./.github/workflows/web.yml
     permissions: {contents: read, pages: write, id-token: write}
     secrets: inherit
