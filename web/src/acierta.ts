@@ -37,7 +37,7 @@ export async function acierta(): Promise<Node[]> {
     h('section', {}, h('h2', {}, 'Todas las medidas'), h('div', { class: 'tabla', tabindex: 0, role: 'region', 'aria-label': 'Medidas' }, h('table', {}, h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, 'Medida'), h('th', { scope: 'col', class: 'num' }, 'Modelo'), h('th', { scope: 'col', class: 'num' }, 'Línea base'), h('th', { scope: 'col', class: 'ocultable' }, 'Qué significa'))),
       h('tbody', {}, ...filas.map((f) => h('tr', {}, h('th', { scope: 'row' }, f[0]), h('td', { class: 'num' }, f[1]), h('td', { class: 'num' }, f[2]), h('td', { class: 'ocultable nota' }, f[3]))))))),
     h('section', {}, h('h2', {}, 'Cuando dice 70 %, ¿pasa el 70 %?'), h('p', {}, 'Los lotes, en diez grupos del mismo tamaño según la probabilidad que les dio el modelo.'),
-      h('div', { class: 'tabla', tabindex: 0, role: 'region', 'aria-label': 'Calibración' }, h('table', {}, h('thead', {}, h('tr', {}, h('th', { scope: 'col', class: 'num' }, 'Previsto'), h('th', { scope: 'col' }, 'Lo que pasó'))),
+      h('div', { class: 'tabla calibracion', tabindex: 0, role: 'region', 'aria-label': 'Calibración' }, h('table', {}, h('thead', {}, h('tr', {}, h('th', { scope: 'col', class: 'num' }, 'Previsto'), h('th', { scope: 'col' }, 'Lo que pasó'))),
         h('tbody', {}, ...(t.modelo.calibracion ?? []).map((x) => h('tr', {}, h('th', { scope: 'row', class: 'num' }, pct(x.previsto)), h('td', {}, barra(x.real, 1, pct(x.real))))))))),
     h('section', {}, h('h2', {}, 'Registro a ciegas'),
       c && c.predicciones > 0

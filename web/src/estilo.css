@@ -89,6 +89,9 @@ th[aria-sort='ascending'] button::after { content: ' ↑'; }
 .barra i { display: block; height: 12px; background: var(--serie-1); border-radius: 0 4px 4px 0; min-width: 2px; }
 .barra span { text-align: right; font-variant-numeric: tabular-nums; }
 
+.calibracion { max-width: 40rem; }
+.calibracion th:first-child { width: 6rem; padding-right: 1.25rem; }
+
 .selector { display: inline-flex; border: 1px solid var(--linea); border-radius: 8px; overflow: hidden; width: fit-content; }
 .selector button { font: inherit; border: 0; background: transparent; color: var(--tinta-2); padding: 0.5rem 1rem; cursor: pointer; min-height: 44px; }
 .selector button[aria-pressed='true'] { background: var(--acento-fondo); color: var(--tinta); font-weight: 600; }

@@ -35,7 +35,7 @@ export async function mercado(): Promise<Node[]> {
   pinta()
   return [
     h('div', { class: 'intro' }, h('h1', {}, 'Dónde hay poca competencia'),
-      h('p', {}, `Lotes adjudicados o desiertos del ${fecha(m.desde)} al ${fecha(ultimo)}, sin contratos menores, negociados sin publicidad ni contratos derivados de un acuerdo marco.`)),
+      h('p', {}, `Lotes adjudicados o desiertos del ${fecha(m.desde)} al ${fecha(ultimo)}, en suministros, servicios y obras. No entran los contratos menores, los negociados sin publicidad ni los derivados de un acuerdo marco.`)),
     m.leido_desde && m.leido_desde > m.desde && h('p', { class: 'aviso' }, `Carga parcial: solo se han leído los expedientes con novedades desde el ${fecha(m.leido_desde)}. Las cifras cambiarán al cargar el histórico.`),
     cifras(['Con un solo licitador', pct(t.un_licitador, 1), 'de los lotes adjudicados'], ['Desiertos', pct(t.desierto, 1), 'nadie presentó una oferta válida'],
       ['Ofertas de media', decimal(t.ofertas_media), `la mediana es ${decimal(t.ofertas_mediana, 0)}`], ['De la publicación a la adjudicación', `${decimal(t.dias_mediana, 0)} días`, 'la mitad tarda más']),

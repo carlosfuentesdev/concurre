@@ -100,7 +100,7 @@ export async function abiertos(consulta: URLSearchParams): Promise<Node[]> {
   const provincias = usados((c) => c.nuts?.slice(0, 5), cod.territorios).filter(([v]) => v.length === 5)
   pinta()
   return [
-    h('div', { class: 'intro' }, titulo, h('p', {}, `Los concursos públicos que hoy admiten ofertas, ordenados por la probabilidad de que nadie se presente o solo lo haga una empresa. La media de la lista es del ${pct(media)}.`)),
+    h('div', { class: 'intro' }, titulo, h('p', {}, `Los concursos de suministros, servicios y obras que hoy admiten ofertas, ordenados por la probabilidad de que nadie se presente o solo lo haga una empresa. La media de la lista es del ${pct(media)}.`)),
     viejas.length > 0 && h('p', { class: 'aviso' }, `La Plataforma no publica novedades de ${viejas.length === sal.fuentes.length ? 'ninguna fuente' : viejas[0]!.fuente === 'perfiles' ? 'los perfiles del contratante' : 'las plataformas autonómicas'} desde el ${fecha(viejas[0]!.ultimo_dato, { day: 'numeric', month: 'long' })}. Faltan los concursos más recientes.`),
     h('form', { class: 'filtros', role: 'search', onsubmit: (e) => e.preventDefault() },
       campo('Buscar', h('input', { type: 'search', value: f.q, placeholder: 'limpieza, software, Soria…', oninput: cambia('q') })),
