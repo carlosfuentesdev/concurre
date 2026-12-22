@@ -37,7 +37,20 @@ def main(argv: list[str] | None = None) -> None:
         x.add_argument("almacen")
         x.add_argument("--mensaje", default="Carga")
     s.add_parser("compactar")
+    x = s.add_parser("extraer", help="un mes del histórico a Parquet")
+    x.add_argument("fuente", choices=sorted(FUENTES))
+    x.add_argument("mes", type=validar_mes)
+    x.add_argument("salida", type=Path)
+    x = s.add_parser("consolidar", help="el histórico extraído, a tablas Delta con PySpark")
+    x.add_argument("entrada", type=Path)
+    x.add_argument("--comparar", type=Path, help="consolida también con DuckDB en esta carpeta y compara")
     a = p.parse_args(argv)
+
+    if a.orden == "extraer":
+        from .historico import extraer
+
+        print(json.dumps(extraer(a.fuente, a.mes, a.salida), default=str, ensure_ascii=False))
+        return
 
     from . import orquesta
     from .tablas import Lago
@@ -58,6 +71,14 @@ def main(argv: list[str] | None = None) -> None:
         almacen.abrir(a.almacen).publicar(lago.raiz, a.mensaje)
     elif a.orden == "compactar":
         lago.compactar()
+    elif a.orden == "consolidar":
+        from .historico import consolidar
+
+        texto = json.dumps(consolidar(a.entrada, lago.raiz, a.comparar), ensure_ascii=False, indent=1)
+        print(texto)
+        salida = orquesta.carpeta_salida()
+        salida.mkdir(parents=True, exist_ok=True)
+        (salida / "historico.json").write_text(texto, encoding="utf-8")
 
 
 if __name__ == "__main__":

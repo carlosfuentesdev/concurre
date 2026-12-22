@@ -24,6 +24,18 @@ jobs:
       - run: ruff check .
       - run: ruff format --check .
       - run: pytest
+  spark:
+    name: PySpark y DuckDB dejan las mismas tablas
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: "3.12", cache: pip, cache-dependency-path: pyproject.toml}
+      - uses: actions/setup-java@v5
+        with: {distribution: temurin, java-version: "21"}
+      - run: pip install -q -e ".[dev,spark]"
+      - run: pytest tests/test_historico.py -rs
   gitleaks:
     name: Secretos en todo el historial
     runs-on: ubuntu-latest
