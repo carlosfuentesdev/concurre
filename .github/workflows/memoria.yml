@@ -1,0 +1,31 @@
+name: Memoria en PDF
+# Se genera en una rama y llega a main por PR. Nunca escribe en main.
+on:
+  push:
+    branches-ignore: [main]
+    paths: [docs/memoria/memoria.md]
+permissions:
+  contents: write
+jobs:
+  pdf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          if grep -n '{{' docs/memoria/memoria.md; then echo "::error::Quedan cifras sin rellenar"; exit 1; fi
+          docker run --rm -v "$PWD:/data" -u "$(id -u):$(id -g)" pandoc/extra:3.14 \
+            docs/memoria/memoria.md -o docs/memoria/memoria.pdf \
+            --pdf-engine=xelatex --toc --number-sections \
+            -V geometry:margin=2.2cm -V fontsize=10pt -V colorlinks=true \
+            -V linkcolor=blue -V urlcolor=blue -V lang=es
+          ls -l docs/memoria/memoria.pdf
+      - uses: actions/upload-artifact@v7
+        with: {name: memoria, path: docs/memoria/memoria.pdf}
+      - run: |
+          git config user.name "Carlos Fuentes"
+          git config user.email "154467729+carlosfuentesdev@users.noreply.github.com"
+          git add docs/memoria/memoria.pdf
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -q -m "Memoria en PDF"
+          git push -q origin "HEAD:${{ github.ref_name }}"
