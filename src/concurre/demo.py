@@ -267,7 +267,10 @@ def exportar(bd: Path, salida: Path, *, dbt_target: Path | None = None, predicci
     (salida / "historias").mkdir(parents=True)
     pred = prediccion or {}
     lista = abiertos(pred["abiertos"], pred["columna"]) if pred else []
-    with duckdb.connect(str(bd), read_only=True) as c:
+    with duckdb.connect() as c:
+        # La base del proceso, solo de lectura; el fichero para el navegador se adjunta aparte.
+        c.execute(f"attach '{bd.as_posix()}' as proceso (read_only)")
+        c.execute("use proceso")
         c.execute("set TimeZone = 'UTC'")
         trozos, destacadas = historias(c, [e["id"] for e in lista])
         ficheros: dict = {
