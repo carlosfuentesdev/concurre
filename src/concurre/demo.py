@@ -81,8 +81,9 @@ def mercado(c) -> dict:
         "meses": filas(
             c,
             f"""select strftime(adjudicado, '%Y-%m') as mes, {_MEDIDAS} {_BASE} and adjudicado < ?
-                and adjudicado >= date '2022-01-01' group by all having count(*) >= {MIN_LOTES} order by mes""",
+                and adjudicado >= ? group by all having count(*) >= {MIN_LOTES} order by mes""",
             hasta,
+            leido_desde,
         ),
     }
 

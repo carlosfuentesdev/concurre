@@ -35,7 +35,7 @@ export const mes = (m: string) => fecha(`${m}-15`, { month: 'short', year: 'nume
 /** «Servicios a empresas: legislación, mercadotecnia…» → «Servicios a empresas». */
 export function sectorCorto(nombre: string): string {
   const corto = nombre.split(/[:;(]/)[0]!.trim()
-  return corto.length <= 62 ? corto : `${corto.slice(0, corto.lastIndexOf(' ', 58))}…`
+  return corto.length <= 62 ? corto : `${corto.slice(0, corto.lastIndexOf(' ', 58)).replace(/(,|\s+(y|e|de))+$/, '')}…`
 }
 
 const cache = new Map<string, Promise<unknown>>()

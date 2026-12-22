@@ -68,7 +68,7 @@ section { margin-top: 3rem; display: grid; gap: 1rem; }
 .aviso { background: var(--panel); border-left: 4px solid var(--serie-2); padding: 0.8rem 1rem; border-radius: 0 6px 6px 0; }
 .pie { border-top: 1px solid var(--linea); padding: 2rem clamp(1rem, 4vw, 3rem) 3rem; display: grid; gap: 0.5rem; font-size: 0.9rem; color: var(--tinta-2); }
 
-.cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: 1.5rem 2rem; margin: 0; }
+.cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); gap: 1.5rem 2rem; margin: 0; }
 .cifras > div { border-top: 2px solid var(--marca); padding-top: 0.6rem; }
 .cifras dt { font-size: 0.92rem; color: var(--tinta-2); }
 .cifras dd { margin: 0; font-size: 1.9rem; font-weight: 660; line-height: 1.2; }

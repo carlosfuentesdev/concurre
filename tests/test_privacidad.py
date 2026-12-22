@@ -26,7 +26,7 @@ def test_clase_de_nif(nif, clase):
 def test_solo_se_guarda_la_identidad_de_personas_juridicas():
     assert identidad("A46063814", "TRANSTEL,S.A.") == ("juridica", "A46063814", "TRANSTEL,S.A.")
     # Las comunidades de bienes y sociedades civiles suelen llamarse como sus socios.
-    assert identidad("E71476626", "Persona Uno Y Persona Dos") == ("juridica", None, None)
+    assert identidad("E00000000", "Persona Uno Y Persona Dos") == ("juridica", None, None)
     assert identidad("12345678Z", "Persona De Prueba") == ("fisica", None, None)
     assert identidad("DE123456789", "Hans Beispiel") == ("sin_identificar", None, None)
 
