@@ -37,6 +37,9 @@ def main(argv: list[str] | None = None) -> None:
         x.add_argument("almacen")
         x.add_argument("--mensaje", default="Carga")
     s.add_parser("compactar")
+    x = s.add_parser("ted", help="anuncios de adjudicación del diario europeo, para contrastar")
+    x.add_argument("--desde")
+    x.add_argument("--hasta", default=f"{datetime.now(UTC):%Y-%m}")
     x = s.add_parser("extraer", help="un mes del histórico a Parquet")
     x.add_argument("fuente", choices=sorted(FUENTES))
     x.add_argument("mes", type=validar_mes)
@@ -65,6 +68,11 @@ def main(argv: list[str] | None = None) -> None:
             a.resumen.write_text(texto, encoding="utf-8")
     elif a.orden == "transformar":
         orquesta.transformar()
+    elif a.orden == "ted":
+        from . import ted
+
+        hoy = datetime.now(UTC).date()
+        ted.cargar(lago, meses(a.desde or mes_anterior(hoy), a.hasta))
     elif a.orden == "traer":
         print("traído" if almacen.abrir(a.almacen).traer(lago.raiz) else "almacén vacío")
     elif a.orden == "publicar":

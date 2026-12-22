@@ -1,0 +1,6 @@
+version: 2
+models:
+  - name: contraste_ted
+    columns:
+      - {name: lote_id, data_tests: [not_null]}
+      - {name: coincide, data_tests: [not_null]}
