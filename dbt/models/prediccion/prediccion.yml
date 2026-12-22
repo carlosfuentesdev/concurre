@@ -1,0 +1,48 @@
+version: 2
+models:
+  - name: lotes_conocidos
+    columns:
+      - {name: lote_id, data_tests: [unique, not_null]}
+      - {name: conocido, data_tests: [not_null]}
+      - {name: poca, data_tests: [not_null]}
+  - name: fct_lote_variables
+    description: Variables de cada lote con lo que se sabía al publicarse.
+    columns:
+      - {name: lote_id, data_tests: [unique, not_null]}
+      - {name: publicado, data_tests: [not_null]}
+      - name: origen_variables
+        data_tests: [{accepted_values: {arguments: {values: [en_plazo, en_evaluacion, ya_resuelto]}}}]
+unit_tests:
+  - name: el_historial_solo_mira_atras
+    description: Lo conocido en marzo no puede describir un lote publicado en marzo, y sí uno de abril.
+    model: fct_lote_variables
+    given:
+      - input: ref('plata_versiones')
+        format: sql
+        rows: |
+          select id as expediente_id, 'perfiles' as fuente, 'PUB' as estado, 1 as n_version, 'o' as organo_id, d as primera_publicacion,
+            d::timestamptz as actualizado, '45000000' as cpv, 'ES300' as nuts, 100.0 as presupuesto,
+            120.0 as valor_estimado, 0 as n_lotes, '3' as tipo, '1' as procedimiento, '1' as urgencia,
+            '0' as sistema, '1' as presentacion, false as sobre_umbral_ue, false as fondos_ue,
+            false as prorroga, false as exige_clasificacion, 1 as n_criterios, 100.0 as peso_precio,
+            12.0 as duracion, 'MON' as duracion_unidad, (d + 20)::timestamptz as fin_presentacion
+          from (values ('marzo', date '2026-03-20'), ('abril', date '2026-04-01')) as t(id, d)
+      - input: ref('plata_lotes')
+        format: sql
+        rows: |
+          select ''::varchar as expediente_id, 1 as n_version, ''::varchar as lote, ''::varchar as cpv,
+            ''::varchar as nuts, 0.0 as presupuesto where false
+      - input: ref('fct_adjudicacion')
+        format: sql
+        rows: select ''::varchar as expediente_id, ''::varchar as lote where false
+      - input: ref('lotes_conocidos')
+        format: sql
+        rows: |
+          select 'x|unico' as lote_id, 'o' as organo_id, '45' as cpv2, '4500' as cpv4, 1 as poca,
+            1.0 as ofertas_acotadas, 'A46063814' as adjudicatario_nif, timestamptz '2026-03-02' as conocido,
+            date '2026-03-01' as mes_conocido, 1.0 as peso
+    expect:
+      format: sql
+      rows: |
+        select 'marzo|unico' as lote_id, null::double as n_organo, null::double as poca_todo, 20 as dias_plazo
+        union all select 'abril|unico', 1.0, 1.0, 20
