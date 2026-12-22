@@ -1,0 +1,2109 @@
+{
+ "metodo": "p_modelo",
+ "version": "2026-12",
+ "concursos": [
+  {
+   "id": "perfiles-21008732",
+   "expediente": "1959/2026",
+   "titulo": "Aluguer local número 4 de Sargadelos",
+   "organo": "Alcaldía del Ayuntamiento de Cervo",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=sPvN4WuiDSmopEMYCmrbmw%3D%3D",
+   "sector": "70",
+   "nuts": "ES112",
+   "tramite": "1",
+   "importe": 4704.36,
+   "fin": "2026-12-28T22:59:00+00:00",
+   "p": 0.913,
+   "motivos": [
+    [
+     "sector",
+     1.36
+    ],
+    [
+     "tramite",
+     0.49
+    ],
+    [
+     "organo",
+     0.37
+    ]
+   ],
+   "organo_n": null,
+   "organo_poca": null,
+   "sector_n": null,
+   "sector_poca": null,
+   "principal": null,
+   "empresas": null,
+   "plazo": 33.0,
+   "n_lotes": 0,
+   "lotes": []
+  },
+  {
+   "id": "perfiles-21009237",
+   "expediente": "2220/2026",
+   "titulo": "Enajenación de dos parcelas del P-8: 5147711PD9054N0001AY Y 5147712PD9054N0001BY",
+   "organo": "ALCALDÍA DEL AYUNTAMIENTO DE TALAVERA LA REAL",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=%2BSZyuSvfG3j5Rey58Yagpg%3D%3D",
+   "sector": "70",
+   "nuts": "ES431",
+   "tramite": "1",
+   "importe": 55620.9,
+   "fin": "2026-12-29T22:59:00+00:00",
+   "p": 0.913,
+   "motivos": [
+    [
+     "sector",
+     1.41
+    ],
+    [
+     "tramite",
+     0.58
+    ],
+    [
+     "organo",
+     0.36
+    ]
+   ],
+   "organo_n": null,
+   "organo_poca": null,
+   "sector_n": null,
+   "sector_poca": null,
+   "principal": null,
+   "empresas": null,
+   "plazo": 34.0,
+   "n_lotes": 0,
+   "lotes": []
+  },
+  {
+   "id": "perfiles-20957597",
+   "expediente": "268/2026",
+   "titulo": "Enajenación Onerosa de Bienes Patrimoniales por subasta.",
+   "organo": "Alcaldía del Ayuntamiento de Talayuela",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=dsbHFX3D6tz%2Fa9DgO%2BoYKQ%3D%3D",
+   "sector": "70",
+   "nuts": "ES432",
+   "tramite": "1",
+   "importe": 177521.08,
+   "fin": "2026-12-29T22:59:00+00:00",
+   "p": 0.912,
+   "motivos": [
+    [
+     "sector",
+     1.33
+    ],
+    [
+     "importe",
+     0.39
+    ],
+    [
+     "tramite",
+     0.35
+    ]
+   ],
+   "organo_n": null,
+   "organo_poca": null,
+   "sector_n": null,
+   "sector_poca": null,
+   "principal": null,
+   "empresas": null,
+   "plazo": 32.0,
+   "n_lotes": 16,
+   "lotes": [
+    [
+     "2",
+     "Lote 2 Finca Registral: 9544",
+     7699.79,
+     0.923
+    ],
+    [
+     "3",
+     "Lote 3 Finca Registral: 9545",
+     8552.78,
+     0.914
+    ],
+    [
+     "12",
+     "Lote 12 Finca Registral: 9554",
+     11652.5,
+     0.912
+    ],
+    [
+     "14",
+     "Lote 14 Finca Registral:9556",
+     13194.2,
+     0.912
+    ],
+    [
+     "13",
+     "Lote 13 Finca Registral: 9555",
+     12422.26,
+     0.912
+    ]
+   ]
+  },
+  {
+   "id": "perfiles-21027470",
+   "expediente": "216/26/PAT",
+   "titulo": "Adquisición de un local en el municipio de Utiel para oficina comarcal de asistencia a municipios",
+   "organo": "Presidencia de la Diputación Provincial de Valencia",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=bT7Ba9aYdnG7JOCXkOhcDg%3D%3D",
+   "sector": "70",
+   "nuts": "ES523",
+   "tramite": "1",
+   "importe": 136961.25,
+   "fin": "2027-01-04T12:00:00+00:00",
+   "p": 0.91,
+   "motivos": [
+    [
+     "sector",
+     1.43
+    ],
+    [
+     "tramite",
+     0.57
+    ],
+    [
+     "organo",
+     0.33
+    ]
+   ],
+   "organo_n": null,
+   "organo_poca": null,
+   "sector_n": null,
+   "sector_poca": null,
+   "principal": null,
+   "empresas": null,
+   "plazo": 35.0,
+   "n_lotes": 0,
+   "lotes": []
+  },
+  {
+   "id": "perfiles-21018102",
+   "expediente": "BR20260029",
+   "titulo": "Alleamento de catro parcelas municipais.",
+   "organo": "Alcaldía del Ayuntamiento de Brión",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=IkGciHLlwoUwYTJJ03sHog%3D%3D",
+   "sector": "70",
+   "nuts": "ES111",
+   "tramite": "1",
+   "importe": 208581.8,
+   "fin": "2027-01-11T22:59:00+00:00",
+   "p": 0.909,
+   "motivos": [
+    [
+     "sector",
+     1.25
+    ],
+    [
+     "tramite",
+     0.61
+    ],
+    [
+     "organo",
+     0.38
+    ]
+   ],
+   "organo_n": null,
+   "organo_poca": null,
+   "sector_n": null,
+   "sector_poca": null,
+   "principal": null,
+   "empresas": null,
+   "plazo": 45.0,
+   "n_lotes": 2,
+   "lotes": [
+    [
+     "1",
+     "Parcelas 1 e 2.",
+     104290.9,
+     0.909
+    ],
+    [
+     "2",
+     "Parcelas 3 e 4.",
+     104290.9,
+     0.909
+    ]
+   ]
+  },
+  {
+   "id": "perfiles-21008960",
+   "expediente": "789/2026",
+   "titulo": "Es el objeto del contrato adjudicar el contrato de arrendamiento de la nave nº 2, integrante del vivero de empresas, bien patrimonial del Ayuntamiento de Guarromán, situado en el Polígono Industrial los Llanos",
+   "organo": "Alcaldía del Ayuntamiento de Guarromán",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=WSAZiRxNFgqP66GS%2BONYvQ%3D%3D",
+   "sector": "70",
+   "nuts": "ES616",
+   "tramite": "1",
+   "importe": 3804.95,
+   "fin": "2026-12-28T18:00:00+00:00",
+   "p": 0.904,
+   "motivos": [
+    [
+     "sector",
+     1.31
+    ],
+    [
+     "requisitos",
+     0.36
+    ],
+    [
+     "organo",
+     0.33
+    ]
+   ],
+   "organo_n": null,
+   "organo_poca": null,
+   "sector_n": null,
+   "sector_poca": null,
+   "principal": null,
+   "empresas": null,
+   "plazo": 33.0,
+   "n_lotes": 0,
+   "lotes": []
+  },
+  {
+   "id": "perfiles-21009059",
+   "expediente": "174/2026",
+   "titulo": "Constituye el objeto del presente procedimiento la adjudicación, mediante concurso, del arrendamiento de dos viviendas municipales integradas en el edificio de propiedad del Ayuntamiento de Uncastillo sito en la calle…",
+   "organo": "Alcalde del Ayuntamiento de Uncastillo",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Th9CQuAiw2XLIx6q1oPaMg%3D%3D",
+   "sector": "70",
+   "nuts": "ES243",
+   "tramite": "999",
+   "importe": 30000.0,
+   "fin": "2026-12-28T13:00:00+00:00",
+   "p": 0.901,
+   "motivos": [
+    [
+     "sector",
+     1.2
+    ],
+    [
+     "tramite",
+     0.61
+    ],
+    [
+     "organo",
+     0.37
+    ]
+   ],
+   "organo_n": null,
+   "organo_poca": null,
+   "sector_n": null,
+   "sector_poca": null,
+   "principal": null,
+   "empresas": null,
+   "plazo": 33.0,
+   "n_lotes": 2,
+   "lotes": [
+    [
+     "1",
+     "Lote 1: Vivienda situada en la primera planta izquierda, sin amueblar, únicamente baño y cocina completos.",
+     10800.0,
+     0.906
+    ],
+    [
+     "2",
+     "Lote 2: Vivienda situada en la segunda planta, amueblada",
+     19200.0,
+     0.897
+    ]
+   ]
+  },
+  {
+   "id": "perfiles-21009082",
+   "expediente": "AC-PAT-010-26",
+   "titulo": "Constitución de un derecho de superficie sobre parcela aeroportuaria de 7.200 m² en el Aeropuerto de Castellón para la construcción y explotación de un hangar de mantenimiento aeronáutico (MRO) e instalaciones…",
+   "organo": "Consejo de Administración del Aeropuerto de Castellón S.L.",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=QxdK%2FsYO2qTi0Kd8%2Brcp6w%3D%3D",
+   "sector": "70",
+   "nuts": "ES522",
+   "tramite": "1",
+   "importe": null,
+   "fin": "2026-12-28T11:00:00+00:00",
+   "p": 0.897,
+   "motivos": [
+    [
+     "sector",
+     1.57
+    ],
+    [
+     "tramite",
+     0.56
+    ],
+    [
+     "organo",
+     0.36
+    ]
+   ],
+   "organo_n": null,
+   "organo_poca": null,
+   "sector_n": null,
+   "sector_poca": null,
+   "principal": null,
+   "empresas": null,
+   "plazo": 34.0,
+   "n_lotes": 0,
+   "lotes": []
+  },
+  {
+   "id": "perfiles-21026960",
+   "expediente": "2025/1324",
+   "titulo": "Adquisición onerosa del pleno dominio de un terreno situado en la Vila de Muro para la futura implantación de un aparcamiento público",
+   "organo": "Junta de Gobierno Local del Ayuntamiento de Muro",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Uu0kAeo8OtuOUi78BmzhOQ%3D%3D",
+   "sector": "70",
+   "nuts": "ES53",
+   "tramite": "1",
+   "importe": 140000.0,
+   "fin": "2027-01-05T13:00:00+00:00",
+   "p": 0.897,
+   "motivos": [
+    [
+     "sector",
+     1.33
+    ],
+    [
+     "tramite",
+     0.49
+    ],
+    [
+     "organo",
+     0.43
+    ]
+   ],
+   "organo_n": null,
+   "organo_poca": null,
+   "sector_n": null,
+   "sector_poca": null,
+   "principal": null,
+   "empresas": null,
+   "plazo": 36.0,
+   "n_lotes": 0,
+   "lotes": []
+  },
+  {
+   "id": "agregadas-20987085",
+   "expediente": "DTEC-PATRIM-0004-2026-SF",
+   "titulo": "a. Tipo: Oferta Pública. b. Descripción: Enajenación de parcelas finalistas de uso residencial e industrial propiedad de Planifica Madrid. Proyectos y Obras, M.P., S.A. c. División por lotes y número: SI. Ver apartado 1…",
+   "organo": "Planifica Madrid, Proyectos y Obras, S.A.",
+   "enlace": "https://contratos-publicos.comunidad.madrid/contrato-publico/planifica-madrid-proyectos-obras-mp-sa-dtec-patrim-0004-2026-sf-oferta-publica",
+   "sector": "70",
+   "nuts": "ES300",
+   "tramite": "999",
+   "importe": 4581457.21,
+   "fin": "2027-01-08T22:59:00+00:00",
+   "p": 0.895,
+   "motivos": [
+    [
+     "sector",
+     1.59
+    ],
+    [
+     "tramite",
+     0.54
+    ],
+    [
+     "organo",
+     0.38
+    ]
+   ],
+   "organo_n": null,
+   "organo_poca": null,
+   "sector_n": null,
+   "sector_poca": null,
+   "principal": null,
+   "empresas": null,
+   "plazo": 46.0,
+   "n_lotes": 3,
+   "lotes": [
+    [
+     "2",
+     "Lote 2. Torrejón de Ardoz/Soto del Henares. Residencial Libre Unifamiliar. Parcela U-38-1a",
+     null,
+     0.895
+    ],
+    [
+     "3",
+     "Lote 3. Torrejón de Ardoz/Soto del Henares. Residencial Libre Unifamiliar.&nbsp;Parcela U-32-2",
+     null,
+     0.895
+    ],
+    [
+     "1",
+     "Lote 1. MECO. Suelo Industrial SAU-13",
+     null,
+     0.895
+    ]
+   ]
+  },
+  {
+   "id": "perfiles-21008825",
+   "expediente": "1885/2026",
+   "titulo": "Arrendamentodo Club Deportivo Río Covo",
+   "organo": "Alcaldía del Ayuntamiento de Cervo",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=2TowJqSNzIXua%2Fi14w%2FPLA%3D%3D",
+   "sector": "70",
+   "nuts": "ES112",
+   "tramite": "1",
+   "importe": 16046.38,
+   "fin": "2026-12-28T22:59:00+00:00",
+   "p": 0.892,
+   "motivos": [
+    [
+     "sector",
+     1.33
+    ],
+    [
+     "tramite",
+     0.57
+    ],
+    [
+     "organo",
+     0.43
+    ]
+   ],
+   "organo_n": null,
+   "organo_poca": null,
+   "sector_n": null,
+   "sector_poca": null,
+   "principal": null,
+   "empresas": null,
+   "plazo": 33.0,
+   "n_lotes": 0,
+   "lotes": []
+  },
+  {
+   "id": "agregadas-21011553",
+   "expediente": "PAT.ALI2026000004",
+   "titulo": "Procediment d'alienació de la parcel·la industrial núm. 16B de titularitat municipal situada dins l'àmbit del Pla parcial Plana del Pont Nou, de Manresa, per mitjà de concurs públic.",
+   "organo": "Ajuntament de Manresa",
+   "enlace": "https://contractaciopublica.cat/ca/detall-publicacio/49f55cc1-1431-41e0-9d03-031c29047f45/300950438",
+   "sector": "70",
+   "nuts": "ES511",
+   "tramite": "1",
+   "importe": 1852284.27,
+   "fin": "2026-12-28T13:00:00+00:00",
+   "p": 0.883,
+   "motivos": [
+    [
+     "sector",
+     1.45
+    ],
+    [
+     "organo",
+     0.48
+    ],
+    [
+     "tramite",
+     0.41
+    ]
+   ],
+   "organo_n": null,
+   "organo_poca": null,
+   "sector_n": null,
+   "sector_poca": null,
+   "principal": null,
+   "empresas": null,
+   "plazo": 32.0,
+   "n_lotes": 0,
+   "lotes": []
+  },
+  {
+   "id": "perfiles-21009181",
+   "expediente": "MM/2026/201",
+   "titulo": "Servicios de la Especialidad Médica, Hospitalaria y Ambulatoria de Neurocirugía, Neumología, Dermatología, Podología, Unidad del Dolor, Cirugía Torácica, Cirugía General, Cirugía Maxilofacial, Urología, Anatomía…",
+   "organo": "Dirección General de Mutua Montañesa",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=mBI6mQCUuSFVq4S9zvaQpQ%3D%3D",
+   "sector": "85",
+   "nuts": "ES130",
+   "tramite": "1",
+   "importe": 276210.84,
+   "fin": "2026-12-31T17:00:00+00:00",
+   "p": 0.881,
+   "motivos": [
+    [
+     "sector",
+     0.61
+    ],
+    [
+     "organo",
+     0.36
+    ],
+    [
+     "lugar",
+     0.36
+    ]
+   ],
+   "organo_n": null,
+   "organo_poca": null,
+   "sector_n": null,
+   "sector_poca": null,
+   "principal": null,
+   "empresas": null,
+   "plazo": 36.0,
+   "n_lotes": 12,
+   "lotes": [
+    [
+     "4",
+     "Servicios de la especialidad médica, hospitalaria y ambulatoria de Podología",
+     559.44,
+     0.905
+    ],
+    [
+     "6",
+     "Servicios de la especialidad médica, hospitalaria y ambulatoria de Cirugía Torácica",
+     6525.24,
+     0.9
+    ],
+    [
+     "5",
+     "Servicios de la especialidad médica, hospitalaria y ambulatoria de Unidad del Dolor",
+     7349.7,
+     0.899
+    ],
+    [
+     "9",
+     "Servicios de la especialidad médica, hospitalaria y ambulatoria de Urología",
+     5175.0,
+     0.896
+    ],
+    [
+     "10",
+     "Servicios de la especialidad médica, hospitalaria y ambulatoria de Anatomía Patológica",
+     8593.2,
+     0.887
+    ]
+   ]
+  },
+  {
+   "id": "agregadas-21030659",
+   "expediente": "A/SUM-045724/2026",
+   "titulo": "Suministro de Equipos de Ablación \"Single Shot\" para Fibrilación Auricular para el Hospital Universitario de Getafe.",
+   "organo": "Hospital Universitario de Getafe",
+   "enlace": "https://contratos-publicos.comunidad.madrid/contrato-publico/suministro-equipos-ablacion-single-shot-fibrilacion-auricular-hospital",
+   "sector": "33",
+   "nuts": "ES300",
+   "tramite": "1",
+   "importe": 450000.0,
+   "fin": "2027-01-07T22:59:00+00:00",
+   "p": 0.88,
+   "motivos": [
+    [
+     "sector",
+     0.88
+    ],
+    [
+     "organo",
+     0.38
+    ],
+    [
+     "requisitos",
+     0.22
+    ]
+   ],
+   "organo_n": 3.0,
+   "organo_poca": 0.0,
+   "sector_n": 4.0,
+   "sector_poca": 1.24,
+   "principal": 0.33,
+   "empresas": 4.0,
+   "plazo": 42.0,
+   "n_lotes": 1,
+   "lotes": [
+    [
+     "1",
+     "sistema de ablación por campo pulsado con catéter integrado con sensor de localización (navegación no fluroscópica)",
+     null,
+     0.88
+    ]
+   ]
+  },
+  {
+   "id": "perfiles-21027137",
+   "expediente": "4890/2026",
+   "titulo": "Adjudicación del contrato de aprovechamiento forestal de 10.000 quintales métricos de pinocha de pino canario, a extraer del monte público FUENTE SANTA, IFERFE Y MONTE FRIO, correspondiente al Plan Anual de…",
+   "organo": "Junta de Gobierno local del Ayuntamiento de la Villa y Puerto de Garachico",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=G3L9xpxvsBkkJPJS%2BPS9vg%3D%3D",
+   "sector": "77",
+   "nuts": "ES709",
+   "tramite": "1",
+   "importe": 3000.0,
+   "fin": "2026-12-22T22:59:00+00:00",
+   "p": 0.858,
+   "motivos": [
+    [
+     "tramite",
+     1.04
+    ],
+    [
+     "importe",
+     0.44
+    ],
+    [
+     "organo",
+     0.34
+    ]
+   ],
+   "organo_n": null,
+   "organo_poca": null,
+   "sector_n": null,
+   "sector_poca": null,
+   "principal": null,
+   "empresas": null,
+   "plazo": 22.0,
+   "n_lotes": 0,
+   "lotes": []
+  },
+  {
+   "id": "perfiles-20958238",
+   "expediente": "202600000203",
+   "titulo": "Suministro de repuestos para el Programa de Vigilancia Atmosférica Global del Centro de Investigación Atmosférica de Izaña",
+   "organo": "Presidencia de la Agencia Estatal de Meteorología",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=43B9GCFjCK036J9Lctlsuw%3D%3D",
+   "sector": "38",
+   "nuts": "ES300",
+   "tramite": "1",
+   "importe": 258008.1,
+   "fin": "2026-12-22T22:59:00+00:00",
+   "p": 0.801,
+   "motivos": [
+    [
+     "sector",
+     0.86
+    ],
+    [
+     "organo",
+     0.35
+    ],
+    [
+     "importe",
+     0.29
+    ]
+   ],
+   "organo_n": null,
+   "organo_poca": null,
+   "sector_n": null,
+   "sector_poca": null,
+   "principal": null,
+   "empresas": null,
+   "plazo": 34.0,
+   "n_lotes": 8,
+   "lotes": [
+    [
+     "4",
+     "Suministro de material para instrumentación ECOPHYSICS del programa de medida de gases reactivos",
+     2340.0,
+     0.834
+    ],
+    [
+     "7",
+     "Suministro de lámparas de calibración para el montaje vertical del centro regional de calibración BREWER",
+     12300.0,
+     0.823
+    ],
+    [
+     "5",
+     "Material para medida de presión, temperatura y humedad en la nueva toma de muestras ACTRIS",
+     3820.0,
+     0.82
+    ],
+    [
+     "1",
+     "Suministro de conectores, filtros, válvulas, bombas, y baño de ultrasonido para el programa de medida de gases de…",
+     13303.1,
+     0.818
+    ],
+    [
+     "2",
+     "Suministro de cuatro captadores para el muestreo de aerosoles in-situ y análisis químico dentro del programa de…",
+     152500.0,
+     0.788
+    ]
+   ]
+  },
+  {
+   "id": "perfiles-21018039",
+   "expediente": "1756729C",
+   "titulo": "Aprovechamiento especial de suelo público para la circulación de un tren turístico por el monte 312",
+   "organo": "Pleno de la Mancomunidad de Pastos del Puerto de Escarra",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=jAmO2P0bGI6OUi78BmzhOQ%3D%3D",
+   "sector": "60",
+   "nuts": "ES241",
+   "tramite": "1",
+   "importe": 24000.0,
+   "fin": "2026-12-23T14:00:00+00:00",
+   "p": 0.751,
+   "motivos": [
+    [
+     "sector",
+     0.86
+    ],
+    [
+     "organo",
+     0.31
+    ],
+    [
+     "tramite",
+     0.26
+    ]
+   ],
+   "organo_n": null,
+   "organo_poca": null,
+   "sector_n": 3.0,
+   "sector_poca": 1.52,
+   "principal": null,
+   "empresas": null,
+   "plazo": 26.0,
+   "n_lotes": 0,
+   "lotes": []
+  },
+  {
+   "id": "agregadas-20849799",
+   "expediente": "PcPG/2026/829506",
+   "titulo": "VPG-2026-0086: Dirección de ejecución y coordinación de seguridad y salud de las obras para la construcción de un edificio de 17 viviendas de promoción pública (VPP), garajes y trasteros en la parcela de la UA 24 de la…",
+   "organo": "Sociedade de Vivenda Pública de Galicia, S.A.",
+   "enlace": "https://www.contratosdegalicia.gal/licitacion?N=829506",
+   "sector": "71",
+   "nuts": "ES11",
+   "tramite": "1",
+   "importe": 60689.55,
+   "fin": "2026-12-23T13:00:00+00:00",
+   "p": 0.739,
+   "motivos": [
+    [
+     "organo",
+     0.59
+    ],
+    [
+     "plazo",
+     -0.32
+    ],
+    [
+     "requisitos",
+     0.14
+    ]
+   ],
+   "organo_n": null,
+   "organo_poca": null,
+   "sector_n": 1.0,
+   "sector_poca": 0.0,
+   "principal": null,
+   "empresas": null,
+   "plazo": 48.0,
+   "n_lotes": 2,
+   "lotes": [
+    [
+     "2",
+     "L2 - Lote 2",
+     null,
+     0.739
+    ],
+    [
+     "1",
+     "L1 - Lote 1",
+     null,
+     0.739
+    ]
+   ]
+  },
+  {
+   "id": "perfiles-18135455",
+   "expediente": "C.E. 56/2025",
+   "titulo": "Enajenación de equipos fuera de uso, propiedad de la empresa Lipasam.",
+   "organo": "Comisión Ejecutiva de la Limpieza Pública y Protección Ambiental Sociedad Anónima Municipal (LIPASAM)",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=vxI0%2FF805uN9Zh%2FyRJgM8w%3D%3D",
+   "sector": "34",
+   "nuts": "ES618",
+   "tramite": "2",
+   "importe": null,
+   "fin": "2029-10-09T10:00:00+00:00",
+   "p": 0.739,
+   "motivos": [
+    [
+     "tramite",
+     0.73
+    ],
+    [
+     "importe",
+     0.24
+    ],
+    [
+     "lugar",
+     -0.2
+    ]
+   ],
+   "organo_n": null,
+   "organo_poca": null,
+   "sector_n": null,
+   "sector_poca": null,
+   "principal": null,
+   "empresas": null,
+   "plazo": null,
+   "n_lotes": 0,
+   "lotes": []
+  },
+  {
+   "id": "agregadas-21021475",
+   "expediente": "3184_IBE027/2026",
+   "titulo": "IBE027/2026 Suministro de 44 camas UCI para el SNS-O",
+   "organo": "SERVICIO NAVARRO DE SALUD - OSASUNBIDEA",
+   "enlace": "https://hacienda.navarra.es/sicpportal/mtoAnunciosModalidad.aspx?cod=26112708303241FB25DD",
+   "sector": "33",
+   "nuts": "ES220",
+   "tramite": "1",
+   "importe": 1232000.0,
+   "fin": "2026-12-28T22:59:00+00:00",
+   "p": 0.718,
+   "motivos": [
+    [
+     "sector",
+     0.95
+    ],
+    [
+     "organo",
+     0.33
+    ],
+    [
+     "requisitos",
+     -0.16
+    ]
+   ],
+   "organo_n": null,
+   "organo_poca": null,
+   "sector_n": 2.0,
+   "sector_poca": 0.5,
+   "principal": null,
+   "empresas": null,
+   "plazo": 31.0,
+   "n_lotes": 0,
+   "lotes": []
+  },
+  {
+   "id": "perfiles-21025338",
+   "expediente": "35897/27",
+   "titulo": "Servicio de mantenimiento para el edificio e instalaciones del Instituto de Ganadería de Montaña de la Agencia Estatal Consejo Superior de Investigaciones Científicas.",
+   "organo": "Secretaría General de la Agencia Estatal Consejo Superior de Investigaciones Científicas",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Qf5f19hAbZ6GCFcHcNGIlQ%3D%3D",
+   "sector": "50",
+   "nuts": "ES413",
+   "tramite": "1",
+   "importe": 64000.0,
+   "fin": "2027-01-18T13:00:00+00:00",
+   "p": 0.699,
+   "motivos": [
+    [
+     "sector",
+     0.53
+    ],
+    [
+     "organo",
+     0.44
+    ],
+    [
+     "plazo",
+     -0.3
+    ]
+   ],
+   "organo_n": null,
+   "organo_poca": null,
+   "sector_n": 1.0,
+   "sector_poca": 0.0,
+   "principal": null,
+   "empresas": null,
+   "plazo": 50.0,
+   "n_lotes": 0,
+   "lotes": []
+  },
+  {
+   "id": "perfiles-21026893",
+   "expediente": "1130/2026",
+   "titulo": "Realización de las obras del Proyecto constructivo del Punto Limpio de la Villa de Moya.",
+   "organo": "Pleno del Ayuntamiento de Moya",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=9uRGNuqL33c36J9Lctlsuw%3D%3D",
+   "sector": "45",
+   "nuts": "ES705",
+   "tramite": "9",
+   "importe": 1556347.82,
+   "fin": "2027-01-04T17:00:00+00:00",
+   "p": 0.698,
+   "motivos": [
+    [
+     "organo",
+     0.54
+    ],
+    [
+     "sector",
+     0.38
+    ],
+    [
+     "lugar",
+     0.27
+    ]
+   ],
+   "organo_n": null,
+   "organo_poca": null,
+   "sector_n": 1.0,
+   "sector_poca": 0.0,
+   "principal": null,
+   "empresas": null,
+   "plazo": 35.0,
+   "n_lotes": 0,
+   "lotes": []
+  },
+  {
+   "id": "perfiles-21008446",
+   "expediente": "R/0119/A/26/6",
+   "titulo": "Suministro de un mínimo de 944 UBS de máscaras antigás para cascos antidisturbios, para dotar a personal de diversas Unidades de la Guardia Civil.",
+   "organo": "Jefatura de Asuntos Económicos de la Guardia Civil",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=8edzZFlQXsMzjChw4z%2FXvw%3D%3D",
+   "sector": "35",
+   "nuts": "ES300",
+   "tramite": "1",
+   "importe": 660800.0,
+   "fin": "2027-01-08T22:59:00+00:00",
+   "p": 0.697,
+   "motivos": [
+    [
+     "sector",
+     0.47
+    ],
+    [
+     "organo",
+     0.43
+    ],
+    [
+     "importe",
+     -0.25
+    ]
+   ],
+   "organo_n": null,
+   "organo_poca": null,
+   "sector_n": null,
+   "sector_poca": null,
+   "principal": null,
+   "empresas": null,
+   "plazo": 43.0,
+   "n_lotes": 0,
+   "lotes": []
+  },
+  {
+   "id": "agregadas-20997488",
+   "expediente": "CS/AH02/1101488334/27/MAR",
+   "titulo": "Subministrament de bombes extracorpòries pels quiròfans de cardiologia de l’Hospital Universitari de Bellvitge.",
+   "organo": "ICS - Hospital Universitari de Bellvitge",
+   "enlace": "https://contractaciopublica.cat/ca/detall-publicacio/8bdb29ee-09da-4d6c-b23a-62e637e640c9/300946901",
+   "sector": "33",
+   "nuts": "ES511",
+   "tramite": "1",
+   "importe": 960000.0,
+   "fin": "2026-12-28T13:00:00+00:00",
+   "p": 0.684,
+   "motivos": [
+    [
+     "sector",
+     0.73
+    ],
+    [
+     "tramite",
+     -0.48
+    ],
+    [
+     "organo",
+     0.43
+    ]
+   ],
+   "organo_n": null,
+   "organo_poca": null,
+   "sector_n": 2.0,
+   "sector_poca": 0.29,
+   "principal": null,
+   "empresas": null,
+   "plazo": 33.0,
+   "n_lotes": 0,
+   "lotes": []
+  },
+  {
+   "id": "perfiles-21008361",
+   "expediente": "2026_059SE",
+   "titulo": "Servicio de control de calidad de las masas de agua del Puerto de Tarragona",
+   "organo": "Presidencia de la Autoridad Portuaria de Tarragona",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=0xrAIyKZqEr%2Fa9DgO%2BoYKQ%3D%3D",
+   "sector": "71",
+   "nuts": "ES514",
+   "tramite": "1",
+   "importe": 333600.0,
+   "fin": "2027-01-11T22:59:00+00:00",
+   "p": 0.638,
+   "motivos": [
+    [
+     "organo",
+     0.52
+    ],
+    [
+     "plazo",
+     -0.33
+    ],
+    [
+     "organo_sector",
+     0.2
+    ]
+   ],
+   "organo_n": null,
+   "organo_poca": null,
+   "sector_n": 1.0,
+   "sector_poca": 0.0,
+   "principal": null,
+   "empresas": null,
+   "plazo": 46.0,
+   "n_lotes": 5,
+   "lotes": [
+    [
+     "2",
+     "Servicio de análisis de nutrientes y fitoplacton para el control de la calidad de las masas de agua del Puerto de…",
+     14800.0,
+     0.649
+    ],
+    [
+     "1",
+     "Servicio de toma de muestra y envío a laboratorio para el control de la calidad de las masas de agua del Puerto de…",
+     168700.0,
+     0.646
+    ],
+    [
+     "3",
+     "Servicio de análisis de sustancias prioritarias y contaminantes específicos de cuenca de las masas de agua del Puerto…",
+     100000.0,
+     0.645
+    ],
+    [
+     "5",
+     "Servicio de análisis macroinvertebrados de las masas de agua del Puerto de Tarragona.",
+     29400.0,
+     0.624
+    ],
+    [
+     "4",
+     "Servicio de análisis de sustancias prioritarias y contaminantes específicos de cuenca sobre sedimentos de las masas de…",
+     20700.0,
+     0.623
+    ]
+   ]
+  },
+  {
+   "id": "perfiles-21009179",
+   "expediente": "CG-2027/5101/0002",
+   "titulo": "Servicio de limpieza en Málaga para Mutua CESMA.",
+   "organo": "Dirección Gerencia de la Mutua de Andalucía y Ceuta",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=%2FuBpVu6rJTDVGIpKDxgsAQ%3D%3D",
+   "sector": "90",
+   "nuts": "ES617",
+   "tramite": "1",
+   "importe": 88843.77,
+   "fin": "2026-12-28T22:59:00+00:00",
+   "p": 0.629,
+   "motivos": [
+    [
+     "organo",
+     0.57
+    ],
+    [
+     "requisitos",
+     0.25
+    ],
+    [
+     "plazo",
+     -0.2
+    ]
+   ],
+   "organo_n": null,
+   "organo_poca": null,
+   "sector_n": null,
+   "sector_poca": null,
+   "principal": null,
+   "empresas": null,
+   "plazo": 33.0,
+   "n_lotes": 0,
+   "lotes": []
+  },
+  {
+   "id": "perfiles-21027113",
+   "expediente": "1714/2026",
+   "titulo": "Servicio de arquitectura e ingenieria por equipo facultativo para la dirección de las obras de la reforma y mejora de la eficiencia energética del edificio de la antigua biblioteca municipal para albergar el nuevo…",
+   "organo": "Dirección General de Gestión Económica, Contratación e Infraestructuras de la Conselleria de Sanidad",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=vKWvwfBQGid4zIRvjBVCSw%3D%3D",
+   "sector": "71",
+   "nuts": "ES523",
+   "tramite": "1",
+   "importe": 191882.42,
+   "fin": "2027-01-20T22:59:00+00:00",
+   "p": 0.593,
+   "motivos": [
+    [
+     "organo",
+     0.64
+    ],
+    [
+     "plazo",
+     -0.45
+    ],
+    [
+     "organo_sector",
+     0.18
+    ]
+   ],
+   "organo_n": null,
+   "organo_poca": null,
+   "sector_n": 1.0,
+   "sector_poca": 0.0,
+   "principal": null,
+   "empresas": null,
+   "plazo": 51.0,
+   "n_lotes": 0,
+   "lotes": []
+  },
+  {
+   "id": "agregadas-21021486",
+   "expediente": "PcPG/2026/829676",
+   "titulo": "IVS-2027-0003: LOTES SR26-G-GALIGAL-ROZ2. Contratación por el procedimiento abierto multicriterio del servicio de desbroce de las parcelas de suelo empresarial propiedad del IGVS en Galicia.",
+   "organo": "Instituto Galego de Vivenda e Solo (IGVS)",
+   "enlace": "https://www.contratosdegalicia.gal/licitacion?N=829676",
+   "sector": "77",
+   "nuts": "ES11",
+   "tramite": "1",
+   "importe": 345240.14,
+   "fin": "2027-01-08T13:00:00+00:00",
+   "p": 0.593,
+   "motivos": [
+    [
+     "organo",
+     0.54
+    ],
+    [
+     "sector",
+     -0.3
+    ],
+    [
+     "importe",
+     0.12
+    ]
+   ],
+   "organo_n": null,
+   "organo_poca": null,
+   "sector_n": null,
+   "sector_poca": null,
+   "principal": null,
+   "empresas": null,
+   "plazo": 43.0,
+   "n_lotes": 4,
+   "lotes": [
+    [
+     "1",
+     "L1 - Lote 1: SR26-G-GALIGAL-ROZ2-1: Servizo de roza nas parcelas de solo empresarial propiedade do IGVS na área de…",
+     null,
+     0.593
+    ],
+    [
+     "2",
+     "L2 - Lote 2: SR26-G-GALIGAL-ROZ2-2: Servizo de roza nas parcelas de solo empresarial propiedade do IGVS na área de…",
+     null,
+     0.593
+    ],
+    [
+     "3",
+     "L3 - Lote 3: SR26-G-GALIGAL-ROZ2-3: Servizo de roza nas parcelas de solo empresarial propiedade do IGVS na área de Lugo",
+     null,
+     0.593
+    ],
+    [
+     "4",
+     "L4 - Lote 4: SR26-G-GALIGAL-ROZ2-4: Servizo de roza nas parcelas de solo empresarial propiedade do IGVS na área de…",
+     null,
+     0.593
+    ]
+   ]
+  },
+  {
+   "id": "perfiles-20896916",
+   "expediente": "26/236 OB",
+   "titulo": "Obras de reparación de las cubiertas de teja curva de la Casa del Sol e Iglesia de San Benito el Viejo en Valladolid.",
+   "organo": "Gerencia de Infraestructuras y Equipamientos de Cultura O.A",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=aO5sVJQ5E067JOCXkOhcDg%3D%3D",
+   "sector": "45",
+   "nuts": "ES418",
+   "tramite": "9",
+   "importe": 78272.25,
+   "fin": "2027-02-09T11:30:00+00:00",
+   "p": 0.593,
+   "motivos": [
+    [
+     "sector",
+     0.47
+    ],
+    [
+     "organo",
+     0.42
+    ],
+    [
+     "requisitos",
+     -0.23
+    ]
+   ],
+   "organo_n": null,
+   "organo_poca": null,
+   "sector_n": 1.0,
+   "sector_poca": 0.0,
+   "principal": null,
+   "empresas": null,
+   "plazo": 89.0,
+   "n_lotes": 0,
+   "lotes": []
+  },
+  {
+   "id": "perfiles-20983051",
+   "expediente": "54/2026",
+   "titulo": "Rehabilitación de edificio para dos viviendas sita en C/ Rincón, 19",
+   "organo": "Alcalde del Ayuntamiento Villarroya del Campo",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=90YtRl9WBXV9PLkba5eRog%3D%3D",
+   "sector": "45",
+   "nuts": "ES243",
+   "tramite": "9",
+   "importe": 125228.8,
+   "fin": "2026-12-23T22:59:00+00:00",
+   "p": 0.592,
+   "motivos": [
+    [
+     "organo",
+     0.41
+    ],
+    [
+     "requisitos",
+     -0.25
+    ],
+    [
+     "organo_sector",
+     0.2
+    ]
+   ],
+   "organo_n": null,
+   "organo_poca": null,
+   "sector_n": 5.0,
+   "sector_poca": 1.0,
+   "principal": null,
+   "empresas": null,
+   "plazo": 30.0,
+   "n_lotes": 0,
+   "lotes": []
+  },
+  {
+   "id": "perfiles-21017991",
+   "expediente": "LICT/99/024/2026/0134",
+   "titulo": "Contratación del servicio de mantenimiento integral de instalaciones eléctricas y sustitución de luminarias de los Centros Asistenciales y Hospitales de Día de FREMAP, Mutua Colaboradora con la Seguridad Social nº 61,…",
+   "organo": "Director Gerente de FREMAP",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=4w5fxb%2Bmu0%2F%2B3JAijKO%2Bkg%3D%3D",
+   "sector": "50",
+   "nuts": "ES",
+   "tramite": "1",
+   "importe": 206129.45,
+   "fin": "2027-01-14T13:00:00+00:00",
+   "p": 0.563,
+   "motivos": [
+    [
+     "lugar",
+     -0.38
+    ],
+    [
+     "organo",
+     0.26
+    ],
+    [
+     "plazo",
+     -0.24
+    ]
+   ],
+   "organo_n": 1.0,
+   "organo_poca": 0.0,
+   "sector_n": 2.0,
+   "sector_poca": 1.0,
+   "principal": null,
+   "empresas": null,
+   "plazo": 48.0,
+   "n_lotes": 10,
+   "lotes": [
+    [
+     "1",
+     "Contratación del servicio de mantenimiento integral de instalaciones eléctricas y sustitución de luminarias de los…",
+     28520.99,
+     0.579
+    ],
+    [
+     "3",
+     "Contratación del servicio de mantenimiento integral de instalaciones eléctricas y sustitución de luminarias de los…",
+     29848.54,
+     0.576
+    ],
+    [
+     "4",
+     "Contratación del servicio de mantenimiento integral de instalaciones eléctricas y sustitución de luminarias de los…",
+     20926.16,
+     0.573
+    ],
+    [
+     "7",
+     "Contratación del servicio de mantenimiento integral de instalaciones eléctricas y sustitución de luminarias de los…",
+     21890.92,
+     0.571
+    ],
+    [
+     "8",
+     "Contratación del servicio de mantenimiento integral de instalaciones eléctricas y sustitución de luminarias de los…",
+     21890.92,
+     0.571
+    ]
+   ]
+  },
+  {
+   "id": "perfiles-21008463",
+   "expediente": "SDA.1/26",
+   "titulo": "Suministro de herramientas",
+   "organo": "Presidencia de la Diputación Provincial de Guadalajara",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=lBRpQFPpKTlSYrkJkLlFdw%3D%3D",
+   "sector": "43",
+   "nuts": "ES424",
+   "tramite": "2",
+   "importe": null,
+   "fin": "2029-01-18T22:59:00+00:00",
+   "p": 0.554,
+   "motivos": [
+    [
+     "organo",
+     0.51
+    ],
+    [
+     "tramite",
+     -0.39
+    ],
+    [
+     "sector",
+     0.22
+    ]
+   ],
+   "organo_n": null,
+   "organo_poca": null,
+   "sector_n": null,
+   "sector_poca": null,
+   "principal": null,
+   "empresas": null,
+   "plazo": null,
+   "n_lotes": 0,
+   "lotes": []
+  },
+  {
+   "id": "agregadas-21030665",
+   "expediente": "17004/2026",
+   "titulo": "Consiste en la prestación del servicio de limpieza y desinfección de los módulos sanitarios fijos instalados en las playas del municipio de Salou, de conformidad con el contenido, descripción, alcance, condiciones,…",
+   "organo": "Ajuntament de Salou",
+   "enlace": "https://contractaciopublica.cat/ca/detall-publicacio/45828bb0-3c43-4fd0-b43f-9bd2f7011977/300953127",
+   "sector": "90",
+   "nuts": "ES514",
+   "tramite": "1",
+   "importe": 316916.54,
+   "fin": "2026-12-28T22:59:59+00:00",
+   "p": 0.553,
+   "motivos": [
+    [
+     "organo",
+     0.52
+    ],
+    [
+     "requisitos",
+     -0.19
+    ],
+    [
+     "lugar",
+     0.1
+    ]
+   ],
+   "organo_n": null,
+   "organo_poca": null,
+   "sector_n": 1.08,
+   "sector_poca": 1.0,
+   "principal": null,
+   "empresas": null,
+   "plazo": 28.0,
+   "n_lotes": 0,
+   "lotes": []
+  },
+  {
+   "id": "agregadas-21021536",
+   "expediente": "670/2026 G626",
+   "titulo": "Redacción del proyecto básico y ejecutivo para la rehabilitación integral del edificio municipal situado en la Plaza Imperial Tarraco, para ser destinado a oficinas de diferentes servicios y departamentos municipales",
+   "organo": "Ajuntament de Tarragona",
+   "enlace": "https://contractaciopublica.cat/ca/detall-publicacio/dba63d67-cf45-476e-9880-1ca5ed2714c5/300947016",
+   "sector": "71",
+   "nuts": "ES514",
+   "tramite": "1",
+   "importe": 226072.56,
+   "fin": "2027-01-25T13:00:00+00:00",
+   "p": 0.551,
+   "motivos": [
+    [
+     "organo",
+     0.59
+    ],
+    [
+     "plazo",
+     -0.26
+    ],
+    [
+     "importe",
+     -0.24
+    ]
+   ],
+   "organo_n": 1.0,
+   "organo_poca": 0.0,
+   "sector_n": 2.0,
+   "sector_poca": 0.0,
+   "principal": null,
+   "empresas": null,
+   "plazo": 59.0,
+   "n_lotes": 0,
+   "lotes": []
+  },
+  {
+   "id": "perfiles-21017811",
+   "expediente": "4933/2026",
+   "titulo": "Contratación para a execución da obra denominada \"Execución da obra de mirador de Vista Alegre e acondicionamento dos seus accesos\"",
+   "organo": "Xunta de Goberno Local del Ayuntamiento de Boiro",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=XaeZogxvI8usNfRW6APEDw%3D%3D",
+   "sector": "45",
+   "nuts": "ES111",
+   "tramite": "1",
+   "importe": 137161.83,
+   "fin": "2026-12-23T22:59:00+00:00",
+   "p": 0.549,
+   "motivos": [
+    [
+     "organo",
+     0.48
+    ],
+    [
+     "lugar",
+     -0.26
+    ],
+    [
+     "requisitos",
+     -0.19
+    ]
+   ],
+   "organo_n": null,
+   "organo_poca": null,
+   "sector_n": 9.0,
+   "sector_poca": 4.0,
+   "principal": null,
+   "empresas": null,
+   "plazo": 26.0,
+   "n_lotes": 0,
+   "lotes": []
+  },
+  {
+   "id": "perfiles-21025340",
+   "expediente": "LOT15/27",
+   "titulo": "Servicio de mantenimiento, conservación y limpieza de jardines y zonas verdes para diversos centros e institutos de la Agencia Estatal Consejo Superior de Investigaciones Científicas.",
+   "organo": "Secretaría General de la Agencia Estatal Consejo Superior de Investigaciones Científicas",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=UM0ZonqpRSCkU02jNGj1Fw%3D%3D",
+   "sector": "77",
+   "nuts": "ES300",
+   "tramite": "1",
+   "importe": 337158.0,
+   "fin": "2027-01-13T13:00:00+00:00",
+   "p": 0.534,
+   "motivos": [
+    [
+     "organo",
+     0.54
+    ],
+    [
+     "sector",
+     -0.32
+    ],
+    [
+     "lugar",
+     -0.06
+    ]
+   ],
+   "organo_n": null,
+   "organo_poca": null,
+   "sector_n": null,
+   "sector_poca": null,
+   "principal": null,
+   "empresas": null,
+   "plazo": 45.0,
+   "n_lotes": 2,
+   "lotes": [
+    [
+     "2",
+     "2.Instituto de Ciencias de la Construcción Eduardo Torroja",
+     153612.0,
+     0.539
+    ],
+    [
+     "1",
+     "1.Centro Nacional de Investigaciones Metalúrgicas, Centro de Investigaciones Biológicas Margarita Salas, e Instituto de…",
+     183546.0,
+     0.53
+    ]
+   ]
+  },
+  {
+   "id": "perfiles-20958081",
+   "expediente": "X260325GBGEE",
+   "titulo": "Adquisición de un mínimo de SEIS (6) vehículos tipo FURGÓN, categoría N2, de motorización de combustión y con tracción 4x4, transformados en vehículos operativos denominados \"Gladius\", con destino a la Agrupación de…",
+   "organo": "Subdirección General de Planificacion y Gestion de Infraestructuras y Medios para la Seguridad",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=KTkx%2BL%2BtPTHLIx6q1oPaMg%3D%3D",
+   "sector": "34",
+   "nuts": "ES300",
+   "tramite": "1",
+   "importe": 661152.0,
+   "fin": "2027-01-05T09:55:00+00:00",
+   "p": 0.527,
+   "motivos": [
+    [
+     "sector",
+     0.59
+    ],
+    [
+     "organo",
+     0.39
+    ],
+    [
+     "importe",
+     -0.33
+    ]
+   ],
+   "organo_n": null,
+   "organo_poca": null,
+   "sector_n": 1.0,
+   "sector_poca": 1.0,
+   "principal": null,
+   "empresas": null,
+   "plazo": 48.0,
+   "n_lotes": 0,
+   "lotes": []
+  },
+  {
+   "id": "perfiles-21026869",
+   "expediente": "O6S-194/2026",
+   "titulo": "Obras de mejora de la seguridad vial P.K. 1+000 - 5+000 en la CV-723 Denia a Avesana (Alicante)",
+   "organo": "Presidencia de la Diputación Provincial de Alicante",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=j3hDCOv78P9Whbmkna2nXQ%3D%3D",
+   "sector": "45",
+   "nuts": "ES521",
+   "tramite": "9",
+   "importe": 591533.14,
+   "fin": "2026-12-22T22:59:00+00:00",
+   "p": 0.521,
+   "motivos": [
+    [
+     "organo",
+     0.52
+    ],
+    [
+     "importe",
+     -0.37
+    ],
+    [
+     "organo_sector",
+     0.16
+    ]
+   ],
+   "organo_n": null,
+   "organo_poca": null,
+   "sector_n": 9.0,
+   "sector_poca": 4.0,
+   "principal": null,
+   "empresas": null,
+   "plazo": 22.0,
+   "n_lotes": 0,
+   "lotes": []
+  },
+  {
+   "id": "perfiles-20897295",
+   "expediente": "C51262726004",
+   "titulo": "OC-LU-26004; 51.812/26 Subsanación de ESMAMS identificados en inspecciones principales de seguridad viaria de la N-540 y la N-120 en el sector LU-3. Provincia de Lugo. 33-LU-50255",
+   "organo": "Dirección General de Carreteras",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=lyuQMEVM7PM3vLk2DU2Ddg%3D%3D",
+   "sector": "45",
+   "nuts": "ES112",
+   "tramite": "1",
+   "importe": 498871.78,
+   "fin": "2027-01-28T18:00:00+00:00",
+   "p": 0.52,
+   "motivos": [
+    [
+     "organo",
+     0.57
+    ],
+    [
+     "requisitos",
+     -0.17
+    ],
+    [
+     "importe",
+     -0.14
+    ]
+   ],
+   "organo_n": null,
+   "organo_poca": null,
+   "sector_n": 9.0,
+   "sector_poca": 4.0,
+   "principal": null,
+   "empresas": null,
+   "plazo": 77.0,
+   "n_lotes": 0,
+   "lotes": []
+  },
+  {
+   "id": "perfiles-21008996",
+   "expediente": "CS/2026/58",
+   "titulo": "Contratación del servicio de Redacción del Proyecto y Asistencia Técnica a la Dirección de Obra y Coordinación de Seguridad y Salud de las obras de la Estación de Autobuses de Arévalo.",
+   "organo": "Sociedad Pública de Infraestructuras y Medio Ambiente de Castilla y León S.A.",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=1L5KE2NjpbAZDGvgaZEVxQ%3D%3D",
+   "sector": "71",
+   "nuts": "ES41",
+   "tramite": "9",
+   "importe": 48000.0,
+   "fin": "2027-01-14T22:59:00+00:00",
+   "p": 0.511,
+   "motivos": [
+    [
+     "organo",
+     0.47
+    ],
+    [
+     "plazo",
+     -0.33
+    ],
+    [
+     "tramite",
+     -0.19
+    ]
+   ],
+   "organo_n": 1.0,
+   "organo_poca": 0.0,
+   "sector_n": 2.0,
+   "sector_poca": 0.0,
+   "principal": 1.0,
+   "empresas": 1.0,
+   "plazo": 50.0,
+   "n_lotes": 0,
+   "lotes": []
+  },
+  {
+   "id": "perfiles-21017975",
+   "expediente": "SER/26/0043",
+   "titulo": "Servicio de gestión y de control de accesos del aparcamiento subterráneo Plaza de la Estrella, en Vigo.",
+   "organo": "Consorcio de la Zona Franca de Vigo",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=ktFsYbBNyB2cCF8sV%2BqtYA%3D%3D",
+   "sector": "98",
+   "nuts": "ES114",
+   "tramite": "1",
+   "importe": 365510.0,
+   "fin": "2027-01-07T13:00:00+00:00",
+   "p": 0.506,
+   "motivos": [
+    [
+     "organo",
+     0.52
+    ],
+    [
+     "plazo",
+     -0.21
+    ],
+    [
+     "organo_sector",
+     0.12
+    ]
+   ],
+   "organo_n": null,
+   "organo_poca": null,
+   "sector_n": null,
+   "sector_poca": null,
+   "principal": null,
+   "empresas": null,
+   "plazo": 41.0,
+   "n_lotes": 0,
+   "lotes": []
+  },
+  {
+   "id": "perfiles-21017821",
+   "expediente": "2807/2026",
+   "titulo": "Realizar en la repavimentación de la Calle Real de Calzada de Calatrava, en el tramo de Calle Amargura hasta Patio de San Francisco concretamente se realizarán actuaciones en los acerados para que la calle conforme…",
+   "organo": "Junta de Gobierno Local del Ayuntamiento de Calzada de Calatrava",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=9zmCBizcgtbECtSnloz%2BZQ%3D%3D",
+   "sector": "45",
+   "nuts": "ES422",
+   "tramite": "1",
+   "importe": 63636.36,
+   "fin": "2026-12-23T22:59:00+00:00",
+   "p": 0.503,
+   "motivos": [
+    [
+     "organo",
+     0.41
+    ],
+    [
+     "lugar",
+     -0.35
+    ],
+    [
+     "importe",
+     0.27
+    ]
+   ],
+   "organo_n": null,
+   "organo_poca": null,
+   "sector_n": 9.0,
+   "sector_poca": 4.0,
+   "principal": null,
+   "empresas": null,
+   "plazo": 26.0,
+   "n_lotes": 0,
+   "lotes": []
+  },
+  {
+   "id": "perfiles-21008094",
+   "expediente": "3.26/20810.0065",
+   "titulo": "Obras de ejecución del proyecto de reforma de instalación eléctrica y de climatización en la base de mantenimiento del AVE Ctra. Brihuega a Jadraque, km 5,700. Muduex (Guadalajara)",
+   "organo": "ADIF Alta Velocidad - Presidencia",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=0eotL2mdXm5rSd8H4b2soA%3D%3D",
+   "sector": "45",
+   "nuts": "ES424",
+   "tramite": "1",
+   "importe": 308431.76,
+   "fin": "2027-01-18T10:00:00+00:00",
+   "p": 0.452,
+   "motivos": [
+    [
+     "sector",
+     0.33
+    ],
+    [
+     "plazo",
+     -0.25
+    ],
+    [
+     "lugar",
+     -0.17
+    ]
+   ],
+   "organo_n": 1.0,
+   "organo_poca": 1.0,
+   "sector_n": 3.0,
+   "sector_poca": 0.0,
+   "principal": 1.0,
+   "empresas": 1.0,
+   "plazo": 53.0,
+   "n_lotes": 0,
+   "lotes": []
+  },
+  {
+   "id": "agregadas-21013055",
+   "expediente": "AM PA SER 69/2025 - A/SER-056689/2025",
+   "titulo": "El objeto del presente acuerdo marco es fijar las condiciones de todo tipo a las que habrán de ajustarse los proveedores de servicios sanitarios a seleccionar, para la gestión de servicio público de Hemodiálisis en…",
+   "organo": "Agencia de Contratación Sanitaria de la Comunidad de Madrid",
+   "enlace": "https://contratos-publicos.comunidad.madrid/contrato-publico/acuerdo-marco-contratacion-tratamiento-hemodialisis-centros-concertados-pacientes",
+   "sector": "85",
+   "nuts": "ES300",
+   "tramite": "1",
+   "importe": 74256000.0,
+   "fin": "2027-01-18T22:00:00+00:00",
+   "p": 0.357,
+   "motivos": [
+    [
+     "tramite",
+     -0.5
+    ],
+    [
+     "importe",
+     -0.48
+    ],
+    [
+     "sector",
+     0.45
+    ]
+   ],
+   "organo_n": null,
+   "organo_poca": null,
+   "sector_n": 1.0,
+   "sector_poca": 0.0,
+   "principal": null,
+   "empresas": null,
+   "plazo": 53.0,
+   "n_lotes": 1,
+   "lotes": [
+    [
+     "1",
+     "Sesiones de hemodiálisis",
+     null,
+     0.357
+    ]
+   ]
+  },
+  {
+   "id": "perfiles-21027145",
+   "expediente": "LICT/99/141/2025/0117",
+   "titulo": "Contratación del suministro de combustible para los vehículos propiedad de FREMAP, Mutua Colaboradora con la Seguridad Social Nº 61.",
+   "organo": "Director Gerente de FREMAP",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=TKjTKfw6T%2FQ%2FbjW6njtWLw%3D%3D",
+   "sector": "09",
+   "nuts": "ES",
+   "tramite": "9",
+   "importe": 56992.35,
+   "fin": "2027-01-08T13:00:00+00:00",
+   "p": 0.356,
+   "motivos": [
+    [
+     "lugar",
+     -0.4
+    ],
+    [
+     "organo",
+     0.38
+    ],
+    [
+     "plazo",
+     -0.32
+    ]
+   ],
+   "organo_n": 1.0,
+   "organo_poca": 0.0,
+   "sector_n": null,
+   "sector_poca": null,
+   "principal": null,
+   "empresas": null,
+   "plazo": 39.0,
+   "n_lotes": 0,
+   "lotes": []
+  },
+  {
+   "id": "agregadas-20963241",
+   "expediente": "C101-14VB-1126-0065",
+   "titulo": "contratación del servicio de limpieza para las instalaciones de la ciudad deportiva javier imbroda",
+   "organo": "Empresa Pública para la Gestión del Turismo y el Deporte de Andalucía, S.A.",
+   "enlace": "https://www.juntadeandalucia.es/haciendayadministracionpublica/apl/pdc_sirec/perfiles-licitaciones/detalle-licitacion.jsf?idExpediente=1038528",
+   "sector": "90",
+   "nuts": "ES617",
+   "tramite": "1",
+   "importe": 646194.82,
+   "fin": "2026-12-23T13:00:00+00:00",
+   "p": 0.311,
+   "motivos": [
+    [
+     "organo",
+     0.58
+    ],
+    [
+     "importe",
+     -0.43
+    ],
+    [
+     "sector",
+     -0.32
+    ]
+   ],
+   "organo_n": null,
+   "organo_poca": null,
+   "sector_n": 4.0,
+   "sector_poca": 1.0,
+   "principal": null,
+   "empresas": null,
+   "plazo": 34.0,
+   "n_lotes": 0,
+   "lotes": []
+  },
+  {
+   "id": "perfiles-20743425",
+   "expediente": "V-10/26-03",
+   "titulo": "Servicio de control y vigilancia del proyecto de mejora del Ramal de Guardamar del Segura. Renovación hms 75,3 a 87,6 (AC/Guardamar del Segura). Cofinanciado por el Fondo Europeo de Desarrollo Regional en el Marco del…",
+   "organo": "Comité Ejecutivo de la Mancomunidad de los Canales del Taibilla",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=a2xy4mqQvz2Izo3LHNPGcQ%3D%3D",
+   "sector": "71",
+   "nuts": "ES620",
+   "tramite": "1",
+   "importe": 175827.82,
+   "fin": "2027-01-12T12:00:00+00:00",
+   "p": 0.296,
+   "motivos": [
+    [
+     "organo",
+     0.66
+    ],
+    [
+     "sector",
+     -0.54
+    ],
+    [
+     "lugar",
+     -0.49
+    ]
+   ],
+   "organo_n": null,
+   "organo_poca": null,
+   "sector_n": null,
+   "sector_poca": null,
+   "principal": null,
+   "empresas": null,
+   "plazo": 44.0,
+   "n_lotes": 0,
+   "lotes": []
+  },
+  {
+   "id": "agregadas-19221563",
+   "expediente": "2026/25-1349",
+   "titulo": "Implementación del Sistema Dinámico de Adquisición SDA para la acreditación de proveedores para la difusión de publicidad institucional de la Diputación de Lleida",
+   "organo": "Diputació de Lleida",
+   "enlace": "https://contractaciopublica.cat/ca/detall-publicacio/99507d3a-032e-43ba-879e-956d4073df2e/300950852",
+   "sector": "64",
+   "nuts": "ES513",
+   "tramite": "2",
+   "importe": null,
+   "fin": "2028-06-28T21:59:59+00:00",
+   "p": 0.216,
+   "motivos": [
+    [
+     "tramite",
+     -0.29
+    ],
+    [
+     "importe",
+     -0.19
+    ],
+    [
+     "sector",
+     0.18
+    ]
+   ],
+   "organo_n": null,
+   "organo_poca": null,
+   "sector_n": null,
+   "sector_poca": null,
+   "principal": null,
+   "empresas": null,
+   "plazo": null,
+   "n_lotes": 8,
+   "lotes": [
+    [
+     "2",
+     "2- Ràdio general, local y hiperlocal",
+     null,
+     0.216
+    ],
+    [
+     "3",
+     "3 – Medios impresos general, local y hiperlocal",
+     null,
+     0.216
+    ],
+    [
+     "4",
+     "4 – Medios impresos general y nacional",
+     null,
+     0.216
+    ],
+    [
+     "5",
+     "5 – Medios impresos temàtic,nacional, local, hipl",
+     null,
+     0.216
+    ],
+    [
+     "7",
+     "7 – Medios digitales general y nacional",
+     null,
+     0.216
+    ]
+   ]
+  },
+  {
+   "id": "perfiles-17509992",
+   "expediente": "25-554",
+   "titulo": "Establecimiento de un Sistema Dinámico de Adquisición para la creación de macro campañas de publicidad y comunicación institucional de EMASA",
+   "organo": "Consejero Delegado de la Empresa Municipal de Aguas de Málaga S.A.",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=PZZpx%2F3%2F%2Bxp9PLkba5eRog%3D%3D",
+   "sector": "79",
+   "nuts": "ES617",
+   "tramite": "2",
+   "importe": 120000.0,
+   "fin": "2029-07-04T16:00:00+00:00",
+   "p": 0.196,
+   "motivos": [
+    [
+     "sector",
+     -0.58
+    ],
+    [
+     "requisitos",
+     0.28
+    ],
+    [
+     "lugar",
+     -0.21
+    ]
+   ],
+   "organo_n": null,
+   "organo_poca": null,
+   "sector_n": null,
+   "sector_poca": null,
+   "principal": null,
+   "empresas": null,
+   "plazo": null,
+   "n_lotes": 1,
+   "lotes": [
+    [
+     "1",
+     "79341400-Servicios de campañas de publicidad.",
+     120000.0,
+     0.196
+    ]
+   ]
+  },
+  {
+   "id": "agregadas-21021530",
+   "expediente": "OP. UR-20242-F2",
+   "titulo": "Ejecución de las obras de la Fase 2 del proyecto constructivo de modernización del sector B-10 de los canales B-10 de los Canales de Urgell. Clave: UR-20242-F2",
+   "organo": "Infraestructures de la Generalitat de Catalunya, SAU",
+   "enlace": "https://contractaciopublica.cat/ca/detall-publicacio/38b6d58f-c553-4926-948d-c9f9b6646e7c/300948499",
+   "sector": "45",
+   "nuts": "ES513",
+   "tramite": "1",
+   "importe": 24656593.79,
+   "fin": "2027-01-14T12:00:00+00:00",
+   "p": 0.157,
+   "motivos": [
+    [
+     "importe",
+     -1.33
+    ],
+    [
+     "organo",
+     0.63
+    ],
+    [
+     "plazo",
+     -0.46
+    ]
+   ],
+   "organo_n": 1.0,
+   "organo_poca": 0.0,
+   "sector_n": null,
+   "sector_poca": null,
+   "principal": null,
+   "empresas": null,
+   "plazo": 48.0,
+   "n_lotes": 0,
+   "lotes": []
+  }
+ ]
+}

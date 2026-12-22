@@ -9,7 +9,9 @@
     "test": "playwright test"
   },
   "dependencies": {
-    "@fontsource-variable/archivo": "^5.2.5"
+    "@duckdb/duckdb-wasm": "^1.33.1-dev57.0",
+    "@fontsource-variable/archivo": "^5.2.5",
+    "apache-arrow": "^21.2.0"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.1",

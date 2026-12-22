@@ -21,11 +21,23 @@ def _lote(eid, lote, p, **k):
 
 
 def test_un_concurso_reune_sus_lotes_y_explica_lo_que_mas_pesa():
-    t = pd.DataFrame([_lote("a", "1", 0.2), _lote("a", "2", 0.6), _lote("b", "unico", 0.9, presupuesto_expediente=1)])
+    t = pd.DataFrame(
+        [
+            _lote("a", "1", 0.2),
+            _lote("a", "2", 0.6),
+            _lote("b", "unico", 0.9, presupuesto_expediente=1, organo=float("nan"), nuts=None),
+        ]
+    )
     b, a = demo.abiertos(t, "p_modelo")
     assert (a["p"], a["n_lotes"], [x[0] for x in a["lotes"]]) == (0.4, 2, ["2", "1"])
     assert [m[0] for m in a["motivos"]] == ["plazo", "organo", "sector"]  # sin la época, que afecta a todos
-    assert b["lotes"] == [] and b["importe"] is None and len(b["titulo"]) <= 221
+    assert (
+        b["organo"] is None
+        and b["nuts"] is None
+        and b["lotes"] == []
+        and b["importe"] is None
+        and len(b["titulo"]) <= 221
+    )
     json.dumps([a, b], allow_nan=False)
 
 

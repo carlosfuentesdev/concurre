@@ -107,3 +107,50 @@ details summary { cursor: pointer; color: var(--acento); padding: 0.4rem 0; widt
   .barra { grid-template-columns: minmax(3rem, 1fr) 3rem; }
 }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+h1.largo { font-size: clamp(1.4rem, 1.1rem + 1.4vw, 2rem); text-wrap: pretty; }
+.filtros { display: grid; grid-template-columns: 1.6fr repeat(4, 1fr); gap: 0.75rem; padding: 1rem; background: var(--panel); border-radius: 10px; margin-top: 1.5rem; }
+.filtros label { display: grid; gap: 0.25rem; font-size: 0.88rem; color: var(--tinta-2); min-width: 0; }
+input, select, textarea { font: inherit; font-size: 1rem; color: var(--tinta); background: var(--fondo); border: 1px solid var(--gris); border-radius: 6px; padding: 0.5rem 0.6rem; min-height: 44px; width: 100%; }
+textarea { font: 0.92rem/1.5 ui-monospace, Consolas, monospace; resize: vertical; }
+.boton { font: inherit; font-weight: 600; min-height: 44px; padding: 0.5rem 1.4rem; border-radius: 8px; border: 1px solid var(--acento); color: var(--acento); background: transparent; cursor: pointer; width: fit-content; }
+.boton:hover { background: var(--acento-fondo); }
+.boton:disabled { opacity: 0.6; cursor: progress; }
+.cuenta { margin: 1.5rem 0 0.25rem; font-weight: 600; }
+.concursos { list-style: none; margin: 0 0 1.5rem; padding: 0; }
+.concurso { display: grid; grid-template-columns: 9rem 1fr; gap: 0.5rem 2rem; padding: 1.5rem 0; border-top: 1px solid var(--linea); }
+.concurso h2 { font-size: 1.1rem; line-height: 1.35; text-wrap: pretty; overflow-wrap: anywhere; }
+.cuerpo { display: grid; gap: 0.5rem; min-width: 0; }
+.cuerpo p, .cuerpo h2 { max-width: 74ch; }
+.prob strong { font-size: 2rem; font-weight: 680; line-height: 1; display: block; }
+.prob span { font-size: 0.85rem; color: var(--tinta-2); }
+.prob i { display: block; height: 8px; border-radius: 4px; background: var(--pista); margin: 0.5rem 0 0.35rem; overflow: hidden; }
+.prob b { display: block; height: 100%; background: var(--serie-1); border-radius: 0 4px 4px 0; }
+.datos { display: flex; flex-wrap: wrap; gap: 0.1rem 1.25rem; }
+.motivos { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.2rem; font-size: 0.95rem; }
+.motivos li { display: grid; grid-template-columns: 5.6rem 1fr; }
+.signo { font-weight: 600; font-size: 0.88rem; }
+.sube .signo { color: var(--acento); }
+.baja .signo { color: var(--tinta-2); }
+.lotes { list-style: none; padding: 0; margin: 0.25rem 0 0; font-size: 0.93rem; }
+.lotes li { display: grid; grid-template-columns: 3.5rem 1fr auto; gap: 0.75rem; padding: 0.35rem 0; border-bottom: 1px solid var(--linea); }
+.texto { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.4rem; max-width: 68ch; }
+.destacadas { padding-left: 1.6rem; display: grid; gap: 1rem; }
+.linea-tiempo { list-style: none; margin: 1.25rem 0 2rem; padding: 0; border-left: 2px solid var(--linea); }
+.linea-tiempo > li { position: relative; padding: 0 0 1.5rem 1.5rem; }
+.linea-tiempo > li::before { content: ''; position: absolute; left: -7px; top: 0.45rem; width: 10px; height: 10px; border-radius: 50%; background: var(--serie-1); border: 1px solid var(--fondo); }
+.linea-tiempo time { font-weight: 600; }
+.linea-tiempo ul { list-style: none; margin: 0.15rem 0 0; padding: 0; }
+.ejemplos { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.ejemplo { font: inherit; font-size: 0.92rem; min-height: 40px; padding: 0.35rem 0.8rem; border: 1px solid var(--linea); border-radius: 8px; background: transparent; color: var(--acento); cursor: pointer; text-align: left; }
+.ejemplo:hover { background: var(--acento-fondo); }
+@media (max-width: 60rem) { .filtros { grid-template-columns: 1fr 1fr; } .filtros label:first-child { grid-column: 1 / -1; } }
+@media (max-width: 40rem) {
+  .concurso { grid-template-columns: 1fr; }
+  .prob { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 0.75rem; }
+  .prob strong { font-size: 1.6rem; }
+  .prob i { grid-column: 1 / -1; grid-row: 2; }
+  .motivos li { grid-template-columns: 1fr; }
+  .motivos { gap: 0.5rem; }
+}
+@media (max-width: 26rem) { .filtros { grid-template-columns: 1fr; } }

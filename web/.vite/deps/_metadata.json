@@ -1,8 +1,15 @@
 {
-  "hash": "5863448e",
+  "hash": "7ff7dd28",
   "configHash": "091ae319",
-  "lockfileHash": "df3d228e",
-  "browserHash": "05d4c33a",
-  "optimized": {},
+  "lockfileHash": "23dac508",
+  "browserHash": "b9c5be2b",
+  "optimized": {
+    "@duckdb/duckdb-wasm": {
+      "src": "../../node_modules/@duckdb/duckdb-wasm/dist/duckdb-browser.mjs",
+      "file": "@duckdb_duckdb-wasm.js",
+      "fileHash": "2a34b5b5",
+      "needsInterop": false
+    }
+  },
   "chunks": {}
 }

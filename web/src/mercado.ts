@@ -1,4 +1,5 @@
 import { barra, cifras, lineas, tablaOrdenable, type Columna } from './graficos'
+import { consulta } from './consulta'
 import { datos, decimal, fecha, h, mes, num, pct, sectorCorto } from './util'
 
 interface Medidas { lotes: number; un_licitador: number | null; desierto: number; ofertas_mediana: number | null; ofertas_media: number | null; rebaja_mediana: number | null; dias_mediana: number | null }
@@ -43,5 +44,6 @@ export async function mercado(): Promise<Node[]> {
     m.meses.length > 2 && h('section', {}, h('h2', {}, 'Mes a mes'), lineas({
       titulo: 'Proporción de lotes por mes de adjudicación', columnaX: 'Mes', x: m.meses.map((x) => mes(x.mes)), formato: (v) => pct(v),
       series: [{ nombre: 'Con un solo licitador', color: 'var(--serie-1)', valores: m.meses.map((x) => x.un_licitador) }, { nombre: 'Desiertos', color: 'var(--serie-2)', valores: m.meses.map((x) => x.desierto) }] })),
+    consulta(),
   ].filter((x): x is HTMLElement => !!x)
 }
