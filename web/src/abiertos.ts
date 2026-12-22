@@ -67,7 +67,7 @@ export async function abiertos(consulta: URLSearchParams): Promise<Node[]> {
   const edad = Math.min(...sal.fuentes.map((f) => antiguedad(f.ultimo_dato)))
   const vivos = a.concursos.filter((c) => new Date(c.fin).getTime() > Date.now())
   if (!a.metodo || edad >= DIAS_RETIRADA || vivos.length === 0) {
-    return [h('div', { class: 'intro' }, titulo, h('p', {}, a.metodo ? `La Plataforma de Contratación lleva ${edad} días sin publicar novedades, así que no se enseña una lista que podría estar caducada.` : 'La lista aparecerá cuando termine la primera carga completa.')),
+    return [h('div', { class: 'intro' }, titulo, h('p', {}, a.metodo ? `Los últimos datos cargados son de hace ${edad} días, así que no se enseña una lista que podría estar caducada.` : 'La lista aparecerá cuando termine la primera carga completa.')),
       h('p', {}, 'Mientras tanto puedes ver ', h('a', { href: '#/mercado' }, 'dónde suele haber poca competencia'), ' y ', h('a', { href: '#/acierta' }, 'cuánto acierta la predicción'), '.')]
   }
   const media = vivos.reduce((s, c) => s + c.p, 0) / vivos.length
@@ -101,7 +101,7 @@ export async function abiertos(consulta: URLSearchParams): Promise<Node[]> {
   pinta()
   return [
     h('div', { class: 'intro' }, titulo, h('p', {}, `Los concursos de suministros, servicios y obras que hoy admiten ofertas, ordenados por la probabilidad de que nadie se presente o solo lo haga una empresa. La media de la lista es del ${pct(media)}.`)),
-    viejas.length > 0 && h('p', { class: 'aviso' }, `La Plataforma no publica novedades de ${viejas.length === sal.fuentes.length ? 'ninguna fuente' : viejas[0]!.fuente === 'perfiles' ? 'los perfiles del contratante' : 'las plataformas autonómicas'} desde el ${fecha(viejas[0]!.ultimo_dato, { day: 'numeric', month: 'long' })}. Faltan los concursos más recientes.`),
+    viejas.length > 0 && h('p', { class: 'aviso' }, `Los últimos datos ${viejas.length === sal.fuentes.length ? '' : viejas[0]!.fuente === 'perfiles' ? 'de los perfiles del contratante ' : 'de las plataformas autonómicas '}son del ${fecha(viejas[0]!.ultimo_dato, { day: 'numeric', month: 'long' })}. Faltan los concursos más recientes.`),
     h('form', { class: 'filtros', role: 'search', onsubmit: (e) => e.preventDefault() },
       campo('Buscar', h('input', { type: 'search', value: f.q, placeholder: 'limpieza, software, Soria…', oninput: cambia('q') })),
       campo('Sector', h('select', { onchange: cambia('sector') }, ...opciones([['', 'Todos los sectores'], ...usados((c) => c.sector ?? undefined, cod.sectores)], f.sector))),
