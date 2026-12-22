@@ -19,7 +19,7 @@ from zoneinfo import ZoneInfo
 
 from lxml import etree
 
-from .privacidad import clase_nif, identidad, limpiar_nif, limpiar_texto
+from .privacidad import clase_nif, identidad, limpiar_nif, limpiar_texto, limpiar_titulo
 
 MADRID = ZoneInfo("Europe/Madrid")
 ESTADOS = {"PRE", "PUB", "EV", "ADJ", "RES", "ANUL"}
@@ -209,7 +209,7 @@ def leer_entrada(e, fuente: str) -> tuple[dict, list[dict], list[dict]]:
     version = {
         "estado": estado,
         "expediente": limpiar_texto(_t(s, "ContractFolderID")),
-        "titulo": None if procedimiento == SIN_PUBLICIDAD else limpiar_texto(_t(proy, "Name")),
+        "titulo": None if procedimiento == SIN_PUBLICIDAD else limpiar_titulo(_t(proy, "Name")),
         "enlace": enlace.get("href") if enlace is not None else None,
         "organo_nombre": limpiar_texto(nombre_organo),
         "organo_nif": nif_organo if clase_nif(nif_organo) == "juridica" else None,
@@ -258,7 +258,7 @@ def leer_entrada(e, fuente: str) -> tuple[dict, list[dict], list[dict]]:
         lotes.append(
             {
                 "lote": _t(x, "ID") or "?",
-                "nombre": None if procedimiento == SIN_PUBLICIDAD else limpiar_texto(_t(p, "Name")),
+                "nombre": None if procedimiento == SIN_PUBLICIDAD else limpiar_titulo(_t(p, "Name")),
                 "presupuesto": _importe(_t(p, "BudgetAmount/TaxExclusiveAmount"), "presupuesto del lote"),
                 "cpv": c[0] if c else None,
                 "nuts": _t(p, "RealizedLocation/CountrySubentityCode"),

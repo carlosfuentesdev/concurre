@@ -16,3 +16,6 @@ sources:
         config: {meta: {dagster: {asset_key: [bronce, borrados]}}}
       - name: cuarentena
         config: {meta: {dagster: {asset_key: [bronce, cuarentena]}}}
+      - name: ted
+        description: Ofertas por lote en los anuncios de adjudicación españoles de TED.
+        config: {meta: {dagster: {asset_key: [bronce, ted]}}}

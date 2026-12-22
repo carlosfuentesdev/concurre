@@ -67,3 +67,13 @@ def test_repetir_no_carga_nada_nuevo(ejecucion):
     raiz, concurre, locales = ejecucion
     concurre("cargar", "--mes", "2026-12", *locales, "--resumen", str(raiz / "otra.json"))
     assert all(r["omitido"] for r in json.loads((raiz / "otra.json").read_text(encoding="utf-8")))
+
+
+def test_los_ficheros_de_la_web(ejecucion):
+    raiz, concurre, _ = ejecucion
+    concurre("demo", "--salida", str(raiz / "web"))
+    salud = json.loads((raiz / "web" / "salud.json").read_text(encoding="utf-8"))
+    assert salud["pruebas"]["total"] == salud["pruebas"]["pasan"] > 40
+    assert {f["fuente"] for f in salud["fuentes"]} == {"perfiles", "agregadas"}
+    codigos = json.loads((raiz / "web" / "codigos.json").read_text(encoding="utf-8"))
+    assert codigos["sectores"]["45"].startswith("Trabajos de construcción")

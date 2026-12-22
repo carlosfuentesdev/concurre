@@ -15,3 +15,7 @@ dbt/dbt_packages/
 spark-warehouse/
 node_modules/
 .env
+/web/public/datos/
+/web/dist/
+/web/capturas/
+/web/test-results/

@@ -12,22 +12,14 @@ from pathlib import Path
 
 import dagster as dg
 from dagster_dbt import DbtCliResource, DbtProject, dbt_assets
+from deltalake import DeltaTable
 
 from .carga import Resumen, cargar_mes
 from .fuentes import FUENTES, meses
+from .rutas import RAIZ, carpeta_lago, carpeta_salida
 from .tablas import ESQUEMAS, Lago
 
-RAIZ = Path(__file__).resolve().parents[2]
 PRIMER_MES = "2022-01"
-
-
-def carpeta_lago() -> Path:
-    return Path(os.environ.get("CONCURRE_LAGO", RAIZ / "lago")).resolve()
-
-
-def carpeta_salida() -> Path:
-    return Path(os.environ.get("CONCURRE_SALIDA", RAIZ / "salida")).resolve()
-
 
 particiones = dg.MultiPartitionsDefinition(
     {
@@ -108,9 +100,18 @@ def cargar(
     return list(RESUMENES)
 
 
+def preparar_opcionales(lago: Lago) -> None:
+    """Tablas que se llenan aparte: si todavía no existen, vacías, para que dbt siempre pueda leerlas."""
+    from .ted import ESQUEMA
+
+    if not lago.existe("ted"):
+        DeltaTable.create(lago.ruta("ted"), schema=ESQUEMA, partition_by=["mes"])
+
+
 def transformar() -> None:
     """Modelos y pruebas de dbt. Una prueba que falla para la ejecución antes de publicar."""
     os.environ["CONCURRE_LAGO"] = carpeta_lago().as_posix()
+    preparar_opcionales(Lago(carpeta_lago()))
     salida = carpeta_salida()
     salida.mkdir(parents=True, exist_ok=True)
     os.environ.setdefault("CONCURRE_DUCKDB", (salida / "concurre.duckdb").as_posix())

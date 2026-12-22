@@ -31,6 +31,7 @@ jobs:
           args=(); for m in $MESES; do args+=(--mes "$m"); done; for f in $FUENTES; do args+=(--fuente "$f"); done
           python -m concurre cargar "${args[@]}" --resumen salida/resumen.json
       - run: python -m concurre transformar
+      - run: python -m concurre demo
       - run: python -m concurre compactar
       - if: inputs.publicar
         run: python -m concurre publicar "$ALMACEN" --mensaje "Carga manual ${{ inputs.meses }}"
@@ -38,3 +39,9 @@ jobs:
           { echo '```json'; cat salida/resumen.json; echo '```'; du -sh lago lago/*; ls -l descargas; } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v7
         with: {name: modelos, path: salida/, retention-days: 5}
+  web:
+    needs: carga
+    if: inputs.publicar && github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/web.yml
+    permissions: {contents: read, pages: write, id-token: write}
+    secrets: inherit

@@ -1,0 +1,46 @@
+name: Publicar la web
+# La página es estática: se compila con la última copia de los datos y se sube a GitHub Pages.
+on:
+  push:
+    branches: [main]
+    paths: ["web/**", ".github/workflows/web.yml"]
+  workflow_dispatch:
+  workflow_call:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+env:
+  ALMACEN: ${{ vars.ALMACEN || format('releases:{0}', github.repository) }}
+  GH_TOKEN: ${{ github.token }}
+  HF_TOKEN: ${{ secrets.HF_TOKEN }}
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: "3.12"}
+      - if: startsWith(env.ALMACEN, 'hf:')
+        run: pip install -q huggingface_hub==2.8.0
+      - run: python -m concurre traer "$ALMACEN" --solo web
+        env: {PYTHONPATH: src}
+      - uses: actions/setup-node@v7
+        with: {node-version: "24", cache: npm, cache-dependency-path: web/package-lock.json}
+      - run: npm ci
+        working-directory: web
+      - run: |
+          mv lago/web web/public/datos
+          npm --prefix web run build
+          du -sh web/dist web/dist/datos
+      - uses: actions/upload-pages-artifact@v5
+        with: {path: web/dist}
+      - id: pages
+        uses: actions/deploy-pages@v5

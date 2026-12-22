@@ -49,7 +49,8 @@ class HuggingFaceFalso:
         return [p.relative_to(self.raiz).as_posix() for p in self.raiz.rglob("*") if p.is_file()]
 
     def snapshot_download(self, repo, repo_type, allow_patterns, local_dir):
-        shutil.copytree(self.raiz, local_dir, dirs_exist_ok=True)
+        base = allow_patterns[0].removesuffix("**")
+        shutil.copytree(self.raiz / base, Path(local_dir) / base, dirs_exist_ok=True)
 
     def upload_folder(self, repo_id, repo_type, folder_path, path_in_repo, commit_message, delete_patterns):
         shutil.rmtree(self.raiz / path_in_repo, ignore_errors=True)
@@ -87,6 +88,13 @@ def _carpeta(d: Path, **tablas) -> Path:
         (d / t).mkdir(parents=True, exist_ok=True)
         (d / t / "x").write_text(texto)
     return d
+
+
+def test_se_puede_traer_una_sola_carpeta(almacen, tmp_path):
+    almacen.publicar(_carpeta(tmp_path / "o", web="1", versiones="2"), "m")
+    assert almacen.traer(tmp_path / "d", "web")
+    assert [p.name for p in (tmp_path / "d").iterdir()] == ["web"]
+    assert almacen.traer(tmp_path / "d", "nada") is False
 
 
 def test_releases_solo_sube_lo_que_cambia_y_limpia_lo_viejo(tmp_path):

@@ -178,7 +178,7 @@ class Lago:
 
     def compactar(self) -> None:
         """Junta ficheros pequeños y borra los que ya no usa la versión vigente."""
-        for nombre in [*ESQUEMAS, "cargas"]:
+        for nombre in [*ESQUEMAS, "cargas", "ted", "predicciones"]:
             if self.existe(nombre):
                 t = self.tabla(nombre)
                 t.optimize.compact(writer_properties=_ZSTD)
