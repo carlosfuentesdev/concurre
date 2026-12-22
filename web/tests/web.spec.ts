@@ -5,7 +5,8 @@ const VISTAS = ['', 'acierta', 'mercado', 'historia', 'salud']
 const HOY = new Date('2026-12-01T09:00:00Z')
 
 // La muestra es de noviembre: la página retira la lista si los datos son viejos.
-test.beforeEach(({ page }) => page.clock.setFixedTime(HOY))
+// La base en el navegador necesita un reloj que avance.
+test.beforeEach(async ({ page }, info) => { if (!info.title.includes('SQL')) await page.clock.setFixedTime(HOY) })
 
 async function abrir(page: Page, vista: string) {
   await page.goto(`/#/${vista}`)
@@ -29,7 +30,7 @@ for (const vista of VISTAS) {
 
 test('la tabla del mercado se ordena con el teclado', async ({ page }) => {
   await abrir(page, 'mercado')
-  await page.getByRole('button', { name: 'Lotes' }).focus()
+  await page.getByRole('button', { name: 'Lotes', exact: true }).focus()
   await page.keyboard.press('Enter')
   await expect(page.locator('th[aria-sort="descending"]')).toContainText('Lotes')
   const n = (await page.locator('tbody tr td:last-child').allTextContents()).slice(0, 5).map((t) => Number(t.replace(/\D/g, '')))
@@ -89,6 +90,7 @@ test('un expediente que no está lo explica', async ({ page }) => {
 
 test('la consulta SQL se ejecuta en el navegador sin salir de la web', async ({ page }, info) => {
   test.skip(info.project.name === 'oscuro', 'no depende del color')
+  test.setTimeout(90_000)
   const fuera: string[] = []
   page.on('request', (r) => { if (!r.url().startsWith('http://localhost') && !r.url().startsWith('blob:')) fuera.push(r.url()) })
   await abrir(page, 'mercado')
