@@ -66,7 +66,7 @@ test('la lista va de mayor a menor probabilidad y se filtra; el filtro queda en 
 test('con los datos caducados no se enseña ninguna lista', async ({ page }) => {
   await page.clock.setFixedTime(new Date('2026-12-20T09:00:00Z'))
   await abrir(page, '')
-  await expect(page.getByText('sin publicar novedades')).toBeVisible()
+  await expect(page.getByText('podría estar caducada')).toBeVisible()
   await expect(page.locator('.concurso')).toHaveCount(0)
 })
 
