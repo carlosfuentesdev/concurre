@@ -42,7 +42,6 @@ unit_tests:
             1.0 as ofertas_acotadas, 'A46063814' as adjudicatario_nif, timestamptz '2026-03-02' as conocido,
             date '2026-03-01' as mes_conocido, 1.0 as peso
     expect:
-      format: sql
-      rows: |
-        select 'marzo|unico' as lote_id, null::double as n_organo, null::double as poca_todo, 20 as dias_plazo
-        union all select 'abril|unico', 1.0, 1.0, 20
+      rows:
+        - {lote_id: "marzo|unico", n_organo: null, poca_todo: null, dias_plazo: 20}
+        - {lote_id: "abril|unico", n_organo: 1.0, poca_todo: 1.0, dias_plazo: 20}
