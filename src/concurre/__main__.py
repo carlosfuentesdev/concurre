@@ -78,11 +78,12 @@ def main(argv: list[str] | None = None) -> None:
         almacen.abrir(a.almacen).publicar(carpeta_lago(), a.mensaje)
         return
 
-    from . import orquesta
     from .tablas import Lago
 
     lago = Lago(carpeta_lago())
     if a.orden == "cargar":
+        from . import orquesta
+
         rs = orquesta.cargar(_pares(a), locales=dict(x.split("=", 1) for x in a.local), forzar=a.forzar)
         texto = json.dumps([r.dict() for r in rs], default=str, ensure_ascii=False, indent=1)
         print(texto)
@@ -90,6 +91,8 @@ def main(argv: list[str] | None = None) -> None:
             a.resumen.parent.mkdir(parents=True, exist_ok=True)
             a.resumen.write_text(texto, encoding="utf-8")
     elif a.orden == "transformar":
+        from . import orquesta
+
         orquesta.transformar()
     elif a.orden == "ted":
         from . import ted
