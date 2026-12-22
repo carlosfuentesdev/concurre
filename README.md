@@ -2,7 +2,7 @@
 
 **Qué concursos públicos merece la pena preparar en España, según la competencia que cabe esperar.**
 
-[Abrir la web](https://carlosfuentesdev.github.io/concurre/) · [Decisiones](docs/decisiones/README.md)
+[Abrir la web](https://carlosfuentesdev.github.io/concurre/) · [Memoria técnica (PDF)](docs/memoria/memoria.pdf) · [Decisiones](docs/decisiones/README.md)
 
 Preparar una oferta pública lleva días y una pyme no puede ir a todas. Muchos concursos acaban desiertos o con una sola
 oferta. Concurre lee cada día los anuncios de la Plataforma de Contratación del Sector Público y ordena los concursos
@@ -10,6 +10,18 @@ abiertos por la probabilidad de que haya poca competencia. También enseña cuá
 
 Es un caso propio con datos públicos reales, no el encargo de un cliente. Habla de competencia, no de irregularidades:
 que solo se presente una empresa no significa que haya nada raro.
+
+## Resultado
+
+En 35 meses que el modelo no había visto, de los lotes que puso en el 10 % de arriba acabaron con poca competencia:
+
+| Modelo | Línea base | Al azar |
+|---:|---:|---:|
+| **71,5 %** | 59,8 % | 38,9 % |
+
+La mejora sobre la línea base está entre 10,5 y 12,9 puntos con un 95 % de confianza. Son 499.921 lotes, evaluados mes a
+mes el 22 de diciembre de 2026. La [memoria](docs/memoria/memoria.pdf) explica cómo se midió y qué no funciona, y [la web](https://carlosfuentesdev.github.io/concurre/#/acierta)
+enseña siempre la evaluación vigente.
 
 ## Cómo funciona
 
@@ -26,8 +38,8 @@ flowchart LR
   M --> C[(Registro<br>a ciegas)]
 ```
 
-Dagster define el grafo y GitHub Actions lo ejecuta cada mañana. PySpark consolida la carga histórica y se compara con
-DuckDB. No hay ningún servidor encendido.
+Dagster define el grafo y GitHub Actions lo ejecuta cada mañana. PySpark consolida la [carga histórica](docs/historico.md) y se
+compara con DuckDB. No hay ningún servidor encendido.
 
 | Pieza | Dónde |
 |---|---|

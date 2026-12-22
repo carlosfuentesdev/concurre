@@ -59,6 +59,11 @@ base y lo dice.
 Las proporciones se calculan con los desenlaces hechos públicos antes del mes del concurso, no con los adjudicados
 antes: entre una cosa y otra pasan semanas. Hay una prueba que lo vigila. La evaluación entrena de nuevo para cada mes.
 
+Se aprende solo de concursos vistos en plazo y publicados al menos 180 días antes. Los que tienen poca competencia se
+resuelven antes, y aprender de lo recién conocido inflaba las probabilidades unos 4 puntos.
+
+- **En contra:** el modelo tarda medio año en enterarse de un cambio del mercado.
+
 ## 9. Una web estática que lleva dentro sus datos
 
 No hay servidor ni base de datos encendida: la página sigue en pie aunque el proceso se pare. Las consultas SQL las
@@ -71,3 +76,16 @@ ajeno. Se guarda en el formato de la versión 1.0, que es el que entienden todas
 
 Una prueba de datos que no pasa detiene la ejecución antes de escribir en el almacén. La web se queda con lo anterior,
 avisa a los tres días sin novedades y a los catorce retira la lista de concursos.
+
+## 11. Un recuento de ofertas que no puede ser cierto no se usa
+
+Algunos órganos rellenan las ofertas recibidas con el número de ganadores. Si uno adjudica 50 o más lotes en un año y casi
+nunca declara más ofertas que ganadores, su recuento de ese año se marca y no cuenta para nada. Es una regla, no una lista
+de nombres, y otra prueba comprueba que ninguno se cuela.
+
+- **En contra:** puede descartar a algún órgano que de verdad tenga siempre un solo candidato.
+
+## 12. Un día sin conexión no es un fallo
+
+Hacienda no contesta a algunas máquinas de GitHub. La pasada diaria avisa y sigue con lo que tenga, porque al día siguiente
+relee el mes entero. Un cambio de formato sí para la publicación, y tres días sin novedades abren una incidencia.
