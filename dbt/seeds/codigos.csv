@@ -1,0 +1,68 @@
+campo,codigo,nombre
+estado,PRE,Anuncio Previo
+estado,PUB,EN PLAZO
+estado,EV,PENDIENTE DE ADJUDICACION
+estado,ADJ,Adjudicada
+estado,RES,Resuelta
+estado,ANUL,Anulada
+procedimiento,1,Abierto
+procedimiento,2,Restringido
+procedimiento,3,Negociado sin publicidad
+procedimiento,4,Negociado con publicidad
+procedimiento,5,Diálogo competitivo
+procedimiento,6,Contrato menor
+procedimiento,7,Derivado de acuerdo marco
+procedimiento,100,Normas internas
+procedimiento,999,Otros
+procedimiento,8,Concurso de proyectos
+procedimiento,9,Abierto simplificado
+procedimiento,10,Asociación para la innovación
+procedimiento,11,Derivado de asociación para la innovación
+procedimiento,12,Basado en un sistema dinámico de adquisición
+procedimiento,13,Licitación con negociación
+procedimiento,14,Abierto simplificado abreviado
+tipo,1,Suministros
+tipo,2,Servicios
+tipo,3,Obras
+tipo,21,Gestión de Servicios Públicos
+tipo,22,Concesión de Servicios
+tipo,31,Concesión de Obras Públicas
+tipo,32,Concesión de Obras
+tipo,40,Colaboración entre el sector público y sector privado
+tipo,7,Administrativo especial
+tipo,8,Privado
+tipo,50,Patrimonial
+resultado,1,Adjudicado Provisionalmente
+resultado,2,Adjudicado Definitivamente
+resultado,3,Desierto
+resultado,4,Desistimiento
+resultado,5,Renuncia
+resultado,6,Desierto Provisionalmente
+resultado,7,Desierto Definitivamente
+resultado,8,Adjudicado
+resultado,9,Formalizado
+resultado,10,Licitador mejor valorado
+resultado,11,Encargo Formalizado
+organo_tipo,1,Autoridad estatal
+organo_tipo,2,Autoridad regional
+organo_tipo,3,Autoridad local
+organo_tipo,4,Organismo de Derecho público
+organo_tipo,5,Otras Entidades del Sector Público
+organo_tipo,6,Organismo de Derecho público bajo el control de una autoridad estatal
+organo_tipo,7,Organismo de Derecho público bajo el control de una autoridad regional
+organo_tipo,8,Organismo de Derecho público bajo el control de una autoridad local
+organo_tipo,9,Empresa pública bajo el control de una autoridad estatal
+organo_tipo,10,Empresa pública bajo el control de una autoridad regional
+organo_tipo,11,Empresa pública bajo el control de una autoridad local
+organo_tipo,12,Entidad con derechos especiales o exclusivos
+sistema,0,No aplica
+sistema,1,Establecimiento del Acuerdo Marco
+sistema,2,Establecimiento del Sistema Dinámico de Adquisición
+sistema,3,Contrato basado en un Acuerdo Marco
+sistema,4,Contrato basado en un Sistema Dinámico de Adquisición
+urgencia,1,Ordinaria
+urgencia,2,Urgente
+urgencia,3,Emergencia
+presentacion,1,Electrónica
+presentacion,2,Manual
+presentacion,3,Manual y/o Electrónica

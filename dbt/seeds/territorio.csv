@@ -1,0 +1,90 @@
+nuts,nivel,nombre,comunidad_nuts,comunidad
+ES,0,España,,
+ES1,1,Noroeste,,
+ES11,2,Galicia,ES11,Galicia
+ES111,3,A Coruña,ES11,Galicia
+ES112,3,Lugo,ES11,Galicia
+ES113,3,Ourense,ES11,Galicia
+ES114,3,Pontevedra,ES11,Galicia
+ES12,2,Principado de Asturias,ES12,Principado de Asturias
+ES120,3,Asturias,ES12,Principado de Asturias
+ES13,2,Cantabria,ES13,Cantabria
+ES130,3,Cantabria,ES13,Cantabria
+ES2,1,Noreste,,
+ES21,2,País Vasco,ES21,País Vasco
+ES211,3,Araba/Álava,ES21,País Vasco
+ES212,3,Gipuzkoa,ES21,País Vasco
+ES213,3,Bizkaia,ES21,País Vasco
+ES22,2,Comunidad Foral de Navarra,ES22,Comunidad Foral de Navarra
+ES220,3,Navarra,ES22,Comunidad Foral de Navarra
+ES23,2,La Rioja,ES23,La Rioja
+ES230,3,La Rioja,ES23,La Rioja
+ES24,2,Aragón,ES24,Aragón
+ES241,3,Huesca,ES24,Aragón
+ES242,3,Teruel,ES24,Aragón
+ES243,3,Zaragoza,ES24,Aragón
+ES3,1,Comunidad de Madrid,,
+ES30,2,Comunidad de Madrid,ES30,Comunidad de Madrid
+ES300,3,Madrid,ES30,Comunidad de Madrid
+ES4,1,Centro (ES),,
+ES41,2,Castilla y León,ES41,Castilla y León
+ES411,3,Ávila,ES41,Castilla y León
+ES412,3,Burgos,ES41,Castilla y León
+ES413,3,León,ES41,Castilla y León
+ES414,3,Palencia,ES41,Castilla y León
+ES415,3,Salamanca,ES41,Castilla y León
+ES416,3,Segovia,ES41,Castilla y León
+ES417,3,Soria,ES41,Castilla y León
+ES418,3,Valladolid,ES41,Castilla y León
+ES419,3,Zamora,ES41,Castilla y León
+ES42,2,Castilla-La Mancha,ES42,Castilla-La Mancha
+ES421,3,Albacete,ES42,Castilla-La Mancha
+ES422,3,Ciudad Real,ES42,Castilla-La Mancha
+ES423,3,Cuenca,ES42,Castilla-La Mancha
+ES424,3,Guadalajara,ES42,Castilla-La Mancha
+ES425,3,Toledo,ES42,Castilla-La Mancha
+ES43,2,Extremadura,ES43,Extremadura
+ES431,3,Badajoz,ES43,Extremadura
+ES432,3,Cáceres,ES43,Extremadura
+ES5,1,Este,,
+ES51,2,Cataluña,ES51,Cataluña
+ES511,3,Barcelona,ES51,Cataluña
+ES512,3,Girona,ES51,Cataluña
+ES513,3,Lleida,ES51,Cataluña
+ES514,3,Tarragona,ES51,Cataluña
+ES52,2,Comunitat Valenciana,ES52,Comunitat Valenciana
+ES521,3,Alicante/Alacant,ES52,Comunitat Valenciana
+ES522,3,Castellón/Castelló,ES52,Comunitat Valenciana
+ES523,3,Valencia/València,ES52,Comunitat Valenciana
+ES53,2,Illes Balears,ES53,Illes Balears
+ES531,3,Eivissa y Formentera,ES53,Illes Balears
+ES532,3,Mallorca,ES53,Illes Balears
+ES533,3,Menorca,ES53,Illes Balears
+ES6,1,Sur,,
+ES61,2,Andalucía,ES61,Andalucía
+ES611,3,Almería,ES61,Andalucía
+ES612,3,Cádiz,ES61,Andalucía
+ES613,3,Córdoba,ES61,Andalucía
+ES614,3,Granada,ES61,Andalucía
+ES615,3,Huelva,ES61,Andalucía
+ES616,3,Jaén,ES61,Andalucía
+ES617,3,Málaga,ES61,Andalucía
+ES618,3,Sevilla,ES61,Andalucía
+ES62,2,Región de Murcia,ES62,Región de Murcia
+ES620,3,Murcia,ES62,Región de Murcia
+ES63,2,Ciudad de Ceuta,ES63,Ciudad de Ceuta
+ES630,3,Ceuta,ES63,Ciudad de Ceuta
+ES64,2,Ciudad de Melilla,ES64,Ciudad de Melilla
+ES640,3,Melilla,ES64,Ciudad de Melilla
+ES7,1,Canarias,,
+ES70,2,Canarias,ES70,Canarias
+ES703,3,El Hierro,ES70,Canarias
+ES704,3,Fuerteventura,ES70,Canarias
+ES705,3,Gran Canaria,ES70,Canarias
+ES706,3,La Gomera,ES70,Canarias
+ES707,3,La Palma,ES70,Canarias
+ES708,3,Lanzarote,ES70,Canarias
+ES709,3,Tenerife,ES70,Canarias
+ESZ,1,Extra-Regio NUTS 1,,
+ESZZ,2,Extra-Regio NUTS 2,ESZZ,Extra-Regio NUTS 2
+ESZZZ,3,Extra-Regio NUTS 3,ESZZ,Extra-Regio NUTS 2

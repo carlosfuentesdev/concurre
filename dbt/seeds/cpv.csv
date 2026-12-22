@@ -1,0 +1,1320 @@
+codigo,nivel,nombre
+03,2,"Productos de la agricultura, ganadería, pesca, silvicultura y productos afines"
+031,3,Productos de la agricultura y horticultura
+0311,4,"Cultivos, productos comerciales de jardinería y horticultura"
+0312,4,Productos de horticultura y viveros
+0313,4,Cultivos de especias y de plantas para bebidas
+0314,4,Productos de origen animal y productos afines
+032,3,"Cereales, patatas, hortalizas, frutas y frutos de cáscara"
+0321,4,Cereales y patatas
+0322,4,"Hortalizas, frutas y frutos de cáscara"
+033,3,"Productos de la ganadería, la caza y la pesca"
+0331,4,"Pescado, crustáceos y productos acuáticos"
+0332,4,Ganado y animales pequeños
+0333,4,Productos de animales de granja
+0334,4,Marcas auriculares para animales
+034,3,Productos de la silvicultura y de la explotación forestal
+0341,4,Madera
+0342,4,Gomas
+0343,4,Corcho
+0344,4,Productos de la silvicultura
+0345,4,Productos de vivero
+0346,4,Pasta de celulosa
+09,2,"Derivados del petróleo, combustibles, electricidad y otras fuentes de energía"
+091,3,Combustibles
+0911,4,Combustibles sólidos
+0912,4,Combustibles gaseosos
+0913,4,Petróleo y destilados
+092,3,"Productos del petróleo, del carbón y de aceites minerales"
+0921,4,Preparados lubricantes
+0922,4,"Vaselina, ceras del petróleo y gasolinas especiales"
+0923,4,Petróleo (crudo)
+0924,4,Productos derivados del carbón o de aceites minerales
+093,3,"Electricidad, calefacción, energías solar y nuclear"
+0931,4,Electricidad
+0932,4,"Vapor, agua caliente y productos afines"
+0933,4,Energía solar
+0934,4,Combustibles nucleares
+14,2,"Productos de la minería, de metales de base y productos afines"
+142,3,Arena y arcilla
+1421,4,"Grava, arena, piedras machacadas y agregados"
+1422,4,Arcilla y caolín
+143,3,Minerales químicos y abonos minerales
+1431,4,Abonos minerales
+1432,4,Minerales químicos
+144,3,Sal y cloruro de sodio puro
+1441,4,Sal gema
+1442,4,Sal marina
+1443,4,Sal evaporada y cloruro de sodio puro
+1445,4,Salmuera
+145,3,Productos relacionados con la explotación de minas y canteras
+1452,4,Piedras preciosas y semipreciosas; piedra pómez; esmeril; abrasivos naturales; otros minerales y metales preciosos
+146,3,Minerales metálicos y aleaciones
+1461,4,Minerales metálicos
+1462,4,Aleaciones
+1463,4,"Escoria y batiduras, desperdicios y desechos ferrosos"
+147,3,Metales comunes
+1471,4,"Hierro, plomo, zinc, estaño y cobre"
+1472,4,"Aluminio, níquel, escandio, titanio y vanadio"
+1473,4,"Cromo, manganeso, cobalto, itrio y circonio"
+1474,4,"Molibdeno, tecnecio, rutenio y rodio"
+1475,4,"Cadmio, lutecio, hafnio, tantalio y wolframio"
+1476,4,"Iridio, galio, indio, talio y bario"
+1477,4,"Cesio, estroncio, rubidio y calcio"
+1478,4,"Potasio, magnesio, sodio y litio"
+1479,4,"Niobio, osmio, renio y paladio"
+148,3,Productos minerales no metálicos diversos
+1481,4,Productos abrasivos
+1482,4,Vidrio
+1483,4,Fibras de vidrio
+149,3,Materias primas secundarias de recuperación
+1491,4,Materias primas metálicas secundarias de recuperación
+1492,4,Materias primas no metálicas secundarias de recuperación
+1493,4,Cenizas y residuos que contengan metales
+15,2,"Alimentos, bebidas, tabaco y productos afines"
+151,3,"Productos de origen animal, carne y productos cárnicos"
+1511,4,Carne
+1513,4,Productos cárnicos
+152,3,Pescado preparado y en conserva
+1521,4,"Filetes de pescado, hígados y huevas de pescado"
+1522,4,"Pescado, filetes de pescado y otros tipos de carne de pescado congelados"
+1523,4,Pescado seco o salado; en salmuera; ahumado
+1524,4,Pescado en conserva o en lata y otros pescados preparados o en conserva
+1525,4,Mariscos
+153,3,"Frutas, legumbres y hortalizas y productos conexos"
+1531,4,Patatas y productos a base de patatas
+1532,4,Zumos de frutas y hortalizas
+1533,4,Frutas y hortalizas elaboradas
+154,3,Aceites y grasas animales o vegetales
+1541,4,Aceites y grasas animales o vegetales en bruto
+1542,4,Aceites y grasas refinados
+1543,4,Grasas comestibles
+155,3,Productos lácteos
+1551,4,Leche y nata (crema)
+1553,4,Mantequilla
+1554,4,Queso
+1555,4,Productos lácteos diversos
+156,3,"Productos de molinería, almidones y productos de almidón"
+1561,4,Productos de molinería
+1562,4,Almidones y productos amiláceos
+157,3,Alimentos para el ganado
+1571,4,Alimentos preparados para animales de granja y otros animales
+158,3,Productos alimenticios diversos
+1581,4,"Productos de panificación, pasteles y productos de pastelería frescos"
+1582,4,Biscotes y galletas; pasteles y productos de pastelería conservados
+1583,4,Azúcar y productos conexos
+1584,4,Cacao; chocolate y productos de confitería
+1585,4,Pastas alimenticias
+1586,4,"Café, té y productos conexos"
+1587,4,Condimentos y sazonadores
+1588,4,Productos alimenticios especiales
+1589,4,Productos alimenticios diversos y alimentos secos
+159,3,"Bebidas, tabaco y productos relacionados"
+1591,4,Bebidas alcohólicas destiladas
+1593,4,Vinos
+1594,4,Sidra y otros vinos a base de fruta
+1595,4,Bebidas fermentadas no destiladas
+1596,4,Cerveza de malta
+1598,4,Bebidas sin alcohol
+1599,4,"Tabaco, productos de tabaco y artículos afines"
+16,2,Maquinaria agrícola
+161,3,"Máquinas, aparatos y artefactos agrícolas, hortícolas o silvícolas, para la preparación o el trabajo del suelo o para el cultivo"
+1611,4,Arados o gradas de disco
+1612,4,"Gradas, escarificadores, cultivadores, escardadoras o binadoras"
+1613,4,"Sembradoras, plantadoras o transplantadoras"
+1614,4,Esparcidores de estiércol
+1615,4,Rodillos para césped o terrenos de deporte
+1616,4,Equipo diverso para jardinería
+163,3,Cosechadoras
+1631,4,Máquinas segadoras
+1632,4,Máquinas para henificar
+1633,4,Prensas para paja o forraje
+1634,4,Cosechadoras y trilladoras
+164,3,Aparatos de pulverizar para la agricultura o la horticultura
+165,3,"Remolques y semirremolques, autocargadores o autodescargadores, para usos agrícolas"
+1651,4,Remolques autocargadores para usos agrícolas
+1652,4,Remolques autodescargadores para usos agrícolas
+1653,4,Semirremolques autocargadores para usos agrícolas
+1654,4,Semirremolques autodescargadores para usos agrícolas
+166,3,Maquinaria agrícola o forestal especializada
+1661,4,"Máquinas para la limpieza o la clasificación de huevos, frutas u otros productos agrícolas"
+1662,4,Ordeñadoras
+1663,4,Máquinas para preparar alimentos para animales
+1664,4,Máquinas y aparatos para la apicultura
+1665,4,Máquinas y aparatos para la avicultura
+167,3,Tractores
+1671,4,Motocultores
+1672,4,Tractores usados
+1673,4,Motores de tracción
+168,3,Partes de maquinaria agrícola y forestal
+1681,4,Partes de maquinaria agrícola
+1682,4,Partes de maquinaria forestal
+18,2,"Prendas de vestir, calzado, artículos de viaje y accesorios"
+181,3,"Ropa de trabajo, ropa de trabajo especial y accesorios"
+1811,4,Indumentaria de trabajo
+1813,4,Ropa para trabajos especiales
+1814,4,Accesorios de ropa de trabajo
+182,3,Ropa exterior
+1821,4,Abrigos
+1822,4,Ropa para la intemperie
+1823,4,Ropa exterior diversa
+183,3,Prendas de vestir
+1831,4,Ropa interior
+1832,4,"Sostenes, corsés, ligas y prendas similares"
+1833,4,Camisetas y camisas
+184,3,Prendas de vestir y accesorios especiales
+1841,4,Prendas de vestir especiales
+1842,4,Complementos de vestir
+1844,4,Sombreros y tocados
+1845,4,Cierres para prendas de vestir
+185,3,"Joyas, relojes y artículos conexos"
+1851,4,Joyas y artículos conexos
+1852,4,Relojería para uso personal
+1853,4,Regalos y premios
+186,3,Pieles y artículos de piel
+1861,4,Artículos de piel
+1862,4,Pieles
+188,3,Calzado
+1881,4,Calzado distinto del calzado deportivo y de protección
+1882,4,Calzado deportivo
+1883,4,Calzado de protección
+1884,4,Partes de calzado
+189,3,"Artículos de viaje, talabartería, sacos y bolsas"
+1891,4,Artículos de talabartería
+1892,4,Artículos de viaje
+1893,4,Sacos y talegas
+19,2,"Piel y textiles, materiales de plástico y caucho"
+191,3,Cuero
+1911,4,Cuero agamuzado
+1912,4,Cuero de bovinos o equinos
+1913,4,"Cuero de oveja, cabra o cerdo"
+1914,4,"Piel de otros animales, cuero reconstituido y otros cueros"
+1916,4,Correas de reloj
+1917,4,Artículos de cuero usados en maquinaria o aparatos mecánicos
+192,3,Telas y artículos conexos
+1921,4,Tejidos
+1922,4,Tejidos de lana
+1923,4,Tejidos de lino
+1924,4,Tejidos especiales
+1925,4,Tejidos de punto o de ganchillo
+1926,4,Tela
+1927,4,Materias textiles no tejidas
+1928,4,"Lana, cueros y pieles"
+194,3,Hilados e hilos textiles
+1941,4,Fibras textiles naturales
+1942,4,Fibras textiles artificiales
+1943,4,Hilados e hilos textiles de fibras naturales
+1944,4,Hilados o hilos sintéticos
+195,3,Caucho y plásticos
+1951,4,Productos de caucho
+1952,4,Productos de plástico
+196,3,"Residuos de cuero, textiles, de caucho y de plástico"
+1961,4,Residuos de cuero
+1962,4,Residuos textiles
+1963,4,Residuos de caucho
+1964,4,Sacos y bolsas de polietileno para residuos
+197,3,Caucho y fibras sintéticos
+1971,4,Caucho sintético
+1972,4,Fibras sintéticas
+1973,4,Fibras artificiales
+22,2,Impresos y productos relacionados
+221,3,"Libros impresos, folletos y prospectos"
+2211,4,Libros impresos
+2212,4,Publicaciones
+2213,4,Guías
+2214,4,Prospectos
+2215,4,Folletos
+2216,4,Opúsculos
+222,3,"Periódicos, revistas especializadas, publicaciones periódicas y revistas"
+2221,4,Periódicos
+223,3,"Tarjetas postales, tarjetas de felicitación y otro material impreso"
+2231,4,Tarjetas postales
+2232,4,Tarjetas de felicitación
+224,3,"Sellos, talonarios de cheques, billetes de banco, certificados de acciones, material de publicidad comercial, catálogos y manuales"
+2241,4,Sellos
+2242,4,Papel timbrado
+2243,4,Billetes de banco
+2244,4,Talonarios de cheques
+2245,4,Impresos infalsificables
+2246,4,"Material de publicidad comercial, catálogos comerciales y manuales"
+2247,4,Manuales
+225,3,Clisés o cilindros de imprenta u otros medios de impresión
+2251,4,Planchas offset
+2252,4,Equipo de grabado en seco
+226,3,Tinta
+2261,4,Tinta de imprenta
+228,3,"Libros registro, libros de contabilidad, clasificadores, impresos y otros artículos de papelería, de papel o cartón"
+2281,4,Libros registro de papel o cartón
+2282,4,Formularios
+2283,4,Cuadernos de ejercicios
+2284,4,Álbumes para muestras
+2285,4,Clasificadores y accesorios para clasificadores
+229,3,Impresos varios
+2299,4,"Papel de periódico, papeles fabricados a mano y otros papeles y cartones sin recubrir, para usos gráficos"
+24,2,Productos químicos
+241,3,Gases
+2411,4,Gases industriales
+242,3,Tintes y pigmentos
+2421,4,"Óxidos, peróxidos e hidróxidos"
+2422,4,Extractos curtientes o tintóreos; taninos y materias colorantes
+243,3,Productos químicos inorgánicos y orgánicos básicos
+2431,4,Productos químicos inorgánicos básicos
+2432,4,Productos químicos orgánicos básicos
+244,3,Abonos y compuestos nitrogenados
+2441,4,Abonos nitrogenados
+2442,4,Abonos fosfatados
+2443,4,Abonos de origen animal o vegetal
+2444,4,Abonos diversos
+2445,4,Productos agroquímicos
+245,3,Materias plásticas en formas primarias
+2451,4,Polímeros de etileno en formas primarias
+2452,4,Polímeros de propileno en formas primarias
+2453,4,Polímeros de estireno en formas primarias
+2454,4,Polímeros de vinilo en formas primarias
+2455,4,Poliésteres en formas primarias
+2456,4,Poliamidas en formas primarias
+2457,4,Resinas uréicas en formas primarias
+2458,4,Resinas amínicas en formas primarias
+2459,4,Siliconas en formas primarias
+246,3,Explosivos
+2461,4,Explosivos preparados
+249,3,Productos químicos puros y otros productos químicos
+2491,4,Colas
+2492,4,Aceites esenciales
+2493,4,Productos químicos para fotografía
+2495,4,Productos químicos para fines específicos
+2496,4,Productos químicos diversos
+30,2,"Máquinas, equipo y artículos de oficina y de informática, excepto mobiliario y paquetes de software"
+301,3,"Máquinas, equipo y artículos de oficina, excepto ordenadores, impresoras y mobiliario"
+3011,4,Máquinas de tratamiento de textos
+3012,4,"Fotocopiadoras, máquinas offset e impresoras"
+3013,4,Equipo para oficinas de correos
+3014,4,Máquinas de calcular y máquinas de contabilidad
+3015,4,Máquinas de escribir
+3016,4,Tarjetas magnéticas
+3017,4,Etiquetadoras
+3018,4,Máquinas de escribir y endosar cheques
+3019,4,Equipo y artículos de oficina diversos
+302,3,Equipo y material informático
+3021,4,Máquinas procesadoras de datos (hardware)
+3022,4,Equipo de cartografía digital
+3023,4,Equipo relacionado con la informática
+31,2,"Máquinas, aparatos, equipo y productos consumibles eléctricos; iluminación"
+311,3,"Motores, generadores y transformadores eléctricos"
+3111,4,Motores eléctricos
+3112,4,Generadores
+3113,4,Alternadores
+3114,4,Torres de enfriamiento
+3115,4,Reactancias para lámparas o tubos de descarga
+3116,4,"Partes de motores, generadores y transformadores eléctricos"
+3117,4,Transformadores
+312,3,Aparatos de distribución y control de electricidad
+3121,4,Aparatos eléctricos de conmutación o protección de circuitos eléctricos
+3122,4,Componentes de circuitos eléctricos
+3123,4,Partes de aparatos de distribución o control de electricidad
+313,3,Hilos y cables aislados
+3131,4,Redes de distribución
+3132,4,Cables de distribución eléctrica
+3133,4,Cable coaxial
+3134,4,"Accesorios de cables, aislados"
+3135,4,Conductores eléctricos para datos y control
+314,3,"Acumuladores, pilas y baterías de pilas"
+3141,4,Pilas
+3142,4,Baterías de pilas
+3143,4,Acumuladores eléctricos
+3144,4,Baterías
+315,3,Material de iluminación y lámparas eléctricas
+3151,4,Lámparas eléctricas de filamento
+3152,4,Lámparas y accesorios de iluminación
+3153,4,Partes de lámparas y material de alumbrado
+316,3,Equipo y aparatos eléctricos
+3161,4,Material eléctrico para motores y vehículos
+3162,4,Aparatos de señalización acústica o visual
+3163,4,Imanes
+3164,4,Máquinas y aparatos con una función propia
+3165,4,Accesorios de aislamiento
+3166,4,Electrodos de carbón
+3167,4,Partes eléctricas de maquinaria o aparatos
+3168,4,Materiales y accesorios eléctricos
+317,3,"Material electrónico, electromecánico y electrotécnico"
+3171,4,Equipo electrónico
+3172,4,Equipo electromecánico
+3173,4,Equipo electrotécnico
+32,2,"Equipos de radio, televisión, comunicaciones y telecomunicaciones y equipos conexos"
+322,3,"Aparatos transmisores de radiotelefonía, radiotelegrafía, radiodifusión y televisión"
+3221,4,Equipo de radiodifusión
+3222,4,Aparatos transmisores de televisión sin receptor
+3223,4,Radiotransmisores con receptor
+3224,4,Cámaras de televisión
+3225,4,Teléfonos móviles
+3226,4,Equipo de transmisión de datos
+3227,4,Aparatos de transmisión digital
+323,3,"Receptores de televisión y radio, y aparatos de grabación o reproducción de sonido o imagen"
+3231,4,Receptores de radiodifusión
+3232,4,Equipo audiovisual y de televisión
+3233,4,Aparatos de grabación y reproducción de imágenes y sonido
+3234,4,Micrófonos y altavoces
+3235,4,Partes de equipo de sonido y vídeo
+3236,4,Equipo de intercomunicación
+324,3,Redes
+3241,4,Red de área local
+3242,4,Equipo de red
+3243,4,Red de área extendida
+3244,4,Equipo de telemetría y equipo terminal
+325,3,Equipo y material para telecomunicaciones
+3251,4,Sistema inalámbrico de telecomunicaciones
+3252,4,Equipo y cable de telecomunicaciones
+3253,4,Equipo del tipo usado para comunicaciones por satélite
+3254,4,Cuadros de conmutadores
+3255,4,Equipo telefónico
+3256,4,Materiales de fibra óptica
+3257,4,Equipo de comunicaciones
+3258,4,Equipo de datos
+33,2,"Equipamiento y artículos médicos, farmacéuticos y de higiene personal"
+331,3,Equipamiento médico
+3311,4,"Equipos de imaginería para uso médico, odontológico y veterinario"
+3312,4,Dispositivos de exploración y registro
+3313,4,Instrumental y aparatos de odontología y sus especialidades
+3314,4,Material médico fungible
+3315,4,"Aparatos de radioterapia, mecanoterapia, electroterapia y fisioterapia"
+3316,4,Técnicas operatorias
+3317,4,Anestesia y reanimación
+3318,4,Asistencia funcional
+3319,4,Instrumentos y aparatos médicos diversos
+336,3,Productos farmacéuticos
+3361,4,Medicamentos para el aparato digestivo y el metabolismo
+3362,4,"Medicamentos para la sangre, para los órganos hematopoyéticos y para el aparato cardiovascular"
+3363,4,Medicamentos usados en dermatología y para el sistema musculo-esquelético
+3364,4,Medicamentos para el sistema génito-urinario y hormonas
+3365,4,"Antiinfecciosos generales para uso sistémico, vacunas, antineoplásicos e inmunomoduladores"
+3366,4,Medicamentos para el sistema nervioso y los órganos de los sentidos
+3367,4,Medicamentos para el aparato respiratorio
+3368,4,Artículos farmacéuticos
+3369,4,Medicamentos diversos
+337,3,Productos para la higiene personal
+3371,4,"Perfumes, artículos de tocador y preservativos"
+3372,4,Cuchillas y estuches de manicura o pedicura
+3373,4,Productos para el cuidado de los ojos y lentes correctoras
+3374,4,Productos para el cuidado de manos y uñas
+3375,4,Productos para el cuidado del bebé
+3376,4,"Papel higiénico, pañuelos, toallas y servilletas"
+3377,4,Artículos de papel para uso sanitario e higiénico
+3379,4,"Artículos de vidrio para laboratorio, higiene o farmacia"
+339,3,Equipo y material para institutos anatómico-forenses y depósitos de cadáveres
+3391,4,Instrumental y material para disección anatomopatológica
+3392,4,Equipo y suministros para autopsia
+3393,4,Mobiliario para autopsia
+3394,4,Equipos y material para el transporte y depósito de cadáveres
+3395,4,Equipo y material para medicina legal
+3396,4,Equipo y material de embalsamamiento
+3397,4,Equipo y material para cadáveres
+34,2,Equipos de transporte y productos auxiliares
+341,3,Vehículos de motor
+3411,4,Automóviles para pasajeros
+3412,4,Vehículos de motor para el transporte de diez o más personas
+3413,4,Vehículos de motor para el transporte de mercancías
+3414,4,Vehículos pesados
+3415,4,Simuladores
+342,3,"Carrocerías para vehículos, remolques o semirremolques"
+3421,4,Carrocerías para vehículos
+3422,4,"Remolques, semirremolques y contenedores móviles"
+343,3,Partes y accesorios para vehículos y sus motores
+3431,4,Motores y piezas de motores (vehículos)
+3432,4,"Piezas de recambio mecánicas, excepto motores y partes de motores"
+3433,4,"Repuestos para vehículos de transporte de mercancías, camionetas y automóviles"
+3435,4,Neumáticos para vehículos ligeros y para vehículos pesados
+3436,4,Asientos para aeronaves civiles
+3437,4,Asientos para vehículos de motor
+3439,4,Accesorios para tractor
+344,3,"Motocicletas, bicicletas y sidecares"
+3441,4,Motocicletas
+3442,4,Motocicletas ligeras y bicicletas con motor auxiliar
+3443,4,Bicicletas
+345,3,Buques y barcos
+3451,4,Buques
+3452,4,Barcos
+346,3,"Locomotoras de ferrocarril y de tranvía, material móvil y sus partes"
+3461,4,Locomotoras y ténderes
+3462,4,Material móvil
+3463,4,Partes de locomotoras de ferrocarril o tranvía o material móvil; equipo de control del tráfico de ferrocarriles
+3464,4,Elementos automotores
+347,3,Aeronaves y naves espaciales
+3471,4,"Helicópteros, aviones, naves espaciales y otras aeronaves propulsadas"
+3472,4,"Globos aerostáticos, dirigibles y otras aeronaves sin propulsión"
+3473,4,"Partes de aeronaves, naves espaciales y helicópteros"
+3474,4,"Equipamiento, entrenadores, simuladores de vuelo y sus partes para aeronaves o naves espaciales"
+349,3,Medios de transporte y piezas de recambio diversos
+3491,4,"Carros de tracción animal o manual, otros vehículos sin propulsión mecánica, carritos para equipaje y piezas de recambio diversas"
+3492,4,Equipo para carreteras
+3493,4,Equipo marino
+3494,4,Equipo ferroviario
+3495,4,Equipamiento con amplia capacidad de carga
+3496,4,Equipo aeroportuario
+3497,4,Equipo para monitorización del tráfico
+3498,4,Billetes de transporte
+3499,4,"Equipo de control, seguridad, señalización e iluminación"
+35,2,"Equipo de seguridad, extinción de incendios, policía y defensa"
+351,3,Equipo de emergencia y seguridad
+3511,4,"Equipo de extinción de incendios, salvamento y seguridad"
+3512,4,Sistemas y dispositivos de vigilancia y seguridad
+352,3,Equipo para policía
+3521,4,Blancos para práctica de tiro
+3522,4,Equipo antidisturbios
+3523,4,Esposas
+3524,4,Sirenas
+3525,4,Repelentes para ataques caninos
+3526,4,Señales de policía
+353,3,"Armas, municiones y sus partes"
+3531,4,Armas diversas
+3532,4,Armas de fuego
+3533,4,Municiones
+3534,4,Partes de armas de fuego y municiones
+354,3,Vehículos militares y sus partes
+3541,4,Vehículos militares blindados
+3542,4,Partes de vehículos militares
+355,3,Buques de guerra y sus partes
+3551,4,Buques de guerra
+3552,4,Partes de buques de guerra
+356,3,"Aeronaves militares, misiles y naves espaciales"
+3561,4,Aeronaves militares
+3562,4,Misiles
+3563,4,Naves especiales militares
+3564,4,Partes de equipos aeroespaciales militares
+357,3,Sistemas electrónicos militares
+3571,4,"Sistemas de mando, control, comunicación e informáticos"
+3572,4,"Inteligencia, vigilancia, adquisición de objetivos y reconocimiento"
+3573,4,Sistemas de guerra electrónica y contramedidas
+3574,4,Simuladores de combate
+358,3,Equipo individual y de apoyo
+3581,4,Equipo individual
+3582,4,Equipo de apoyo
+37,2,"Instrumentos musicales, artículos deportivos, juegos, juguetes, artículos de artesanía, materiales artísticos y accesorios"
+373,3,Instrumentos musicales y sus partes
+3731,4,Instrumentos musicales
+3732,4,Partes y accesorios de instrumentos musicales
+374,3,Artículos y material deportivo
+3741,4,Equipo para deportes al aire libre
+3742,4,Equipo de gimnasio
+3743,4,Equipo para boxeo
+3744,4,Equipo para el ejercicio físico
+3745,4,Equipo para deportes practicados en terreno de juego y en cancha
+3746,4,Juegos de tiro y mesa y sus equipos
+3747,4,Equipo para golf y bolos
+3748,4,Máquinas y aparatos para actividades de ocio
+375,3,Juegos y juguetes; atracciones de feria
+3751,4,Muñecas
+3752,4,Juguetes
+3753,4,"Artículos para parques de atracciones, juegos de mesa o de salón"
+3754,4,Máquinas de juego
+378,3,Artículos para trabajos artesanales y artísticos
+3781,4,Artículos para trabajos artesanales
+3782,4,Artículos para trabajos artísticos
+38,2,"Equipo de laboratorio, óptico y de precisión (excepto gafas)"
+381,3,Instrumentos de navegación y meteorológicos
+3811,4,Instrumentos de navegación
+3812,4,Instrumentos de meteorología
+382,3,Instrumentos geológicos y geofísicos
+3821,4,Brújulas geológicas
+3822,4,Aparatos de prospección geológica
+3823,4,Instrumentos geofísicos electromagnéticos
+3824,4,Instrumentos geofísicos de medición de la gravedad
+3825,4,Instrumentos geofísicos de polarización inducida (PI)
+3826,4,Instrumentos geofísicos de magnetometría
+3827,4,Instrumentos geofísicos de resistividad
+3828,4,Gravímetros
+3829,4,"Instrumentos y aparatos de geodesia, hidrografía, oceanografía e hidrología"
+383,3,Instrumentos de medición
+3831,4,Balanzas de precisión
+3832,4,Mesas de dibujo
+3833,4,Instrumentos de uso manual para medir longitudes
+3834,4,Instrumentos de medida de cantidades
+384,3,Instrumentos de medida o control de características físicas
+3841,4,Instrumentos de cómputo
+3842,4,"Instrumentos de medida del caudal, nivel y presión de líquidos y gases"
+3843,4,Aparatos de detección y análisis
+385,3,Aparatos de control y prueba
+3851,4,Microscopios
+3852,4,Escáneres
+3853,4,Difractógrafos
+3854,4,Máquinas y aparatos de pruebas y medida
+3855,4,Contadores
+3856,4,Contadores de producción
+3857,4,Instrumentos y aparatos de regulación y control
+3858,4,Equipo no médico basado en el uso de radiaciones
+386,3,Instrumentos ópticos
+3862,4,Materias polarizantes
+3863,4,Instrumentos ópticos y de astronomía
+3864,4,Dispositivos de cristal líquido
+3865,4,Equipo fotográfico
+387,3,Registradores de asistencia y contadores similares; parquímetros
+3871,4,Registradores de asistencia
+3872,4,Fechadores y contadores
+3873,4,Parquímetros
+3874,4,Cronómetros de tiempos de fabricación
+3875,4,Interruptores horarios
+388,3,Equipo de control de procesos industriales y equipo con mando a distancia
+3881,4,Equipo de control de procesos industriales
+3882,4,Equipo con mando a distancia
+389,3,Instrumentos de evaluación o ensayo diversos
+3891,4,Equipo de control y ensayo higiénicos
+3892,4,Equipo para semillas y piensos
+3893,4,Instrumentos de medición de la humedad
+3894,4,Instrumentos de evaluación nuclear
+3895,4,Equipo para reacción en cadena de la polimerasa (PCR)
+3896,4,Dispositivo antiarranque por alcoholemia
+3897,4,"Investigación, ensayos y simuladores científico-técnicos"
+39,2,"Mobiliario (incluido el de oficina), complementos de mobiliario, aparatos electrodomésticos (excluida la iluminación) y productos de limpieza"
+391,3,Mobiliario
+3911,4,"Asientos, sillas y productos conexos y piezas correspondientes"
+3912,4,"Mesas, armarios, escritorios y librerías"
+3913,4,Muebles de oficina
+3914,4,Mobiliario doméstico
+3915,4,Mobiliario y equipo diverso
+3916,4,Mobiliario escolar
+3917,4,Mobiliario de tienda
+3918,4,Mobiliario de laboratorio
+3919,4,Papel para decorar y otros revestimientos
+392,3,Complementos de mobiliario
+3922,4,"Equipo de cocina, artículos de uso doméstico y artículos de catering"
+3923,4,Producto para usos especiales
+3924,4,Cubertería
+3926,4,Bandejas de distribución y material de escritorio
+3927,4,Artículos religiosos
+3929,4,Complementos de mobiliario diversos
+393,3,Equipo diverso
+3931,4,Equipo de catering
+3933,4,Equipo de desinfección
+3934,4,Equipo para red de distribución de gas
+3935,4,Equipo para estaciones de depuración
+3936,4,Equipo de sellado
+3937,4,Instalaciones de tratamiento de aguas
+395,3,Artículos textiles
+3951,4,Artículos textiles para uso doméstico
+3952,4,Artículos textiles de confección
+3953,4,"Alfombras, esteras y alfombrillas"
+3954,4,"Cordaje diverso, cuerda, bramante y redes"
+3955,4,Artículos no tejidos
+3956,4,Artículos textiles diversos
+397,3,Aparatos domésticos
+3971,4,Aparatos electrodomésticos
+3972,4,Aparatos domésticos no eléctricos
+398,3,Productos de limpieza y pulido
+3981,4,Preparaciones odoríferas y ceras
+3982,4,Agentes orgánicos tensoactivos
+3983,4,Productos de limpieza
+41,2,Agua recogida y depurada
+411,3,Agua natural
+4111,4,Agua potable
+4112,4,Agua no potable
+42,2,Maquinaria industrial
+421,3,Maquinaria para producción y uso de energía mecánica
+4211,4,Turbinas y motores
+4212,4,Bombas y compresores
+4213,4,"Grifos, llaves, válvulas y aparatos similares"
+4214,4,"Engranajes, ruedas de fricción y elementos de transmisión"
+4215,4,Reactores nucleares y sus partes
+4216,4,Instalaciones de calderas
+422,3,"Máquinas y aparatos para la elaboración de alimentos, bebidas y tabaco, y sus partes"
+4221,4,"Máquinas y aparatos para la elaboración de alimentos, bebidas y tabaco"
+4222,4,"Partes de máquinas y aparatos para procesar alimentos, bebidas y tabaco"
+423,3,Hornos e incineradores industriales o de laboratorio
+4231,4,Quemadores para la alimentación de hornos
+4232,4,Incineradores de residuos
+4233,4,Hornos de fusión
+4234,4,Hornos de uso no doméstico
+4235,4,Crematorios
+4239,4,Partes de quemadores o de hornos
+424,3,"Equipos de elevación y manipulación, y sus partes"
+4241,4,Equipos de elevación y de manipulación
+4242,4,"Cangilones, cucharas, cucharas de almeja, palas y garras o pinzas para grúas o excavadoras"
+425,3,Equipos de refrigeración y ventilación
+4251,4,"Intercambiadores de calor, equipos de aire acondicionado y refrigeración y aparatos para filtrar"
+4252,4,Equipo de ventilación
+4253,4,"Partes de equipos refrigeradores y congeladores, y de bombas de calor"
+426,3,Máquinas herramienta
+4261,4,Máquinas herramienta que funcionan con láser y centros de mecanizado
+4262,4,Tornos y máquinas herramienta para taladrar y fresar
+4263,4,Máquinas herramienta para trabajar metales
+4264,4,"Máquinas herramienta para trabajar materiales duros, excepto metales"
+4265,4,Herramientas manuales neumáticas o con motor
+4266,4,"Herramientas para soldadura blanda y soldadura fuerte, máquinas y equipo para templado de superficies y pulverización en caliente"
+4267,4,Partes y accesorios de máquinas herramienta
+427,3,"Maquinaria para la fabricación de materias textiles, prendas de vestir y cuero"
+4271,4,Maquinaria para la industria textil
+4272,4,Partes de máquinas y aparatos para la producción de materias textiles y prendas de vestir
+428,3,Maquinaria para la producción de papel o cartón
+4281,4,Partes de máquinas para la producción de papel o cartón
+429,3,Máquinas diversas para usos generales y especiales
+4291,4,"Aparatos de destilación, filtración o rectificación"
+4292,4,"Máquinas y aparatos para limpiar botellas, empaquetar y pesar, y máquinas y aparatos para pulverizar"
+4293,4,"Centrifugadoras, calandrias o máquinas automáticas distribuidoras"
+4294,4,Maquinaria para el tratamiento térmico de materiales
+4295,4,Partes de máquinas de uso general
+4296,4,"Sistema de mando y control, equipo gráfico, de impresión, ofimático y de procesamiento de la información"
+4297,4,"Partes de lavavajillas y máquinas de limpieza, llenado, empaquetado o embalado"
+4298,4,Generadores de gas
+4299,4,Máquinas diversas para usos especiales
+43,2,Maquinaria para la minería y la explotación de canteras y equipo de construcción
+431,3,Equipo para minería
+4312,4,Cortadoras y arrancadoras de carbón o roca y maquinaria para hacer túneles o galerías; máquinas de sondeo o de perforación
+4313,4,Equipo de perforación
+4314,4,Entibados móviles hidráulicos para minas
+432,3,"Maquinaria para el movimiento de tierras y la excavación, y sus partes"
+4321,4,Maquinaria para el movimiento de tierras
+4322,4,Niveladoras
+4323,4,Máquinas de traillar
+4324,4,Bateadoras
+4325,4,Palas cargadoras de carga frontal
+4326,4,"Palas mecánicas, excavadoras y palas cargadoras, y otras máquinas para la minería"
+433,3,Maquinaria y equipo de construcción
+4331,4,Maquinaria de ingeniería civil
+4332,4,Equipo de construcción
+434,3,Maquinas y aparatos para la fabricación de moldes de fundición y el tratamiento de minerales
+4341,4,Maquinas y aparatos para el tratamiento de minerales
+4342,4,Maquinaria para fabricar moldes de fundición
+435,3,Vehículos oruga
+436,3,"Partes de máquinas para la minería, la explotación de canteras y la construcción"
+4361,4,Partes para máquinas de sondeo
+4362,4,Partes de máquinas para tratamiento de minerales
+4363,4,Partes de máquinas o aparatos de perforación
+4364,4,Partes de maquinaria para excavar
+437,3,Maquinaria para la metalurgia y sus partes
+4371,4,Máquinas para laminado de metales
+4372,4,Máquinas de colar
+438,3,Equipo de talleres
+4381,4,Equipo para trabajar madera
+4382,4,Equipo para la fabricación de calzado
+4383,4,Herramientas mecánicas
+4384,4,Equipo de herrería
+44,2,Estructuras y materiales de construcción; productos auxiliares para la construcción (excepto aparatos eléctricos)
+441,3,Materiales de construcción y elementos afines
+4411,4,Materiales de construcción
+4413,4,Colectores
+4414,4,Productos relacionados con materiales de construcción
+4416,4,"Conducciones, canalizaciones, tuberías de revestimiento, tubos y artículos conexos"
+4417,4,"Planchas, hojas, bandas y láminas relacionadas con materiales de construcción"
+4419,4,Materiales de construcción diversos
+442,3,Productos estructurales
+4421,4,Estructuras y partes de estructuras
+4422,4,Trabajos de ebanistería para la construcción
+4423,4,Trabajos de carpintería para la construcción
+443,3,"Cable, alambre y productos conexos"
+4431,4,Productos de alambre
+4432,4,Cables y productos conexos
+4433,4,"Barras, varillas, alambre y perfiles utilizados en la construcción"
+444,3,Productos manufacturados diversos y artículos conexos
+4441,4,Artículos para baño y cocina
+4442,4,Artículos utilizados en la construcción
+4443,4,Blindaje
+4444,4,Cojinetes
+4445,4,Acero dulce
+4446,4,Estemples y puntales de mina
+4447,4,Productos de hierro fundido
+4448,4,Equipos diversos contra incendios
+445,3,"Herramientas, cerraduras, llaves, bisagras, elementos de sujeción, cadenas y muelles"
+4451,4,Herramientas
+4452,4,"Cerraduras, llaves y bisagras"
+4453,4,Elementos de sujeción
+4454,4,Cadenas
+4455,4,Muelles (resortes)
+446,3,"Cisternas, depósitos y contenedores; radiadores y calderas de calefacción central"
+4461,4,"Cisternas, depósitos, contenedores y recipientes a presión"
+4462,4,"Radiadores y calderas para calefacción central, y sus partes"
+448,3,"Pinturas, barnices y mástiques"
+4481,4,Pinturas
+4482,4,Barnices
+4483,4,"Mástiques, plastes de relleno, masillas y disolventes"
+449,3,"Piedra para construcción, piedra caliza, yeso y pizarra"
+4491,4,Piedra para construcción
+4492,4,"Piedra caliza, yeso y creta"
+4493,4,Pizarra
+45,2,Trabajos de construcción
+451,3,Trabajos de preparación del terreno
+4511,4,Trabajos de demolición de inmuebles y movimiento de tierras
+4512,4,Trabajos de perforación y sondeo
+452,3,Trabajos generales de construcción de inmuebles y obras de ingeniería civil
+4521,4,Trabajos de construcción de inmuebles
+4522,4,Obras de ingeniería y trabajos de construcción
+4523,4,"Trabajos de construcción de tuberías, líneas de comunicación y líneas de conducción eléctrica, de autopistas, carreteras, aeródromos y vías férreas; trabajos de explanación"
+4524,4,Trabajos de construcción para proyectos hidráulicos
+4525,4,"Trabajos de construcción de plantas, de instalaciones para la minería y la industria y de edificios relacionados con la industria del gas y del petróleo"
+4526,4,Trabajos de techado y otros trabajos de construcción especializados
+453,3,Trabajos de instalación en edificios
+4531,4,Trabajos de instalación eléctrica
+4532,4,Trabajos de aislamiento
+4533,4,Trabajos de fontanería
+4534,4,"Trabajos de instalación de barandillas, pasamanos y dispositivos de seguridad"
+4535,4,Instalaciones mecánicas
+454,3,Acabado de edificios
+4541,4,Trabajos de enlucido
+4542,4,Trabajos de instalación de carpintería de madera
+4543,4,Trabajos de revestimiento de suelos y paredes
+4544,4,Trabajos de pintura y acristalamiento
+4545,4,Otros trabajos de acabado de edificios
+455,3,Alquiler de maquinaria y equipo de construcción y de ingeniería civil con maquinista
+4551,4,Alquiler de grúas con maquinista
+4552,4,Alquiler de maquinaria para movimiento de tierras con maquinista
+48,2,Paquetes de software y sistemas de información
+481,3,Paquetes de software específico de un sector económico
+4811,4,Paquetes de software de puntos de venta
+4812,4,Paquetes de software de control de vuelos
+4813,4,Paquetes de software de apoyo en tierra y de ensayos para la aviación
+4814,4,Paquetes de software de control del tráfico ferroviario
+4815,4,Paquetes de software de control industrial
+4816,4,Paquetes de software de bibliotecas
+4817,4,Paquetes de software de conformidad
+4818,4,Paquetes de software médico
+4819,4,Paquetes de software educativo
+482,3,"Paquetes de software de conexión en red, Internet e intranet"
+4821,4,Paquetes de software de conexión en red
+4822,4,Paquetes de software de Internet e intranet
+483,3,"Paquetes de software de creación de documentos, dibujo, tratamiento de imágenes, planificación y productividad"
+4831,4,Paquetes de software de creación de documentos
+4832,4,Paquetes de software de dibujo y tratamiento de imágenes
+4833,4,Paquetes de software de planificación y productividad
+484,3,Paquetes de software de transacciones comerciales y personales
+4841,4,Paquetes de software de gestión de inversiones y elaboración de declaraciones fiscales
+4842,4,Paquetes de software de gestión de instalaciones y «suite» de paquetes de software
+4843,4,Paquetes de software de gestión de inventarios
+4844,4,Paquetes de software de análisis financiero y contabilidad
+4845,4,Paquetes de software de contabilización del tiempo o recursos humanos
+4846,4,"Paquetes de software analítico, científico, matemático o predictivo"
+4847,4,Paquetes de software de subastas
+4848,4,"Paquetes de software de ventas, mercadotecnia e inteligencia empresarial"
+4849,4,Paquetes de software de contratación administrativa
+485,3,Paquetes de software de comunicación y multimedia
+4851,4,Paquetes de software de comunicación
+4852,4,Paquetes de software multimedia
+486,3,Paquetes de software de bases de datos y de funcionamiento
+4861,4,Sistemas de bases de datos
+4862,4,Sistemas operativos
+487,3,Utilidades de paquetes de software
+4871,4,Paquetes de software de copia de seguridad o recuperación
+4872,4,Paquetes de software de código de barras
+4873,4,Paquetes de software de seguridad
+4874,4,Paquetes de software de traducción de lenguas extranjeras
+4875,4,Paquetes de software de carga de medios de almacenamiento
+4876,4,Paquetes de software de protección antivirus
+4877,4,"Paquetes de software de utilidades generales, de compresión y de impresión"
+4878,4,"Paquetes de software de gestión de sistemas, almacenamiento y contenido"
+4879,4,Paquetes de software de comprobación de versiones
+488,3,Sistemas y servidores de información
+4881,4,Sistemas de información
+4882,4,Servidores
+489,3,Paquetes de software y sistemas informáticos diversos
+4891,4,"Paquetes de software de juegos informáticos, juegos para la familia y salvapantallas"
+4892,4,Paquetes de software ofimático
+4893,4,Paquetes de software de formación y entretenimiento
+4894,4,Paquetes de software de diseños y calendario
+4895,4,Sistema de localización de barcos y de megafonía
+4896,4,Paquetes de software de controladores y sistemas
+4897,4,Paquetes de software para imprenta
+4898,4,Lenguajes y herramientas de programación
+4899,4,Paquetes de software de hoja de cálculo y de mejora de hoja de cálculo
+50,2,Servicios de reparación y mantenimiento
+501,3,"Servicios de reparación, mantenimiento y servicios asociados de vehículos y equipo conexo"
+5011,4,Servicios de reparación y mantenimiento de vehículos de motor y equipo asociado
+5019,4,Servicios de demolición de vehículos
+502,3,"Servicios de reparación, mantenimiento y servicios asociados relacionados con aeronaves, vías férreas, carreteras y la marina"
+5021,4,Servicios de reparación y mantenimiento y servicios asociados relacionados con aeronaves y otros equipos
+5022,4,"Servicios de reparación, mantenimiento y servicios asociados relacionados con vías férreas y otros equipos"
+5023,4,"Servicios de reparación, mantenimiento y servicios asociados relacionados con carreteras y otros equipos"
+5024,4,"Servicios de reparación, mantenimiento y servicios asociados relacionados con equipos navales y otros equipos"
+503,3,"Servicios de reparación, mantenimiento y servicios asociados relacionados con ordenadores personales, equipo de oficina, telecomunicaciones y equipo audiovisual"
+5031,4,Mantenimiento y reparación de máquinas de oficina
+5032,4,Servicios de reparación y mantenimiento de ordenadores personales
+5033,4,Servicios de mantenimiento de equipo de telecomunicación
+5034,4,Servicios de reparación y mantenimiento de equipos audiovisual y óptico
+504,3,Servicios de reparación y mantenimiento de equipo médico y de precisión
+5041,4,"Servicios de reparación y mantenimiento de aparatos de medida, pruebas y verificación"
+5042,4,Servicios de reparación y mantenimiento de aparatos médicos y quirúrgicos
+5043,4,Servicios de reparación y mantenimiento de equipos de precisión
+505,3,"Servicios de reparación y mantenimiento de bombas, válvulas, grifos, contenedores metálicos y maquinaria"
+5051,4,"Servicios de reparación y mantenimiento de bombas, válvulas, grifos y contenedores de metal"
+5053,4,Servicios de reparación y mantenimiento de maquinaria
+506,3,Servicios de reparación y mantenimiento de materiales de seguridad y defensa
+5061,4,Servicios de reparación y mantenimiento de equipos de seguridad
+5062,4,Servicios de reparación y mantenimiento de armas de fuego y munición
+5063,4,Servicios de reparación y mantenimiento de vehículos militares
+5064,4,Servicios de reparación y mantenimiento de buques de guerra
+5065,4,"Servicios de reparación y mantenimiento de aeronaves militares, misiles y naves espaciales"
+5066,4,Servicios de reparación y mantenimiento de sistemas electrónicos militares
+507,3,Servicios de reparación y mantenimiento de equipos de edificios
+5071,4,Servicios de reparación y mantenimiento de equipos eléctricos y mecánicos de edificios
+5072,4,Servicios de reparación y mantenimiento de calefacción central
+5073,4,Servicios de reparación y mantenimiento de grupos refrigeradores
+5074,4,Servicios de reparación y mantenimiento de escaleras mecánicas
+5075,4,Servicios de mantenimiento de ascensores
+5076,4,Reparación y mantenimiento de aseos públicos
+508,3,Servicios varios de reparación y mantenimiento
+5081,4,Servicios de reparación de joyería
+5082,4,Servicios de reparación de artículos personales de cuero
+5083,4,Servicios de reparación de ropa y tejidos
+5084,4,Servicios de reparación y mantenimiento de armas y sistemas de armas
+5085,4,Servicios de reparación y mantenimiento de mobiliario
+5086,4,Servicios de reparación y mantenimiento de instrumentos musicales
+5087,4,Servicios de reparación y mantenimiento de equipos de terrenos de juegos
+5088,4,Servicios de reparación y mantenimiento de equipos de hostelería y restaurante
+51,2,Servicios de instalación (excepto software)
+511,3,Servicios de instalación de equipos eléctrico y mecánico
+5111,4,Servicios de instalación de equipo eléctrico
+5112,4,Servicios de instalación de equipos mecánicos
+5113,4,"Servicios de instalación de generadores de vapor, turbinas, compresores y quemadores"
+5114,4,Servicios de instalación de motores
+512,3,"Servicios de instalación de equipos de medida, verificación, pruebas y navegación"
+5121,4,Servicios de instalación de equipo de medida
+5122,4,Servicios de instalación de equipo de verificación
+5123,4,Servicios de instalación de equipo de pruebas
+5124,4,Servicios de instalación de equipo de navegación
+513,3,Servicios de instalación de equipos de comunicaciones
+5131,4,"Servicios de instalación de equipos de radio, televisión, sonido y vídeo"
+5132,4,Servicios de instalación de transmisores de radio y televisión
+5133,4,Servicios de instalación de aparatos de radiotelefonía
+5134,4,Servicios de instalación de equipo de telefonía por hilo
+5135,4,Servicios de instalación de equipo de telegrafía por hilo
+514,3,Servicios de instalación de equipo médico y quirúrgico
+5141,4,Servicios de instalación de equipo médico
+5142,4,Servicios de instalación de equipo quirúrgico
+5143,4,Servicios de instalación de equipo técnico de laboratorio
+515,3,Servicios de instalación de maquinaria y equipos
+5151,4,Servicios de instalación de maquinaria y equipos de uso general
+5152,4,Servicios de instalación de maquinaria agrícola y forestal
+5153,4,Servicios de instalación de máquinas herramienta
+5154,4,Servicios de instalación de maquinaria y equipos para usos especiales
+5155,4,Servicios de instalación de sistemas de armas
+516,3,Servicios de instalación de ordenadores y equipo de oficina
+5161,4,Servicios de instalación de ordenadores y de equipo para procesamiento de la información
+5162,4,Servicios de instalación de equipo de oficina
+517,3,Servicios de instalación de equipos de protección contra incendios
+518,3,Servicios de instalación de recipientes de metal
+5181,4,Servicios de instalación de cisternas
+5182,4,Servicios de instalación de depósitos
+519,3,Servicios de instalación de sistemas de guía y control
+55,2,Servicios comerciales al por menor de hostelería y restauración
+551,3,Servicios de hostelería
+5511,4,Servicios de alojamiento hotelero
+5512,4,Servicios de reuniones y congresos en hoteles
+5513,4,Otros servicios hoteleros
+552,3,Zonas de acampada y otros alojamientos no hoteleros
+5521,4,Servicios de albergues juveniles
+5522,4,Servicios para acampada
+5524,4,Servicios de centros de vacaciones y hogares de vacaciones
+5525,4,Servicios de arrendamiento de alojamiento amueblado de corta duración
+5526,4,Servicios de coches cama
+5527,4,Servicios prestados por establecimientos de alojamiento que ofrecen cama y desayuno
+553,3,Servicios de restaurante y de suministro de comidas
+5531,4,Servicios de camareros de restaurante
+5532,4,Servicios de suministro de comidas
+5533,4,Servicios de cafetería
+554,3,Servicios de suministro de bebidas
+5541,4,Servicios de gestión de bares
+555,3,Servicios de cantina y de suministros de comidas desde el exterior
+5551,4,Servicios de cantina
+5552,4,Servicios de suministro de comidas desde el exterior
+559,3,Servicios comerciales al por menor
+60,2,Servicios de transporte (excluido el transporte de residuos)
+601,3,Servicios de transporte por carretera
+6012,4,Servicios de taxi
+6013,4,Servicios especiales de transporte de pasajeros por carretera
+6014,4,Transporte no regular de pasajeros
+6015,4,Transporte de pasajeros en vehículos de tracción animal
+6016,4,Transporte de correspondencia por carretera
+6017,4,Alquiler de vehículos para el transporte de pasajeros con conductor
+6018,4,Alquiler de vehículos de transporte de mercancías con conductor
+602,3,Servicios de transporte ferroviario
+6021,4,Servicios de transporte público por ferrocarril
+6022,4,Transporte de correspondencia por ferrocarril
+603,3,Servicios de transporte por tuberías
+604,3,Servicios de transporte aéreo
+6041,4,Servicios de transporte aéreo regular
+6042,4,Servicios de transporte aéreo no regular
+6044,4,Servicios aéreos y servicios conexos
+605,3,Servicios de transporte espacial
+6051,4,Servicios de lanzamiento de satélites
+6052,4,Servicios de carga útil experimental
+606,3,Servicios de transporte por vías navegables
+6061,4,Servicios de transporte en transbordador
+6062,4,Transporte de correspondencia por vías navegables
+6063,4,Servicios de embarcaciones para tendido de cables
+6064,4,Transportes marítimos
+6065,4,Alquiler de medios de transporte por vías navegables con tripulación
+63,2,Servicios de transporte complementarios y auxiliares; servicios de agencias de viajes
+631,3,"Servicios de carga, descarga y almacenamiento"
+6311,4,Servicios de manipulación de la carga
+6312,4,Servicios de almacenamiento y depósito
+635,3,"Servicios de agencia de viajes, operadores turísticos y asistencia al turista"
+6351,4,Servicios de agencias de viajes y servicios similares
+6352,4,Servicios de compañía de transporte
+637,3,"Servicios complementarios para el transporte terrestre, marítimo y aéreo"
+6371,4,Servicios complementarios para el transporte terrestre
+6372,4,Servicios complementarios para transporte por vías navegables
+6373,4,Servicios complementarios para el transporte aéreo
+64,2,Servicios de correos y telecomunicaciones
+641,3,Servicios postales y de correo rápido
+6411,4,Servicios postales
+6412,4,Servicios de correo rápido
+642,3,Servicios de telecomunicaciones
+6421,4,Servicios telefónicos y de transmisión de datos
+6422,4,"Servicios de telecomunicaciones, excepto servicios telefónicos y de transmisión de datos"
+65,2,Servicios públicos
+651,3,Distribución de agua y servicios conexos
+6511,4,Distribución de agua
+6512,4,Explotación de una planta depuradora de agua
+6513,4,Explotación del suministro de agua
+652,3,Distribución de gas y servicios conexos
+6521,4,Distribución de gas
+653,3,Distribución de electricidad y servicios conexos
+6531,4,Distribución de electricidad
+6532,4,Explotación de instalaciones eléctricas
+654,3,Otras fuentes de aprovisionamiento y distribución de energía
+6541,4,Explotación de una central eléctrica
+655,3,Servicio de lectura de contadores
+66,2,Servicios financieros y de seguros
+661,3,Servicios bancarios y de inversión
+6611,4,Servicios bancarios
+6612,4,Servicios bancarios de inversiones y servicios relacionados
+6613,4,Servicios de corretaje y servicios relativos a valores y mercancías
+6614,4,Servicios de gestión de cartera
+6615,4,Servicios de administración de los mercados financieros
+6616,4,Servicios fiduciarios y de custodia
+6617,4,"Servicios de asesoramiento financiero, de procesamiento de transacciones financieras y de cámara de compensación"
+6618,4,Servicios de cambio de divisas
+6619,4,Servicios de corretaje de prestamos
+665,3,Servicios de seguros y pensiones
+6651,4,Servicios de seguros
+6652,4,Servicios de pensiones
+666,3,Servicios de tesorería
+667,3,Servicios de reaseguro
+6671,4,Servicios de reaseguro de vida
+6672,4,Servicios de reaseguro de accidente y enfermedad
+70,2,Servicios inmobiliarios
+701,3,Servicios inmobiliarios relacionados con bienes raíces propios
+7011,4,Servicios de promoción de bienes raíces
+7012,4,Compraventa de bienes raíces
+7013,4,Servicios de arrendamiento de bienes raíces propios
+702,3,Servicios de alquiler o arrendamiento financiero relativos a bienes raíces propios
+7021,4,Residential property renting or leasing services
+7022,4,Servicios de alquiler o arrendamiento financiero relativos a bienes raíces no residenciales propios
+703,3,Servicios varios de agencias inmobiliarias a comisión o por contrato
+7031,4,Servicios de alquiler o venta de edificios
+7032,4,Servicios de alquiler o venta de terrenos
+7033,4,Servicios de administración de bienes raíces a comisión o por contrato
+7034,4,Servicios relacionados con la multipropiedad
+71,2,"Servicios de arquitectura, construcción, ingeniería e inspección"
+712,3,Servicios de arquitectura y servicios conexos
+7121,4,Servicios de asesoramiento en arquitectura
+7122,4,Servicios de diseño arquitectónico
+7123,4,Servicios de organización de concursos de proyectos de arquitectura
+7124,4,"Servicios de arquitectura, ingeniería y planificación"
+7125,4,"Servicios de arquitectura, ingeniería y agrimensura"
+713,3,Servicios de ingeniería
+7131,4,Servicios de consultoría en ingeniería y construcción
+7132,4,Servicios de diseño técnico
+7133,4,Servicios diversos de ingeniería
+7134,4,Servicios integrados de ingeniería
+7135,4,Servicios científicos y técnicos relacionados con la ingeniería
+714,3,Servicios de planificación urbana y de arquitectura paisajística
+7141,4,Servicios de urbanismo
+7142,4,Servicios de arquitectura paisajística
+715,3,Servicios relacionados con la construcción
+7151,4,Servicios de estudio del emplazamiento
+7152,4,Servicios de supervisión de obras
+7153,4,Servicios de consultoría en materia de construcción
+7154,4,Servicios de gestión de obras
+7155,4,Servicios de herrería
+716,3,"Servicios de ensayo, análisis y consultoría técnicos"
+7161,4,Servicios de ensayo y análisis de composición y pureza
+7162,4,Servicios de análisis
+7163,4,Servicios de inspección y ensayo técnicos
+717,3,Servicios de monitorización y control
+7173,4,Servicios de inspección industrial
+718,3,Servicios de consultoría en suministro de agua y en materia de desechos
+719,3,Servicios de laboratorio
+72,2,"Servicios TI: consultoría, desarrollo de software, Internet y apoyo"
+721,3,Servicios de consultoría en equipo informático
+7211,4,Servicios de consultoría en la selección del equipo informático
+7212,4,Servicios de consultoría en recuperación de equipo informático en caso de catástrofe
+7213,4,Servicios de consultoría en planificación de instalaciones informáticas
+7214,4,Servicios de consultoría en pruebas de aceptación de equipo informático
+7215,4,Servicios de consultoría en auditoría informática y en equipo informático
+722,3,Servicios de programación de «software» y de consultoría
+7221,4,Servicios de programación de paquetes de «software»
+7222,4,Servicios de consultoría en sistemas y consultoría técnica
+7223,4,Servicios de desarrollo de «software» personalizado
+7224,4,Servicios de análisis de sistemas y de programación
+7225,4,Servicios de sistemas y apoyo
+7226,4,Servicios relacionados con el «software»
+723,3,Servicios relacionados con datos
+7231,4,Servicios de tratamiento de datos
+7232,4,Servicios relacionados con bases de datos
+7233,4,Servicios de normalización y clasificación de contenidos o datos
+724,3,Servicios de Internet
+7241,4,Servicios de proveedor
+7242,4,Servicios de desarrollo de Internet
+725,3,Servicios informáticos
+7251,4,Servicios de gestión relacionados con la informática
+7254,4,Servicios de actualización informática
+7259,4,Servicios profesionales relacionados con la informática
+726,3,Servicios de apoyo informático y de consultoría
+7261,4,Servicios de apoyo informático
+727,3,Servicios de red informática
+7271,4,Servicios de red local
+7272,4,Servicios de red de amplia cobertura
+728,3,Servicios de ensayo y auditoría informáticos
+7281,4,Servicios de auditoría informática
+7282,4,Servicios de ensayo informático
+729,3,Servicios de copia de seguridad y de conversión informática de catálogos
+7291,4,Servicios de copia de seguridad
+7292,4,Servicios de conversión informática de catálogos
+73,2,Servicios de investigación y desarrollo y servicios de consultoría conexos
+731,3,Servicios de investigación y desarrollo experimental
+7311,4,Servicios de investigación
+7312,4,Servicios de desarrollo experimental
+732,3,Servicios de consultoría en investigación y desarrollo
+7321,4,Servicios de consultoría en investigación
+7322,4,Servicios de consultoría en desarrollo
+733,3,Diseño y ejecución en materia de investigación y desarrollo
+734,3,Servicios de investigación y desarrollo de materiales de seguridad y defensa
+7341,4,Investigación y tecnología militares
+7342,4,Estudio de previabilidad y demostración tecnológica
+7343,4,Ensayo y evaluación
+75,2,"Servicios de administración pública, defensa y servicios de seguridad social"
+751,3,Servicios de administración pública
+7511,4,Servicios públicos generales
+7512,4,Servicios administrativos de agencias
+7513,4,Servicios de apoyo a los poderes públicos
+752,3,Prestación de servicios para la comunidad
+7521,4,Servicios de asuntos exteriores y otros servicios
+7522,4,Servicios de defensa
+7523,4,Servicios de justicia
+7524,4,Servicios de seguridad y orden públicos
+7525,4,Servicios de los cuerpos de bomberos y servicios de rescate
+753,3,Servicios de seguridad social de afiliación obligatoria
+7531,4,Servicios de prestaciones sociales
+7532,4,Planes de pensiones de empleados públicos
+7533,4,Prestaciones familiares
+7534,4,Prestaciones por hijos a cargo
+76,2,Servicios relacionados con la industria del gas y del petróleo
+761,3,Servicios profesionales para la industria del gas
+7611,4,Servicios relacionados con la extracción de gas
+7612,4,Servicios de buceo relacionados con la extracción de gas
+762,3,Servicios profesionales para la industria del petróleo
+7621,4,Servicios relacionados con la extracción de petróleo
+763,3,Servicios de perforación
+7631,4,Servicios de perforación relacionados con la extracción de gas
+7632,4,Servicios de perforación en alta mar
+7633,4,Servicios de turbosondeo
+7634,4,Perforación con extracción de testigos
+764,3,Servicios de posicionamiento de plataformas de sondeo
+7641,4,Servicios de revestimiento y entubado de pozos
+7642,4,Servicios de cementación de pozos
+7643,4,Servicios de perforación y explotación de pozos
+7644,4,Servicios de diagrafía del sondeo
+7645,4,Servicios de gestión de pozos
+7646,4,Servicios de asistencia para pozos
+7647,4,Servicios de pruebas en pozos
+7648,4,Servicios de entubado
+7649,4,Servicios de terminación de pozos
+765,3,Servicios prestados en tierra y en alta mar
+7651,4,Servicios prestados en la costa
+7652,4,Servicios prestados en alta mar
+7653,4,Servicios de fondo de pozo
+766,3,Servicios de inspección de tuberías
+77,2,"Servicios agrícolas, forestales, hortícolas, acuícolas y apícolas"
+771,3,Servicios agrícolas
+7711,4,Servicios relacionados con la producción agrícola
+7712,4,Servicios de producción de compost
+772,3,Servicios forestales
+7721,4,Servicios de explotación forestal
+7722,4,Servicios de impregnación de madera
+7723,4,Servicios relacionados con la silvicultura
+773,3,Servicios hortícolas
+7731,4,Servicios de plantación y mantenimiento de zonas verdes
+7732,4,Servicios de mantenimiento de campos deportivos
+7733,4,Servicios de exposición floral
+7734,4,Poda de árboles y setos
+774,3,Servicios de parques zoológicos
+775,3,Servicios de cría de ganado
+7751,4,Servicios de propagación de animales de caza
+776,3,Servicios relacionados con la caza
+7761,4,Servicios de trampas
+777,3,Servicios relacionados con la pesca
+778,3,Servicios de acuicultura
+7781,4,Servicios de maricultura
+7782,4,Servicios de ostricultura
+7783,4,Servicios de cultivo de mariscos
+7784,4,Servicios de cría de camarones
+7785,4,Servicios de piscicultura
+779,3,Servicios de apicultura
+79,2,"Servicios a empresas: legislación, mercadotecnia, asesoría, selección de personal, imprenta y seguridad"
+791,3,Servicios jurídicos
+7911,4,Servicios de asesoría y representación jurídicas
+7912,4,Servicios de consultoría en patentes y derechos de autor
+7913,4,Servicios de documentación y certificación jurídicas
+7914,4,Servicios de asesoría e información jurídica
+792,3,"Servicios de contabilidad, de auditoría y fiscales"
+7921,4,Servicios de contabilidad y auditoría
+7922,4,Servicios fiscales
+793,3,Investigación mercadotécnica y económica; sondeos y estadísticas
+7931,4,Servicios de estudios de mercado
+7932,4,Servicios de encuestas de opinión pública
+7933,4,Servicios estadísticos
+7934,4,Servicios de publicidad y de marketing
+794,3,Servicios de consultoría comercial y de gestión y servicios afines
+7941,4,Servicios de consultoría comercial y en gestión
+7942,4,Servicios relacionados con la gestión
+7943,4,Servicios de gestión de crisis
+795,3,Servicios de ayuda en las funciones de oficina
+7951,4,Servicios de contestación de llamadas telefónicas
+7952,4,Servicios de reprografía
+7953,4,Servicios de traducción
+7954,4,Servicios de interpretación
+7955,4,"Servicios de mecanografía, tratamiento de textos y autoedición"
+7956,4,Servicios de archivo
+7957,4,Servicios de recopilación de listas de direcciones y servicios de envío por correo
+796,3,Servicios de contratación
+7961,4,Servicios de colocación de personal
+7962,4,"Servicios de suministro de personal, incluido personal temporal"
+7963,4,"Servicios de personal, excepto servicios de colocación y suministro de personal"
+797,3,Servicios de investigación y seguridad
+7971,4,Servicios de seguridad
+7972,4,Servicios de investigación (criminológica)
+798,3,Servicios de impresión y servicios conexos
+7981,4,Servicios de impresión
+7982,4,Servicios relacionados con la impresión
+799,3,Servicios comerciales diversos y otros servicios conexos
+7991,4,Servicios de grupos holding
+7992,4,Servicios de empaquetado y servicios conexos
+7993,4,Servicios especializados de diseño
+7994,4,Servicios de agencias de recaudación de fondos
+7995,4,"Servicios de organización de exposiciones, ferias y congresos"
+7996,4,Servicios de fotografía y servicios auxiliares
+7997,4,Servicios de edición
+7998,4,Servicios de suscripción
+7999,4,Servicios comerciales diversos
+80,2,Servicios de enseñanza y formación
+801,3,Servicios de enseñanza primaria
+8011,4,Servicios de enseñanza preescolar
+802,3,Servicios de enseñanza secundaria
+8021,4,Servicios de enseñanza secundaria técnica y profesional
+803,3,Servicios de enseñanza superior
+8031,4,Servicios de enseñanza para la juventud
+8032,4,Servicios de enseñanza médica
+8033,4,Servicios de enseñanza en temas de seguridad
+8034,4,Servicios de educación especial
+804,3,Servicios de enseñanza para adultos y otros servicios de enseñanza
+8041,4,Servicios escolares diversos
+8042,4,Servicios de aprendizaje electrónico
+8043,4,Servicios de enseñanza universitaria para adultos
+8049,4,Explotación de un centro educacional
+805,3,Servicios de formación
+8051,4,Servicios de formación especializada
+8052,4,Instalaciones para la formación
+8053,4,Servicios de formación profesional
+8054,4,Servicios de formación en materia ambiental
+8055,4,Servicios de formación en materia de seguridad
+8056,4,Servicios de formación en materia de salud y primeros auxilios
+8057,4,Servicios de formación para el perfeccionamiento personal
+8058,4,Provisión de cursos de idiomas
+8059,4,Servicios de tutoría
+806,3,Servicios de formación en materia de equipos de defensa y seguridad
+8061,4,Formación y simulación en materia de equipos de seguridad
+8062,4,Formación y simulación en materia de armas de fuego y munición
+8063,4,Formación y simulación en materia de vehículos militares
+8064,4,Formación y simulación en materia de buques de guerra
+8065,4,"Formación y simulación en materia de aeronaves, misiles y naves espaciales"
+8066,4,Formación y simulación en materia de sistemas electrónicos militares
+85,2,Servicios de salud y asistencia social
+851,3,Servicios de salud
+8511,4,Servicios hospitalarios y servicios conexos
+8512,4,Servicios de ejercicio de la medicina y servicios conexos
+8513,4,Servicios de odontología y servicios conexos
+8514,4,Servicios varios de salud
+8515,4,Servicios de imaginería
+8516,4,Servicios ópticos
+8517,4,Servicios de acupuntura y quiropráctica
+852,3,Servicios de veterinaria
+8521,4,Guarderías para animales de compañía
+853,3,Servicios de asistencia social y servicios conexos
+8531,4,Servicios de asistencia social
+8532,4,Servicios sociales
+90,2,"Servicios de alcantarillado, basura, limpieza y medio ambiente"
+904,3,Servicios de alcantarillado
+9041,4,Servicios de retirada de aguas residuales
+9042,4,Servicios de tratamiento de aguas residuales
+9043,4,Servicios de utilización de aguas residuales
+9044,4,Servicios de tratamiento de pozos negros
+9045,4,Servicios de tratamiento de fosas sépticas
+9046,4,Servicios de vaciado de pozos negros y fosas sépticas
+9047,4,Servicios de limpieza de alcantarillas
+9048,4,Servicios de gestión de alcantarillados
+9049,4,Servicios de inspección de alcantarillas y de asesoramiento en materia de aguas residuales
+905,3,Servicios relacionados con desperdicios y residuos
+9051,4,Eliminación y tratamiento de desperdicios
+9052,4,"Servicios de residuos radiactivos, tóxicos, médicos y peligrosos"
+9053,4,Explotación de una instalación de vertido de desechos
+906,3,Servicios de saneamiento y limpieza en áreas urbanas o rurales y relacionados con ellos
+9061,4,Servicios de limpieza y barrido de calles
+9062,4,Servicios de limpieza y eliminación de nieve
+9063,4,Servicios de limpieza y eliminación de hielo
+9064,4,Servicios de limpieza y vaciado de sumideros
+9065,4,Servicios de retirada de amianto
+9066,4,Servicios de eliminación del plomo
+9067,4,Servicios de desinfección y exterminio en áreas urbanas o rurales
+9068,4,Servicios de limpieza de playas
+9069,4,Servicios de limpieza de pintadas
+907,3,Servicios medioambientales
+9071,4,Gestión medioambiental
+9072,4,Protección del medio ambiente
+9073,4,Rastreo y seguimiento de la contaminación y rehabilitación
+9074,4,Servicios de rastreo y seguimiento de productos contaminantes y rehabilitación
+909,3,Servicios sanitarios y de limpieza
+9091,4,Servicios de limpieza
+9092,4,Servicios de higienización de instalaciones
+92,2,"Servicios de esparcimiento, culturales y deportivos"
+921,3,Servicios de cine y vídeo
+9211,4,Servicios de producción de películas de cine y videocintas y servicios conexos
+9212,4,Servicios de distribución de películas cinematográficas o videocintas
+9213,4,Servicios de proyección cinematográfica
+9214,4,Servicios de proyección de videocintas
+922,3,Servicios de radio y televisión
+9221,4,Servicios de radio
+9222,4,Servicios de televisión
+9223,4,Servicios de radio y televisión por cable
+923,3,Servicios de entretenimiento
+9231,4,Servicios de creación e interpretación de obras artísticas y literarias
+9232,4,Servicios de explotación de instalaciones artísticas
+9233,4,Servicios de zona recreativa
+9234,4,Servicios de baile y de diversión
+9235,4,Servicios de juegos de azar y apuestas
+9236,4,Servicios de pirotecnia
+9237,4,Técnico de sonido
+924,3,Servicios de agencias de noticias
+925,3,"Servicios de bibliotecas, archivos, museos y otros servicios culturales"
+9251,4,Servicios de bibliotecas y archivos
+9252,4,Servicios de museos y de preservación de lugares y edificios históricos
+9253,4,Servicios de jardines botánicos y zoológicos y de reservas naturales
+926,3,Servicios deportivos
+9261,4,Servicios de explotación de instalaciones deportivas
+9262,4,Servicios relacionados con los deportes
+927,3,Servicios de cibercafé
+98,2,"Otros servicios comunitarios, sociales o personales"
+981,3,Servicios de asociaciones
+9811,4,"Servicios proporcionados por organizaciones comerciales, profesionales y asociaciones especializadas"
+9812,4,Servicios prestados por sindicatos
+9813,4,Servicios diversos prestados por asociaciones
+982,3,Servicios de asesoramiento sobre igualdad de oportunidades
+983,3,Servicios diversos
+9831,4,Servicios de lavado y limpieza en seco
+9832,4,Servicios de peluquería y tratamiento de belleza
+9833,4,Servicios relacionados con el bienestar físico
+9834,4,Servicios de alojamiento y de oficina
+9835,4,Servicios de instalaciones municipales
+9836,4,Servicios marítimos
+9837,4,Servicios funerarios y servicios conexos
+9838,4,Servicios de perrera
+9839,4,Otros servicios
+985,3,Casas particulares con personas empleadas
+9851,4,Servicios de trabajadores del comercio y la industria
+989,3,Servicios prestados por organizaciones y entidades extraterritoriales
+9891,4,Servicios específicos de organizaciones y entidades extraterritoriales

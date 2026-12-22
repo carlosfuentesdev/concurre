@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "concurre"
+version = "0.1.0"
+description = "Qué concursos públicos merece la pena preparar, según la competencia que cabe esperar"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+license = "MIT"
+authors = [{ name = "Carlos Fuentes Navarro" }]
+dependencies = [
+  "lxml>=6",
+  "pyarrow>=20",
+  "deltalake==1.7.0",
+  "duckdb==2.0.1",
+]
+
+[project.optional-dependencies]
+proceso = ["dbt-core==1.12.8", "dbt-duckdb==1.12.0", "dagster==1.13.35", "dagster-dbt==0.29.35"]
+modelo = ["lightgbm==4.7.0", "scikit-learn>=1.7", "pandas>=2.2"]
+hf = ["huggingface_hub==2.8.0"]
+spark = ["pyspark==4.3.0", "delta-spark==4.5.0"]
+dev = ["pytest>=8", "ruff>=0.12"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/concurre"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003", "RUF012"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,102 @@
+version: 2
+models:
+  - name: dim_expediente
+    description: Todas las versiones de cada expediente, con su periodo de validez.
+    config: {contract: {enforced: true}}
+    columns:
+      - {name: version_id, data_type: varchar, data_tests: [unique, not_null]}
+      - {name: expediente_id, data_type: varchar, data_tests: [not_null]}
+      - name: fuente
+        data_type: varchar
+        data_tests: [{accepted_values: {arguments: {values: [perfiles, agregadas]}}}]
+      - {name: n_version, data_type: integer}
+      - {name: valido_desde, data_type: timestamptz, data_tests: [not_null]}
+      - {name: valido_hasta, data_type: timestamptz}
+      - {name: vigente, data_type: boolean, data_tests: [not_null]}
+      - {name: conocido_desde, data_type: timestamptz, data_tests: [not_null]}
+      - {name: retirado, data_type: timestamptz}
+      - name: estado
+        data_type: varchar
+        data_tests: [{accepted_values: {arguments: {values: [PRE, PUB, EV, ADJ, RES, ANUL]}}}]
+      - {name: expediente, data_type: varchar}
+      - {name: titulo, data_type: varchar}
+      - {name: enlace, data_type: varchar}
+      - name: organo_id
+        data_type: varchar
+        data_tests: [not_null, {relationships: {arguments: {to: ref('dim_organo'), field: organo_id}}}]
+      - {name: tipo, data_type: varchar}
+      - {name: procedimiento, data_type: varchar}
+      - {name: sistema, data_type: varchar}
+      - {name: urgencia, data_type: varchar}
+      - {name: cpv, data_type: varchar}
+      - {name: cpv_division, data_type: varchar}
+      - {name: nuts, data_type: varchar}
+      - {name: presupuesto, data_type: double}
+      - {name: valor_estimado, data_type: double}
+      - {name: fin_presentacion, data_type: timestamptz}
+      - {name: primera_publicacion, data_type: date}
+      - {name: n_lotes, data_type: integer}
+      - {name: uuid_ted, data_type: varchar}
+  - name: fct_adjudicacion
+    description: Un lote terminado, con las ofertas recibidas y los avisos de calidad.
+    config: {contract: {enforced: true}}
+    columns:
+      - {name: lote_id, data_type: varchar, data_tests: [unique, not_null]}
+      - {name: expediente_id, data_type: varchar, data_tests: [not_null]}
+      - {name: lote, data_type: varchar, data_tests: [not_null]}
+      - {name: fuente, data_type: varchar}
+      - {name: organo_id, data_type: varchar, data_tests: [not_null]}
+      - name: desenlace
+        data_type: varchar
+        data_tests: [{accepted_values: {arguments: {values: [adjudicado, desierto, desistido, otro]}}}]
+      - {name: informado, data_type: timestamptz, data_tests: [not_null]}
+      - {name: procedimiento, data_type: varchar}
+      - {name: sistema, data_type: varchar}
+      - {name: tipo, data_type: varchar}
+      - {name: cpv, data_type: varchar}
+      - {name: cpv_division, data_type: varchar}
+      - {name: nuts, data_type: varchar}
+      - {name: presupuesto, data_type: double}
+      - {name: ofertas, data_type: bigint}
+      - {name: ofertas_pyme, data_type: bigint}
+      - {name: adjudicatarios, data_type: integer}
+      - {name: adjudicatario_nif, data_type: varchar}
+      - {name: importe, data_type: double}
+      - {name: publicado, data_type: date}
+      - {name: adjudicado, data_type: date}
+      - {name: abierto_a_todos, data_type: boolean}
+      - {name: poca_competencia, data_type: boolean}
+      - {name: aviso_sin_ofertas, data_type: boolean, data_tests: [not_null]}
+      - {name: aviso_ofertas_inverosimiles, data_type: boolean, data_tests: [not_null]}
+      - {name: aviso_importe_simbolico, data_type: boolean, data_tests: [not_null]}
+      - {name: aviso_sobre_presupuesto, data_type: boolean, data_tests: [not_null]}
+      - {name: aviso_fechas_imposibles, data_type: boolean, data_tests: [not_null]}
+  - name: fct_cambio_estado
+    config: {contract: {enforced: true}}
+    columns:
+      - {name: cambio_id, data_type: varchar, data_tests: [unique, not_null]}
+      - {name: expediente_id, data_type: varchar, data_tests: [not_null]}
+      - {name: momento, data_type: timestamptz}
+      - {name: estado_anterior, data_type: varchar, data_tests: [not_null]}
+      - {name: estado, data_type: varchar, data_tests: [not_null]}
+      - {name: dias_en_anterior, data_type: double}
+      - {name: retrocede, data_type: boolean, data_tests: [not_null]}
+  - name: dim_empresa
+    columns:
+      - {name: nif, data_tests: [unique, not_null]}
+  - name: dim_organo
+    columns:
+      - {name: organo_id, data_tests: [not_null]}
+      - {name: nombre, data_tests: [not_null]}
+  - name: dim_cpv
+    columns:
+      - {name: codigo, data_tests: [unique, not_null]}
+  - name: dim_territorio
+    columns:
+      - {name: nuts, data_tests: [unique, not_null]}
+  - name: dim_fecha
+    columns:
+      - {name: fecha, data_tests: [unique, not_null]}
+  - name: salud_fuente
+    columns:
+      - {name: fuente, data_tests: [unique, not_null]}

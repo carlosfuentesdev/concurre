@@ -1,0 +1,18 @@
+version: 2
+sources:
+  - name: bronce
+    description: Tablas Delta que escribe el lector.
+    config:
+      meta:
+        external_location: "delta_scan('{{ env_var('CONCURRE_LAGO', '../lago') }}/{name}')"
+    tables:
+      - name: versiones
+        config: {meta: {dagster: {asset_key: [bronce, versiones]}}}
+      - name: lotes
+        config: {meta: {dagster: {asset_key: [bronce, lotes]}}}
+      - name: resultados
+        config: {meta: {dagster: {asset_key: [bronce, resultados]}}}
+      - name: borrados
+        config: {meta: {dagster: {asset_key: [bronce, borrados]}}}
+      - name: cuarentena
+        config: {meta: {dagster: {asset_key: [bronce, cuarentena]}}}
