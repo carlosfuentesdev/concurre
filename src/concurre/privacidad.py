@@ -23,6 +23,41 @@ TELEFONO = re.compile(
     r"(?<![\w.,/-])(?:\+34[\s.]?)?[6789]\d{2}(?![\s.]?000)[\s.]?\d{3}(?![\s.]?000)[\s.]?\d{3}(?![\w.,/-]\d|\d)"
 )
 
+# --- Nombres de personas en los títulos. Muchos contratos de obra citan a quien redactó el proyecto.
+_M = "A-ZÁÉÍÓÚÀÈÌÒÙÏÜÇÑ"
+_COMUN = (
+    r"(?!(?:T[eéè]cnic|Industrial|Municipal|Superior|Agr[oóò]n|Forestal|Camin|Canal|Puerto|Ports|Obra|Direcci|Coordinaci"
+    r"|Ingenier|Enginyer|Arquitect|Servici|Servei|Proyecto|Projecte|Civil|Colegi|Universi|Comuni|Inform[aá]tic|Pol[ií]gon|Benito|BENITO|Col|El|La|Los|Las|Els|Les)\w*\b)"
+)
+_PALABRA = rf"{_COMUN}[{_M}][\w·'’-]+"
+_NOMBRE = rf"{_PALABRA}(?:\s+(?:(?:de|del|de la|de los|i|y)\s+)?(?:[{_M}]ª?\.\s*)?{_PALABRA}){{1,5}}"
+_AUTORIA = re.compile(
+    r"[\s,;:(«\"“”»']*\b(?:(?:redactad|signad|suscrit|subscrit|firmad|elaborad|confeccionad)[oa]s?"
+    r"|(?:redactat|signat|elaborat|subscrit|suscrit)s?|(?:redactad|signad|elaborad|subscrit)es"
+    r"|autor(?:a|es)?\s+(?:es|son|és)\b)"
+    r"(?:(?<=es)|(?<=son)|(?<=és)|[^.;]{0,60}?\b(?:por|per(?!\s+a\b)|pel|pels|polo|pola)\b).*$",
+    re.IGNORECASE | re.DOTALL,
+)
+_TRATAMIENTO = re.compile(
+    rf"(?<!Ntra\.\s)(?<!Ntra\.)(?<!Nta\.\s)(?<!Nª\s)(?<!C\.\s)(?<!\w)(?:(?:D\.\s?ª|Dª\.?|D\.|Dña\.|Srs?\.|Sra\.|Sres\.)\s*|(?:Dña|Don|DON|Doña|DOÑA)\s+){_NOMBRE}"
+)
+_PROFESION = (
+    r"(?i:arquitect[eoa]s?|enginyer[ae]?s?|ingenier[oa]s?|aparellador[ae]?s?|aparejador[ae]?s?"
+    r"|tècnic[as]? municipal|técnic[oa] municipal)"
+)
+_CARGO = r"(?:T[eéè]cnic|Industrial|Municipal|Superior|Agr[oóò]n|Forestal|Camin|Canal|Puerto|Ports)\w*"
+_OFICIO = re.compile(rf"(\b{_PROFESION}(?:[\s,(]+(?:[a-zà-ü][\w·'’]*|{_CARGO})){{0,6}}[\s,:]+){_NOMBRE}")
+
+
+def limpiar_titulo(texto: str | None) -> str | None:
+    """Título sin la coletilla de quién firma el proyecto ni nombres tras un tratamiento o una profesión."""
+    t = limpiar_texto(texto)
+    if t is None:
+        return None
+    corto = _AUTORIA.sub("", t)
+    t = corto if len(corto) >= 15 else t
+    return _OFICIO.sub(r"\1[nombre]", _TRATAMIENTO.sub("[nombre]", t)).strip() or None
+
 
 def _es_documento(texto: str) -> bool:
     """La letra de control distingue un DNI de un número de expediente con la misma forma."""
@@ -72,7 +107,8 @@ def clase_nif(valor: str | None) -> str:
 def identidad(nif: str | None, nombre: str | None) -> tuple[str, str | None, str | None]:
     """(clase, nif, nombre) que se puede guardar."""
     clase = clase_nif(nif)
-    if clase == "juridica":
+    # Sociedades civiles (J) y comunidades de bienes (E) suelen llamarse como sus socios.
+    if clase == "juridica" and limpiar_nif(nif)[0] not in "EJ":
         return clase, limpiar_nif(nif), limpiar_texto(nombre)
     return clase, None, None
 
