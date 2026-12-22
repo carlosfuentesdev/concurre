@@ -18,4 +18,4 @@ select
     1.0 / count(*) over (partition by a.expediente_id) as peso
 from {{ ref('fct_adjudicacion') }} as a
 inner join primera_noticia as p using (expediente_id, lote)
-where a.abierto_a_todos and a.poca_competencia is not null and not a.aviso_ofertas_inverosimiles
+where a.en_estudio and a.poca_competencia is not null and not a.aviso_ofertas_inverosimiles

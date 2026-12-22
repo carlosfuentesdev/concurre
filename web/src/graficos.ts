@@ -1,6 +1,6 @@
 import { h, s } from './util'
 
-export interface Serie { nombre: string; color: string; valores: (number | null)[] }
+export interface Serie { nombre: string; color: string; valores: (number | null)[]; discontinua?: boolean }
 
 /** Líneas con cursor, globo y tabla equivalente. Una sola escala vertical. */
 export function lineas(o: {
@@ -26,7 +26,7 @@ export function lineas(o: {
   for (const k of o.series) {
     let d = ''
     k.valores.forEach((v, i) => { if (v !== null) d += `${d && k.valores[i - 1] !== null ? 'L' : 'M'}${px(i).toFixed(1)},${py(v).toFixed(1)}` })
-    svg.append(s('path', { d, fill: 'none', stroke: k.color, 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }))
+    svg.append(s('path', { d, fill: 'none', stroke: k.color, 'stroke-width': 2, 'stroke-dasharray': k.discontinua ? '5 5' : null, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }))
     const ult = k.valores.findLastIndex((v) => v !== null)
     if (ult >= 0) svg.append(s('circle', { cx: px(ult), cy: py(k.valores[ult]!), r: 4, fill: k.color, stroke: 'var(--fondo)', 'stroke-width': 2 }))
   }

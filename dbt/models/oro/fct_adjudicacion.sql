@@ -38,9 +38,7 @@ select
     l.adjudicatarios, l.adjudicatario_nif, l.importe,
     v.primera_publicacion as publicado,
     coalesce(l.fecha_adjudicacion, v.anuncio_adjudicacion) as adjudicado,
-    -- Abierto a cualquiera: fuera los negociados sin publicidad y los derivados de un acuerdo previo.
-    v.procedimiento in ('1', '2', '4', '5', '8', '9', '10', '13', '14', '100', '999')
-        and coalesce(v.sistema, '0') not in ('3', '4') as abierto_a_todos,
+    coalesce({{ en_estudio('v') }}, false) as en_estudio,
     case
         when l.desenlace = 'desierto' then true
         when l.desenlace = 'adjudicado' and l.ofertas >= 1 then l.ofertas = 1

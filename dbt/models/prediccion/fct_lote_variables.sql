@@ -1,4 +1,4 @@
--- Cada lote abierto a todos, descrito con lo que se sabía cuando se publicó.
+-- Cada lote en estudio, descrito con lo que se sabía cuando se publicó.
 with elegida as (
     select
         *,
@@ -43,8 +43,7 @@ u as (
     inner join elegida as e using (expediente_id)
     left join {{ ref('plata_lotes') }} as l
         on l.expediente_id = x.expediente_id and l.n_version = e.n_version and l.lote = x.lote
-    where e.procedimiento in ('1', '2', '4', '5', '8', '9', '10', '13', '14', '100', '999')
-        and coalesce(e.sistema, '0') not in ('3', '4')
+    where {{ en_estudio('e') }}
 ),
 h_todo as (
     select mes_conocido, sum(sum(peso)) over w as n, sum(sum(peso * poca)) over w as poca

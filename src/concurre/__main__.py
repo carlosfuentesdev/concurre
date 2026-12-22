@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 from . import almacen
@@ -41,6 +41,11 @@ def main(argv: list[str] | None = None) -> None:
     s.add_parser("compactar")
     x = s.add_parser("demo", help="ficheros de datos de la web")
     x.add_argument("--salida", type=Path, help="por defecto, la carpeta «web» del almacén")
+    x = s.add_parser("evaluar", help="evaluación por meses sucesivos")
+    x.add_argument("--desde", type=validar_mes, default="2023-07")
+    x.add_argument("--si-falta", action="store_true", help="solo si no se ha evaluado ya este mes")
+    x = s.add_parser("anotar", help="deja constancia de la ejecución")
+    x.add_argument("--clase", choices=("programada", "manual"), required=True)
     x = s.add_parser("ted", help="anuncios de adjudicación del diario europeo, para contrastar")
     x.add_argument("--desde")
     x.add_argument("--hasta", default=f"{datetime.now(UTC):%Y-%m}")
@@ -86,10 +91,33 @@ def main(argv: list[str] | None = None) -> None:
         hoy = datetime.now(UTC).date()
         ted.cargar(lago, meses(a.desde or mes_anterior(hoy), a.hasta))
     elif a.orden == "demo":
-        from . import demo
+        from . import bitacora, demo, prediccion
 
         bd = carpeta_salida() / "concurre.duckdb"
-        print(json.dumps(demo.exportar(bd, a.salida or lago.raiz / "web", dbt_target=RAIZ / "dbt" / "target")))
+        tam = demo.exportar(
+            bd,
+            a.salida or lago.raiz / "web",
+            dbt_target=RAIZ / "dbt" / "target",
+            prediccion=prediccion.del_dia(lago, bd),
+            ejecuciones=bitacora.leer(lago.raiz),
+        )
+        print(json.dumps(tam))
+    elif a.orden == "evaluar":
+        from . import modelo, prediccion
+
+        hoy, carpeta = datetime.now(UTC).date(), lago.raiz / "evaluacion"
+        previa = prediccion.leer_evaluacion(carpeta)
+        if a.si_falta and previa and previa["fecha"][:7] == f"{hoy:%Y-%m}":
+            print("ya evaluado este mes")
+            return
+        ms = prediccion.meses_evaluables(date.fromisoformat(f"{a.desde}-01"), hoy)
+        informe, _ = modelo.evaluar(modelo.leer(carpeta_salida() / "concurre.duckdb"), ms)
+        prediccion.guardar_evaluacion({"fecha": hoy.isoformat()} | informe, carpeta)
+        print(json.dumps(informe["total"], ensure_ascii=False, indent=1))
+    elif a.orden == "anotar":
+        from . import bitacora
+
+        print(json.dumps(bitacora.anotar(lago.raiz, a.clase, carpeta_salida() / "resumen.json"), ensure_ascii=False))
     elif a.orden == "compactar":
         lago.compactar()
     elif a.orden == "consolidar":

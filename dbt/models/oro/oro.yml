@@ -64,7 +64,7 @@ models:
       - {name: importe, data_type: double}
       - {name: publicado, data_type: date}
       - {name: adjudicado, data_type: date}
-      - {name: abierto_a_todos, data_type: boolean}
+      - {name: en_estudio, data_type: boolean, data_tests: [not_null]}
       - {name: poca_competencia, data_type: boolean}
       - {name: aviso_sin_ofertas, data_type: boolean, data_tests: [not_null]}
       - {name: aviso_ofertas_inverosimiles, data_type: boolean, data_tests: [not_null]}

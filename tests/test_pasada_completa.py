@@ -9,6 +9,7 @@ import duckdb
 import pytest
 
 pytest.importorskip("dagster_dbt")
+from concurre.privacidad import restos_personales
 
 
 @pytest.fixture(scope="module")
@@ -70,10 +71,23 @@ def test_repetir_no_carga_nada_nuevo(ejecucion):
 
 
 def test_los_ficheros_de_la_web(ejecucion):
+    pytest.importorskip("lightgbm")
+    from concurre.demo import trozo
+
     raiz, concurre, _ = ejecucion
     concurre("demo", "--salida", str(raiz / "web"))
     salud = json.loads((raiz / "web" / "salud.json").read_text(encoding="utf-8"))
     assert salud["pruebas"]["total"] == salud["pruebas"]["pasan"] > 40
     assert {f["fuente"] for f in salud["fuentes"]} == {"perfiles", "agregadas"}
+    destacadas = json.loads((raiz / "web" / "destacadas.json").read_text(encoding="utf-8"))
+    for x in destacadas:
+        h = json.loads((raiz / "web" / "historias" / f"{trozo(x['id'])}.json").read_text(encoding="utf-8"))[x["id"]]
+        assert len(h["versiones"]) == x["versiones"] >= 4
+    with duckdb.connect(str(raiz / "web" / "concurre.duckdb"), read_only=True) as c:
+        texto = (
+            c.sql("select string_agg(concat_ws(' ', expediente, organo, empresa), ' ') from lotes").fetchall()[0][0]
+            or ""
+        )
+    assert "Persona De Prueba" not in texto and restos_personales(texto) == []
     codigos = json.loads((raiz / "web" / "codigos.json").read_text(encoding="utf-8"))
     assert codigos["sectores"]["45"].startswith("Trabajos de construcción")
