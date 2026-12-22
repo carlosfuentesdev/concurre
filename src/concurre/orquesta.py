@@ -3,7 +3,7 @@
 No hay servidor de Dagster: cada ejecución de GitHub Actions materializa lo que toca y termina.
 """
 
-from __future__ import annotations
+# Sin `from __future__ import annotations`: Dagster lee los tipos de las anotaciones y no admite texto.
 
 import os
 from collections.abc import Iterator
