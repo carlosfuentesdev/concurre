@@ -1,0 +1,16 @@
+version: 2
+models:
+  - name: plata_versiones
+    description: Versiones con contenido distinto, sin repeticiones.
+    columns:
+      - {name: expediente_id, data_tests: [not_null]}
+      - {name: organo_id, data_tests: [not_null]}
+  - name: plata_lotes
+  - name: plata_resultados
+  - name: plata_retirados
+    columns:
+      - {name: expediente_id, data_tests: [unique, not_null]}
+seeds:
+  - {name: cpv, description: Clasificación CPV 2008 publicada por la Plataforma}
+  - {name: territorio, description: NUTS 2021 de España publicada por la Plataforma}
+  - {name: codigos, description: Listas de códigos CODICE}

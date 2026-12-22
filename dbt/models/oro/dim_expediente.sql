@@ -1,0 +1,31 @@
+-- Historia completa: valido_* es cuándo valía en la fuente; conocido_desde, cuándo lo vio este proceso.
+select
+    v.expediente_id || '-' || v.n_version as version_id,
+    v.expediente_id,
+    v.fuente,
+    v.n_version::integer as n_version,
+    v.actualizado as valido_desde,
+    v.valido_hasta,
+    v.valido_hasta is null as vigente,
+    v.visto as conocido_desde,
+    r.retirado,
+    v.estado,
+    v.expediente,
+    v.titulo,
+    v.enlace,
+    v.organo_id,
+    v.tipo,
+    v.procedimiento,
+    v.sistema,
+    v.urgencia,
+    v.cpv,
+    left(v.cpv, 2) as cpv_division,
+    v.nuts,
+    v.presupuesto,
+    v.valor_estimado,
+    v.fin_presentacion,
+    v.primera_publicacion,
+    v.n_lotes::integer as n_lotes,
+    v.uuid_ted
+from {{ ref('plata_versiones') }} as v
+left join {{ ref('plata_retirados') }} as r using (expediente_id)

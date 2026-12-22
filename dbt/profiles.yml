@@ -1,0 +1,12 @@
+concurre:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('CONCURRE_DUCKDB', '../salida/concurre.duckdb') }}"
+      threads: 4
+      extensions: [delta]
+      settings:
+        TimeZone: UTC
+        preserve_insertion_order: false
+        memory_limit: "{{ env_var('CONCURRE_MEMORIA', '5GB') }}"

@@ -1,0 +1,18 @@
+name: concurre
+version: "1.0"
+profile: concurre
+model-paths: [models]
+seed-paths: [seeds]
+test-paths: [tests]
+macro-paths: [macros]
+clean-targets: [target]
+flags:
+  send_anonymous_usage_stats: false
+vars:
+  lago: "{{ env_var('CONCURRE_LAGO', '../lago') }}"
+models:
+  concurre:
+    +materialized: table
+seeds:
+  concurre:
+    +column_types: {codigo: varchar, nuts: varchar, comunidad_nuts: varchar, comunidad: varchar}

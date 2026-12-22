@@ -18,7 +18,10 @@ CORREO = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
 # Forma de un DNI o NIE, admitiendo separadores: «12.345.678-Z», «X1234567L».
 _FORMA_DOCUMENTO = re.compile(r"(?<!\w)(?:\d{2}\.?\d{3}\.?\d{3}|[XYZ][\s-]?\d{7})[\s-]?[A-HJ-NP-TV-Z](?!\w)")
 _LETRA_DNI = "TRWAGMYFPDXBNJZSQVHLCKE"
-TELEFONO = re.compile(r"(?<![\w.,/-])(?:\+34[\s.]?)?[6789]\d{2}[\s.]?\d{3}[\s.]?\d{3}(?![\w.,/-]\d|\d)")
+# Nueve cifras que empiezan por 6-9. «600.000.000» es un importe, no un teléfono.
+TELEFONO = re.compile(
+    r"(?<![\w.,/-])(?:\+34[\s.]?)?[6789]\d{2}(?![\s.]?000)[\s.]?\d{3}(?![\s.]?000)[\s.]?\d{3}(?![\w.,/-]\d|\d)"
+)
 
 
 def _es_documento(texto: str) -> bool:

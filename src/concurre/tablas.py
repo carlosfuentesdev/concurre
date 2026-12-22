@@ -140,7 +140,7 @@ class Lago:
             return 0
         meses = sorted(set(t["mes"].to_pylist()))
         lista = ", ".join(f"'{m}'" for m in meses)
-        cruce = " AND ".join(f"d.{c} IS NOT DISTINCT FROM o.{c}" for c in clave)
+        cruce = " AND ".join(f"(d.{c} IS NOT DISTINCT FROM o.{c})" for c in clave)
         r = (
             self.tabla(nombre)
             .merge(
