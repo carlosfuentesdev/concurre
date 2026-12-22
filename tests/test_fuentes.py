@@ -8,9 +8,7 @@ from concurre.fuentes import FUENTES, DescargaIncompleta, comprobar_zip, descarg
 
 
 def test_urls():
-    assert (
-        FUENTES["perfiles"].url_mes("2026-01").endswith("licitacionesPerfilesContratanteCompleto3_202601.zip")
-    )
+    assert FUENTES["perfiles"].url_mes("2026-01").endswith("licitacionesPerfilesContratanteCompleto3_202601.zip")
     with pytest.raises(ValueError):
         FUENTES["perfiles"].url_mes("2026-13")
 

@@ -75,9 +75,7 @@ def test_la_huella_cambia_con_el_contenido_y_no_con_la_fecha():
 def test_ninguna_identidad_de_persona_fisica(atom):
     x = leer_atom(atom("perfiles"), "perfiles", "p")
     fisicas = [r for r in x.resultados if r["adjudicatario_clase"] == "fisica"]
-    assert fisicas and all(
-        r["adjudicatario_nif"] is None and r["adjudicatario_nombre"] is None for r in fisicas
-    )
+    assert fisicas and all(r["adjudicatario_nif"] is None and r["adjudicatario_nombre"] is None for r in fisicas)
     assert "Persona De Prueba" not in str(x) and "12345678Z" not in str(x)
 
 

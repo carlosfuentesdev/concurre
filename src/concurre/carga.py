@@ -53,9 +53,7 @@ def comprobar_privacidad(lectura: Lectura) -> None:
                 if restos := restos_personales(fila.get(c)):
                     raise ContratoRoto(f"dato personal ({', '.join(restos)}) en {tabla}.{c}")
     for fila in lectura.resultados:
-        if fila["adjudicatario_clase"] != "juridica" and (
-            fila["adjudicatario_nif"] or fila["adjudicatario_nombre"]
-        ):
+        if fila["adjudicatario_clase"] != "juridica" and (fila["adjudicatario_nif"] or fila["adjudicatario_nombre"]):
             raise ContratoRoto("identidad de una persona física en resultados")
 
 

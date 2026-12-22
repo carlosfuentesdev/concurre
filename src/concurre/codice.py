@@ -201,8 +201,7 @@ def leer_entrada(e, fuente: str) -> tuple[dict, list[dict], list[dict]]:
     n_criterios, peso_precio = _criterios(s)
     fondos = [(x.text or "").strip() for x in _todos(s, "TenderingTerms/FundingProgramCode")]
     garantias = {
-        _t(g, "GuaranteeTypeCode"): _t(g, "AmountRate")
-        for g in _todos(s, "TenderingTerms/RequiredFinancialGuarantee")
+        _t(g, "GuaranteeTypeCode"): _t(g, "AmountRate") for g in _todos(s, "TenderingTerms/RequiredFinancialGuarantee")
     }
     enlace = e.find("{*}link")
     dur = proy.find("{*}PlannedPeriod/{*}DurationMeasure")
@@ -237,9 +236,7 @@ def leer_entrada(e, fuente: str) -> tuple[dict, list[dict], list[dict]]:
         "sistema": _t(proc, "ContractingSystemCode"),
         "presentacion": _t(proc, "SubmissionMethodCode"),
         "sobre_umbral_ue": _logico(_t(proc, "OverThresholdIndicator")),
-        "fin_presentacion": _limite(proc.find("{*}TenderSubmissionDeadlinePeriod"))
-        if proc is not None
-        else None,
+        "fin_presentacion": _limite(proc.find("{*}TenderSubmissionDeadlinePeriod")) if proc is not None else None,
         "fondos_ue": any(f and f != "NO-EU" for f in fondos) if fondos else None,
         "garantia_definitiva_pct": _importe(garantias.get("2"), "garantía"),
         "garantia_provisional": "1" in garantias,

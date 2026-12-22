@@ -94,9 +94,7 @@ class AlmacenReleases:
         self._gh = ejecutar or self._gh_real
 
     def _gh_real(self, *args: str, comprobar: bool = True) -> subprocess.CompletedProcess:
-        r = subprocess.run(
-            ["gh", *args, "--repo", self.repo], capture_output=True, text=True, encoding="utf-8"
-        )
+        r = subprocess.run(["gh", *args, "--repo", self.repo], capture_output=True, text=True, encoding="utf-8")
         if comprobar and r.returncode:
             raise RuntimeError(f"gh {args[0]} {args[1]}: {r.stderr.strip()[:400]}")
         return r
@@ -173,9 +171,7 @@ class AlmacenHuggingFace:
         if not any(f.startswith("lago/") for f in ficheros):
             return False
         with tempfile.TemporaryDirectory() as tmp:
-            self.api.snapshot_download(
-                self.repo, repo_type="dataset", allow_patterns=["lago/**"], local_dir=tmp
-            )
+            self.api.snapshot_download(self.repo, repo_type="dataset", allow_patterns=["lago/**"], local_dir=tmp)
             _vaciar(destino)
             shutil.copytree(Path(tmp) / "lago", destino, dirs_exist_ok=True)
         return True
