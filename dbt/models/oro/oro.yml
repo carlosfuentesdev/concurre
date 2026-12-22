@@ -66,6 +66,7 @@ models:
       - {name: adjudicado, data_type: date}
       - {name: en_estudio, data_type: boolean, data_tests: [not_null]}
       - {name: poca_competencia, data_type: boolean}
+      - {name: aviso_recuento_dudoso, data_type: boolean, data_tests: [not_null]}
       - {name: aviso_sin_ofertas, data_type: boolean, data_tests: [not_null]}
       - {name: aviso_ofertas_inverosimiles, data_type: boolean, data_tests: [not_null]}
       - {name: aviso_importe_simbolico, data_type: boolean, data_tests: [not_null]}

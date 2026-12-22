@@ -23,6 +23,16 @@ lote as (
     from {{ ref('plata_resultados') }} as r
     inner join ultima as u using (expediente_id, lote, n_version)
     group by all
+),
+-- Hay órganos que rellenan «ofertas recibidas» con el número de ganadores. Si en un año casi nunca declaran más
+-- ofertas que ganadores, ese recuento no dice nada de la competencia. Con 50 lotes no puede ser casualidad.
+recuento as (
+    select v.organo_id, v.fuente, year(coalesce(l.fecha_adjudicacion, v.anuncio_adjudicacion, v.actualizado::date)) as anio
+    from lote as l
+    inner join {{ ref('plata_versiones') }} as v using (expediente_id, n_version)
+    where l.desenlace = 'adjudicado' and l.ofertas >= 1
+    group by all
+    having count(*) >= 50 and count(*) filter (l.ofertas > l.adjudicatarios) <= 0.02 * count(*)
 )
 select
     l.expediente_id || '|' || l.lote as lote_id,
@@ -40,9 +50,11 @@ select
     coalesce(l.fecha_adjudicacion, v.anuncio_adjudicacion) as adjudicado,
     coalesce({{ en_estudio('v') }}, false) as en_estudio,
     case
+        when d.anio is not null then null
         when l.desenlace = 'desierto' then true
         when l.desenlace = 'adjudicado' and l.ofertas >= 1 then l.ofertas = 1
     end as poca_competencia,
+    d.anio is not null as aviso_recuento_dudoso,
     l.desenlace = 'adjudicado' and coalesce(l.ofertas, 0) = 0 as aviso_sin_ofertas,
     coalesce(l.ofertas > 500, false) as aviso_ofertas_inverosimiles,
     coalesce(l.importe <= 1, false) as aviso_importe_simbolico,
@@ -55,3 +67,6 @@ select
 from lote as l
 inner join {{ ref('plata_versiones') }} as v using (expediente_id, n_version)
 left join {{ ref('plata_lotes') }} as pl using (expediente_id, n_version, lote)
+left join recuento as d
+    on d.organo_id = v.organo_id and d.fuente = v.fuente
+    and d.anio = year(coalesce(l.fecha_adjudicacion, v.anuncio_adjudicacion, v.actualizado::date))
