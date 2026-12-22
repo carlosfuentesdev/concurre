@@ -37,6 +37,8 @@ def main(argv: list[str] | None = None) -> None:
         x.add_argument("almacen")
         x.add_argument("--mensaje", default="Carga")
     s.add_parser("compactar")
+    x = s.add_parser("demo", help="ficheros de datos de la web")
+    x.add_argument("salida", type=Path)
     x = s.add_parser("ted", help="anuncios de adjudicación del diario europeo, para contrastar")
     x.add_argument("--desde")
     x.add_argument("--hasta", default=f"{datetime.now(UTC):%Y-%m}")
@@ -73,6 +75,11 @@ def main(argv: list[str] | None = None) -> None:
 
         hoy = datetime.now(UTC).date()
         ted.cargar(lago, meses(a.desde or mes_anterior(hoy), a.hasta))
+    elif a.orden == "demo":
+        from . import demo
+
+        bd = orquesta.carpeta_salida() / "concurre.duckdb"
+        print(json.dumps(demo.exportar(bd, a.salida, dbt_target=orquesta.RAIZ / "dbt" / "target")))
     elif a.orden == "traer":
         print("traído" if almacen.abrir(a.almacen).traer(lago.raiz) else "almacén vacío")
     elif a.orden == "publicar":
