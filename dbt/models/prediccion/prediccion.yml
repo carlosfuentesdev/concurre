@@ -12,6 +12,10 @@ models:
       - {name: publicado, data_tests: [not_null]}
       - name: origen_variables
         data_tests: [{accepted_values: {arguments: {values: [en_plazo, en_evaluacion, ya_resuelto]}}}]
+  - name: lotes_abiertos
+    columns:
+      - {name: lote_id, data_tests: [unique, not_null]}
+      - {name: fin_presentacion, data_tests: [not_null]}
 unit_tests:
   - name: el_historial_solo_mira_atras
     description: Lo conocido en marzo no puede describir un lote publicado en marzo, y sí uno de abril.
