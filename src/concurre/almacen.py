@@ -23,8 +23,8 @@ from typing import Protocol
 
 
 class Almacen(Protocol):
-    def traer(self, destino: Path) -> bool:
-        """Copia la última versión publicada en `destino`. False si todavía no hay ninguna."""
+    def traer(self, destino: Path, solo: str | None = None) -> bool:
+        """Copia en `destino` la última versión publicada, entera o una sola carpeta. False si no hay ninguna."""
 
     def publicar(self, origen: Path, mensaje: str) -> None: ...
 
@@ -56,12 +56,12 @@ class AlmacenCarpeta:
         p = self.raiz / "VIGENTE"
         return self.raiz / p.read_text().strip() if p.exists() else None
 
-    def traer(self, destino: Path) -> bool:
+    def traer(self, destino: Path, solo: str | None = None) -> bool:
         v = self._vigente()
-        if v is None:
+        if v is None or (solo and not (v / solo).is_dir()):
             return False
         _vaciar(destino)
-        shutil.copytree(v, destino, dirs_exist_ok=True)
+        shutil.copytree(v / (solo or "."), destino / (solo or "."), dirs_exist_ok=True)
         return True
 
     def publicar(self, origen: Path, mensaje: str) -> None:
@@ -110,13 +110,15 @@ class AlmacenReleases:
             return None
         return json.loads(cuerpo.split(self.INICIO, 1)[1].split(self.FIN, 1)[0])
 
-    def traer(self, destino: Path) -> bool:
+    def traer(self, destino: Path, solo: str | None = None) -> bool:
         m = self._manifiesto()
-        if m is None:
+        if m is None or (solo and solo not in m["tablas"]):
             return False
         _vaciar(destino)
         with tempfile.TemporaryDirectory() as tmp:
             for tabla, datos in m["tablas"].items():
+                if solo and tabla != solo:
+                    continue
                 self._gh("release", "download", self.etiqueta, "--pattern", datos["fichero"], "--dir", tmp)
                 with tarfile.open(Path(tmp) / datos["fichero"]) as t:
                     t.extractall(destino / tabla, filter="data")
@@ -166,12 +168,13 @@ class AlmacenHuggingFace:
             api = HfApi(token=os.environ.get("HF_TOKEN"))
         self.repo, self.api = repo, api
 
-    def traer(self, destino: Path) -> bool:
+    def traer(self, destino: Path, solo: str | None = None) -> bool:
+        prefijo = f"lago/{solo}/" if solo else "lago/"
         ficheros = self.api.list_repo_files(self.repo, repo_type="dataset")
-        if not any(f.startswith("lago/") for f in ficheros):
+        if not any(f.startswith(prefijo) for f in ficheros):
             return False
         with tempfile.TemporaryDirectory() as tmp:
-            self.api.snapshot_download(self.repo, repo_type="dataset", allow_patterns=["lago/**"], local_dir=tmp)
+            self.api.snapshot_download(self.repo, repo_type="dataset", allow_patterns=[f"{prefijo}**"], local_dir=tmp)
             _vaciar(destino)
             shutil.copytree(Path(tmp) / "lago", destino, dirs_exist_ok=True)
         return True

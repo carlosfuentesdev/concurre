@@ -60,14 +60,20 @@ jobs:
       - uses: actions/setup-java@v5
         with: {distribution: temurin, java-version: "21"}
       - run: pip install -q -e ".[proceso,spark,hf]"
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@v8
         with: {pattern: "extraido-*", path: extraido, merge-multiple: true}
       - run: df -h / | tail -1; du -sh extraido; ls extraido | wc -l
       - run: python -m concurre consolidar extraido --comparar /tmp/duck
       - run: rm -rf extraido /tmp/duck; du -sh lago lago/*
       - run: python -m concurre transformar
         env: {CONCURRE_MEMORIA: 11GB}
+      - run: python -m concurre demo
       - run: python -m concurre publicar "$ALMACEN" --mensaje "Carga histórica ${{ inputs.desde }} a ${{ inputs.hasta }}"
       - run: "{ echo '```json'; cat salida/historico.json; echo '```'; } >> $GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v7
         with: {name: modelos, path: salida/, retention-days: 7}
+  web:
+    needs: consolidar
+    uses: ./.github/workflows/web.yml
+    permissions: {contents: read, pages: write, id-token: write}
+    secrets: inherit

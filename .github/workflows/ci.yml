@@ -36,6 +36,23 @@ jobs:
         with: {distribution: temurin, java-version: "21"}
       - run: pip install -q -e ".[dev,spark]"
       - run: pytest tests/test_historico.py -rs
+  web:
+    name: Web en el navegador
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults: {run: {working-directory: web}}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: {node-version: "24", cache: npm, cache-dependency-path: web/package-lock.json}
+      - run: npm ci
+      - run: cp -r tests/datos public/datos
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with: {name: capturas, path: web/capturas/, retention-days: 5, if-no-files-found: ignore}
   gitleaks:
     name: Secretos en todo el historial
     runs-on: ubuntu-latest

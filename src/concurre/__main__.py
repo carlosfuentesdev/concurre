@@ -9,6 +9,7 @@ from pathlib import Path
 
 from . import almacen
 from .fuentes import FUENTES, mes_anterior, meses, validar_mes
+from .rutas import RAIZ, carpeta_lago, carpeta_salida
 
 
 def _pares(a) -> list[tuple[str, str]]:
@@ -36,9 +37,10 @@ def main(argv: list[str] | None = None) -> None:
         x = s.add_parser(n, help=f"{n} las tablas del almacén")
         x.add_argument("almacen")
         x.add_argument("--mensaje", default="Carga")
+        x.add_argument("--solo", help="trae una única carpeta, por ejemplo «web»")
     s.add_parser("compactar")
     x = s.add_parser("demo", help="ficheros de datos de la web")
-    x.add_argument("salida", type=Path)
+    x.add_argument("--salida", type=Path, help="por defecto, la carpeta «web» del almacén")
     x = s.add_parser("ted", help="anuncios de adjudicación del diario europeo, para contrastar")
     x.add_argument("--desde")
     x.add_argument("--hasta", default=f"{datetime.now(UTC):%Y-%m}")
@@ -57,10 +59,18 @@ def main(argv: list[str] | None = None) -> None:
         print(json.dumps(extraer(a.fuente, a.mes, a.salida), default=str, ensure_ascii=False))
         return
 
+    # Sin las librerías del proceso: lo usa también la publicación de la web.
+    if a.orden == "traer":
+        print("traído" if almacen.abrir(a.almacen).traer(carpeta_lago(), a.solo) else "almacén vacío")
+        return
+    if a.orden == "publicar":
+        almacen.abrir(a.almacen).publicar(carpeta_lago(), a.mensaje)
+        return
+
     from . import orquesta
     from .tablas import Lago
 
-    lago = Lago(orquesta.carpeta_lago())
+    lago = Lago(carpeta_lago())
     if a.orden == "cargar":
         rs = orquesta.cargar(_pares(a), locales=dict(x.split("=", 1) for x in a.local), forzar=a.forzar)
         texto = json.dumps([r.dict() for r in rs], default=str, ensure_ascii=False, indent=1)
@@ -78,12 +88,8 @@ def main(argv: list[str] | None = None) -> None:
     elif a.orden == "demo":
         from . import demo
 
-        bd = orquesta.carpeta_salida() / "concurre.duckdb"
-        print(json.dumps(demo.exportar(bd, a.salida, dbt_target=orquesta.RAIZ / "dbt" / "target")))
-    elif a.orden == "traer":
-        print("traído" if almacen.abrir(a.almacen).traer(lago.raiz) else "almacén vacío")
-    elif a.orden == "publicar":
-        almacen.abrir(a.almacen).publicar(lago.raiz, a.mensaje)
+        bd = carpeta_salida() / "concurre.duckdb"
+        print(json.dumps(demo.exportar(bd, a.salida or lago.raiz / "web", dbt_target=RAIZ / "dbt" / "target")))
     elif a.orden == "compactar":
         lago.compactar()
     elif a.orden == "consolidar":
@@ -91,7 +97,7 @@ def main(argv: list[str] | None = None) -> None:
 
         texto = json.dumps(consolidar(a.entrada, lago.raiz, a.comparar), ensure_ascii=False, indent=1)
         print(texto)
-        salida = orquesta.carpeta_salida()
+        salida = carpeta_salida()
         salida.mkdir(parents=True, exist_ok=True)
         (salida / "historico.json").write_text(texto, encoding="utf-8")
 

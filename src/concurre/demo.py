@@ -52,10 +52,14 @@ def mercado(c) -> dict:
     # Los doce últimos meses completos, para no comparar temporadas distintas.
     hasta = date(ultimo.year, ultimo.month, 1)
     desde = date(hasta.year - 1, hasta.month, 1)
+    cobertura = c.execute("select max(primero)::date from (select min(primer_dato) as primero from salud_fuente)")
+    leido_desde = cobertura.fetchall()[0][0]
     periodo = f"{_BASE} and adjudicado >= ? and adjudicado < ?"
     return {
         "desde": desde.isoformat(),
         "hasta": hasta.isoformat(),
+        # Si la carga empieza dentro del periodo, las cifras son de una parte y la web lo avisa.
+        "leido_desde": leido_desde.isoformat(),
         "total": filas(c, f"select {_MEDIDAS} {periodo}", desde, hasta)[0],
         "sectores": filas(
             c,
