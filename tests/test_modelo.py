@@ -5,13 +5,13 @@ import pandas as pd
 import pytest
 
 pytest.importorskip("lightgbm")
-from concurre.modelo import acierto_arriba, evaluar, intervalo, preparar
+from concurre.modelo import acierto_arriba, aprendibles, evaluar, intervalo, preparar
 
 
 def datos(n=6000, señal=1.5, semilla=0) -> pd.DataFrame:
     """Lotes inventados en los que un presupuesto alto atrae más ofertas."""
     r = np.random.default_rng(semilla)
-    mes = pd.to_datetime(r.choice(pd.date_range("2025-01-01", periods=8, freq="MS"), n))
+    mes = pd.to_datetime(r.choice(pd.date_range("2024-07-01", periods=14, freq="MS"), n))
     z = r.normal(size=n)
     poca = (r.random(n) < 1 / (1 + np.exp(señal * z))).astype(float)
     d = pd.DataFrame(
@@ -51,11 +51,16 @@ def test_con_senal_supera_a_la_linea_base_y_sin_ella_no():
     assert sin["total"]["supera_linea_base"] is False
 
 
-def test_solo_se_entrena_con_desenlaces_conocidos_antes_del_mes():
+def test_solo_se_aprende_de_lo_maduro_conocido_y_visto_en_plazo():
     d = datos()
+    d.loc[d.index % 5 == 0, "origen_variables"] = "ya_resuelto"
+    d.loc[d.index % 5 == 1, "conocido"] = pd.Timestamp("2025-07-02", tz="UTC")
+    d.loc[d.index % 5 == 2, "poca"] = np.nan
+    a = aprendibles(d, pd.Timestamp("2025-07-01"))
+    # Del 1 de julio, 180 días atrás son el 2 de enero: enero entra, febrero no.
+    assert set(a.index % 5) == {3, 4} and a.mes_publicacion.max() == pd.Timestamp("2025-01-01")
     inf, _ = evaluar(d, [date(2025, 7, 1)], min_entrenamiento=500)
-    conocidos = (d.conocido < pd.Timestamp("2025-07-01", tz="UTC")).sum()
-    assert inf["meses"][0]["entrenamiento"] == conocidos < (d.mes_publicacion < "2025-07-01").sum()
+    assert inf["meses"][0]["entrenamiento"] == len(a)
 
 
 def test_solo_se_evalua_con_las_variables_de_la_publicacion():

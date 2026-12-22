@@ -3,7 +3,7 @@ import { datos, fecha, h, num, pct } from './util'
 
 export interface Salud {
   fuentes: { fuente: string; versiones: number; expedientes: number; primer_dato: string; ultimo_dato: string; cuarentena: number }[]
-  avisos: Record<'lotes' | 'sin_ofertas' | 'ofertas_inverosimiles' | 'importe_simbolico' | 'sobre_presupuesto' | 'fechas_imposibles', number>
+  avisos: Record<'lotes' | 'recuento_dudoso' | 'sin_ofertas' | 'ofertas_inverosimiles' | 'importe_simbolico' | 'sobre_presupuesto' | 'fechas_imposibles', number>
   historia: { versiones: number; expedientes: number; maximo: number; retrocesos: number; retirados: number }
   ted: { lotes: number; coinciden: number | null; desde: string | null; hasta: string | null }
   pruebas: { total: number; pasan: number } | null
@@ -29,7 +29,7 @@ export async function salud(): Promise<Node[]> {
     ejecuciones(d.ejecuciones ?? []),
     h('section', {}, h('h2', {}, 'Lo que no cuadra en el origen'), h('p', {}, 'Son registros reales de la Plataforma. Se marcan y se cuentan; el modelo aprende sin los que afectan al número de ofertas.'),
       h('div', { class: 'tabla', tabindex: 0, role: 'region', 'aria-label': 'Avisos' }, h('table', {}, h('caption', {}, `Sobre ${num(d.avisos.lotes)} lotes con resultado`), h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, 'Aviso'), h('th', { scope: 'col', class: 'num' }, 'Lotes'), h('th', { scope: 'col' }, 'Qué significa'))),
-        h('tbody', {}, aviso('Importe simbólico', d.avisos.importe_simbolico, 'Adjudicado por 1 euro o menos: suele ser un precio unitario o un relleno'), aviso('Por encima del presupuesto', d.avisos.sobre_presupuesto, 'El importe adjudicado supera el de licitación'),
+        h('tbody', {}, aviso('Recuento dudoso', d.avisos.recuento_dudoso, 'El órgano pone siempre tantas ofertas como ganadores: no se usa'), aviso('Importe simbólico', d.avisos.importe_simbolico, 'Adjudicado por 1 euro o menos: suele ser un precio unitario o un relleno'), aviso('Por encima del presupuesto', d.avisos.sobre_presupuesto, 'El importe adjudicado supera el de licitación'),
           aviso('Fechas imposibles', d.avisos.fechas_imposibles, 'Consta adjudicado antes de publicarse'), aviso('Adjudicado sin ofertas', d.avisos.sin_ofertas, 'Hay adjudicatario, pero constan cero ofertas'), aviso('Ofertas inverosímiles', d.avisos.ofertas_inverosimiles, 'Más de 500 ofertas en un lote'))))),
     h('section', {}, h('h2', {}, 'Los expedientes cambian'), h('p', {}, `Hay ${num(d.historia.versiones)} versiones con cambios reales de ${num(d.historia.expedientes)} expedientes; el que más, ${d.historia.maximo}. En ${num(d.historia.retrocesos)} ocasiones un expediente volvió a un estado anterior y ${num(d.historia.retirados)} se han retirado de la Plataforma. Se guarda la historia completa para poder saber qué se veía cada día.`)),
   ].filter((x): x is HTMLElement => !!x)

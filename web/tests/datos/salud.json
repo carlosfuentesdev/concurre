@@ -19,6 +19,7 @@
  ],
  "avisos": {
   "lotes": 48902,
+  "recuento_dudoso": 0,
   "sin_ofertas": 5,
   "ofertas_inverosimiles": 0,
   "importe_simbolico": 1503,

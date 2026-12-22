@@ -18,7 +18,7 @@ import pandas as pd
 import pyarrow as pa
 from deltalake import DeltaTable, WriterProperties
 
-from .modelo import Modelo, entrenar, leer, medir, preparar
+from .modelo import MADURACION_DIAS, Modelo, aprendibles, entrenar, leer, medir, preparar
 from .tablas import Lago
 
 ESQUEMA = pa.schema(
@@ -48,8 +48,6 @@ GRUPOS = {
 HISTORIAL = [
     "lote_id", "n_organo", "poca_organo", "n_cpv4", "poca_cpv4", "cuota_principal", "empresas", "dias_plazo"
 ]  # fmt: skip
-# Hasta que los concursos de un mes se resuelven pasan meses. Evaluar antes contaría solo los rápidos.
-MADURACION_DIAS = 180
 MIN_ENTRENAMIENTO = 5000
 
 
@@ -71,8 +69,7 @@ def modelo_del_mes(lago: Lago, x: pd.DataFrame, mes: date) -> tuple[Modelo, str]
     if (d / "modelo.txt").exists():
         meta = json.loads((d / "meta.json").read_text(encoding="utf-8"))
         return Modelo(lgb.Booster(model_file=str(d / "modelo.txt")), meta["categorias"]), version
-    inicio = pd.Timestamp(mes.replace(day=1), tz="UTC")
-    ent = x[x.poca.notna() & (pd.to_datetime(x.conocido, utc=True) < inicio)]
+    ent = aprendibles(x, pd.Timestamp(mes.replace(day=1)))
     m = entrenar(ent)
     d.mkdir(parents=True, exist_ok=True)
     m.arbol.save_model(str(d / "modelo.txt"))
@@ -170,8 +167,9 @@ def del_dia(lago: Lago, bd: Path) -> dict | None:
     d = leer(bd)
     with duckdb.connect(str(bd), read_only=True) as c:
         abiertos = c.sql("from lotes_abiertos").df()
-    if d.poca.notna().sum() < MIN_ENTRENAMIENTO:
-        print(f"solo hay {int(d.poca.notna().sum())} desenlaces conocidos: no se predice")
+    n = len(aprendibles(d, pd.Timestamp(datetime.now(UTC).date().replace(day=1))))
+    if n < MIN_ENTRENAMIENTO:
+        print(f"solo hay {n} desenlaces de los que aprender: no se predice")
         return None
     t, version, nuevas = predecir_abiertos(lago, d, abiertos)
     evaluacion = leer_evaluacion(lago.raiz / "evaluacion")

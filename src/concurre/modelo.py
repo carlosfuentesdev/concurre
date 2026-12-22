@@ -20,6 +20,8 @@ import pandas as pd
 from sklearn.metrics import average_precision_score, brier_score_loss, roc_auc_score
 
 SEMILLA = 7
+# Lo que tiene poca competencia se resuelve antes. Aprender de concursos recientes, o evaluarlos, contaría de más esos.
+MADURACION_DIAS = 180
 CORTE = 0.10  # se juzga el 10 % mejor puntuado: lo que una pyme miraría de verdad
 
 NUMERICAS = [
@@ -100,6 +102,16 @@ class Modelo:
         return self.arbol.predict(self._matriz(x), pred_contrib=True), VARIABLES
 
 
+def aprendibles(x: pd.DataFrame, inicio: pd.Timestamp) -> pd.DataFrame:
+    """De qué se puede aprender al empezar un mes: desenlaces ya públicos de concursos que se vieron en plazo.
+
+    Los que aparecen por primera vez ya resueltos son otra población: nadie pudo preparar una oferta al verlos.
+    """
+    conocido = pd.to_datetime(x.conocido, utc=True).dt.tz_localize(None)
+    maduro = pd.to_datetime(x.publicado) < inicio - pd.Timedelta(days=MADURACION_DIAS)
+    return x[x.poca.notna() & (x.origen_variables == "en_plazo") & (conocido < inicio) & maduro]
+
+
 def entrenar(x: pd.DataFrame, rondas: int = RONDAS) -> Modelo:
     categorias = {c: sorted(x[c].unique()) for c in CATEGORICAS}
     m = Modelo(None, categorias)  # type: ignore[arg-type]
@@ -172,13 +184,12 @@ def evaluar(d: pd.DataFrame, meses_prueba: list[date], *, min_entrenamiento: int
     """Para cada mes: entrenar con los desenlaces conocidos antes de que empiece y puntuar lo publicado en él."""
     x = preparar(d)
     con_y = x[x.poca.notna()]
-    conocido = pd.to_datetime(con_y.conocido, utc=True).dt.tz_localize(None)
     mes = pd.to_datetime(con_y.mes_publicacion)
     todos_mes = pd.to_datetime(x.mes_publicacion)
     por_mes, predichos = [], []
     for m in meses_prueba:
         inicio = pd.Timestamp(m)
-        ent = con_y[conocido < inicio]
+        ent = aprendibles(con_y, inicio)
         pru = con_y[(mes == inicio) & (con_y.origen_variables == "en_plazo")].copy()
         if len(ent) < min_entrenamiento or pru.poca.nunique() < 2:
             continue

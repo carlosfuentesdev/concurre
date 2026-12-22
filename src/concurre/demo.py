@@ -44,7 +44,10 @@ _MEDIDAS = """
         desenlace = 'adjudicado' and not aviso_fechas_imposibles and publicado is not null) as dias_mediana
 """
 # Lo que se compara en «El mercado»: lotes terminados y abiertos a cualquiera.
-_BASE = "from fct_adjudicacion as a where en_estudio and desenlace in ('adjudicado', 'desierto')"
+_BASE = (
+    "from fct_adjudicacion as a where en_estudio and not aviso_recuento_dudoso "
+    "and desenlace in ('adjudicado', 'desierto')"
+)
 
 
 def mercado(c) -> dict:
@@ -94,6 +97,7 @@ def salud(c, pruebas: dict | None) -> dict:
     avisos = filas(
         c,
         """select count(*) as lotes, sum(aviso_sin_ofertas::int) as sin_ofertas,
+            sum(aviso_recuento_dudoso::int) as recuento_dudoso,
             sum(aviso_ofertas_inverosimiles::int) as ofertas_inverosimiles,
             sum(aviso_importe_simbolico::int) as importe_simbolico,
             sum(aviso_sobre_presupuesto::int) as sobre_presupuesto,
@@ -251,7 +255,7 @@ def base_consultable(c, fichero: Path) -> int:
         left join dim_cpv as s on s.codigo = a.cpv_division
         left join codigos as p on p.campo = 'procedimiento' and p.codigo = a.procedimiento
         left join dim_empresa as m on m.nif = a.adjudicatario_nif
-        where a.en_estudio and a.desenlace in ('adjudicado', 'desierto')
+        where a.en_estudio and not a.aviso_recuento_dudoso and a.desenlace in ('adjudicado', 'desierto')
             and a.adjudicado > (select max(informado) from fct_adjudicacion)::date - interval 12 month
         order by a.adjudicado, a.expediente_id"""
     )
