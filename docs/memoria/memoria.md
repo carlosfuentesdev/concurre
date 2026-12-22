@@ -3,6 +3,7 @@ title: "Concurre"
 subtitle: "Qué concursos públicos merece la pena preparar, según la competencia que cabe esperar"
 author: "Carlos Fuentes Navarro"
 date: "Diciembre de 2026"
+papersize: a4
 ---
 
 # Resumen
