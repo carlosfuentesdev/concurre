@@ -30,6 +30,7 @@ class Resumen:
     fuente: str
     mes: str
     omitido: bool = False
+    sin_conexion: bool = False
     bytes: int = 0
     entradas: int = 0
     nuevas: int = 0

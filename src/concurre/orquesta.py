@@ -9,13 +9,14 @@ import os
 from collections.abc import Iterator
 from datetime import UTC, datetime
 from pathlib import Path
+from urllib.error import HTTPError
 
 import dagster as dg
 from dagster_dbt import DbtCliResource, DbtProject, dbt_assets
 from deltalake import DeltaTable
 
 from .carga import Resumen, cargar_mes
-from .fuentes import FUENTES, meses
+from .fuentes import FUENTES, DescargaIncompleta, meses
 from .rutas import RAIZ, carpeta_lago, carpeta_salida
 from .tablas import ESQUEMAS, Lago
 
@@ -32,6 +33,24 @@ particiones = dg.MultiPartitionsDefinition(
 class Opciones(dg.Config):
     locales: dict[str, str] = {}
     forzar: bool = False
+    tolerar: bool = False
+
+
+def se_recupera_solo(ex: Exception, mes: str) -> bool:
+    """¿Bastará con volver mañana? Hacienda no contesta a algunas máquinas, y el día 1 puede faltar el fichero."""
+    if isinstance(ex, HTTPError):
+        return ex.code == 404 and mes == f"{datetime.now(UTC):%Y-%m}"
+    return True
+
+
+def cargar_o_avisar(lago: Lago, fuente: str, mes: str, local: Path | None, forzar: bool, *, tolerar: bool) -> Resumen:
+    try:
+        return cargar_mes(lago, fuente, mes, RAIZ / "descargas", local=local, forzar=forzar)
+    except (DescargaIncompleta, HTTPError) as ex:
+        if not (tolerar and se_recupera_solo(ex, mes)):
+            raise
+        print(f"::warning::{fuente} {mes}: no se ha podido descargar y se reintentará mañana ({ex})", flush=True)
+        return Resumen(fuente, mes, omitido=True, sin_conexion=True)
 
 
 @dg.multi_asset(
@@ -44,13 +63,8 @@ def bronce(context: dg.AssetExecutionContext, config: Opciones) -> Iterator[dg.M
     clave = context.partition_key.keys_by_dimension
     fuente, mes = clave["fuente"], clave["mes"]
     local = config.locales.get(f"{fuente}|{mes}")
-    r = cargar_mes(
-        Lago(carpeta_lago()),
-        fuente,
-        mes,
-        RAIZ / "descargas",
-        local=Path(local) if local else None,
-        forzar=config.forzar,
+    r = cargar_o_avisar(
+        Lago(carpeta_lago()), fuente, mes, Path(local) if local else None, config.forzar, tolerar=config.tolerar
     )
     context.log.info(f"{r.dict()}")
     RESUMENES.append(r)
@@ -79,9 +93,16 @@ defs = dg.Definitions(assets=[bronce, modelos], resources=recursos)
 
 
 def cargar(
-    pares: list[tuple[str, str]], *, locales: dict[str, str] | None = None, forzar: bool = False
+    pares: list[tuple[str, str]],
+    *,
+    locales: dict[str, str] | None = None,
+    forzar: bool = False,
+    tolerar: bool = False,
 ) -> list[Resumen]:
-    """Materializa el bronce de cada (fuente, mes). Un mes que falla no impide cargar los demás."""
+    """Materializa el bronce de cada (fuente, mes). Un mes que falla no impide cargar los demás.
+
+    Con `tolerar`, no poder descargar es un aviso y no un error; un fichero que incumple el contrato lo es siempre.
+    """
     RESUMENES.clear()
     fallos = []
     with dg.DagsterInstance.ephemeral() as inst:
@@ -89,7 +110,9 @@ def cargar(
             r = dg.materialize(
                 [bronce],
                 partition_key=dg.MultiPartitionKey({"fuente": fuente, "mes": mes}),
-                run_config={"ops": {"bronce": {"config": {"locales": locales or {}, "forzar": forzar}}}},
+                run_config={
+                    "ops": {"bronce": {"config": {"locales": locales or {}, "forzar": forzar, "tolerar": tolerar}}}
+                },
                 instance=inst,
                 raise_on_error=False,
             )
