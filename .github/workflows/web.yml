@@ -30,17 +30,25 @@ jobs:
         with: {python-version: "3.12"}
       - if: startsWith(env.ALMACEN, 'hf:')
         run: pip install -q huggingface_hub==2.8.0
-      - run: python -m concurre traer "$ALMACEN" --solo web
+      - id: datos
         env: {PYTHONPATH: src}
-      - uses: actions/setup-node@v7
+        run: |
+          python -m concurre traer "$ALMACEN" --solo web
+          if [ -f lago/web/indice.json ]; then echo "hay=si" >> "$GITHUB_OUTPUT"; else echo "::notice::Todavía no hay datos publicados: no se despliega."; fi
+      - if: steps.datos.outputs.hay
+        uses: actions/setup-node@v7
         with: {node-version: "24", cache: npm, cache-dependency-path: web/package-lock.json}
-      - run: npm ci
+      - if: steps.datos.outputs.hay
+        run: npm ci
         working-directory: web
-      - run: |
+      - if: steps.datos.outputs.hay
+        run: |
           mv lago/web web/public/datos
           npm --prefix web run build
           du -sh web/dist web/dist/datos
-      - uses: actions/upload-pages-artifact@v5
+      - if: steps.datos.outputs.hay
+        uses: actions/upload-pages-artifact@v5
         with: {path: web/dist}
       - id: pages
+        if: steps.datos.outputs.hay
         uses: actions/deploy-pages@v5
