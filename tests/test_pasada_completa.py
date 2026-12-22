@@ -52,7 +52,7 @@ def test_el_resumen_cuadra_con_las_tablas(ejecucion, bd):
 
 
 def test_hechos_y_dimensiones(bd):
-    n = lambda t: bd.sql(f"select count(*) from {t}").fetchone()[0]  # noqa: E731
+    n = lambda t: bd.sql(f"select count(*) from {t}").fetchall()[0][0]  # noqa: E731
     assert n("dim_expediente") == 24
     assert n("fct_adjudicacion") > 0 and n("dim_empresa") > 0 and n("dim_organo") > 0
 

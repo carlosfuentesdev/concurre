@@ -9,7 +9,7 @@ def contenido(lago: Lago) -> dict[str, list]:
     """Lo que importa de cada tabla: todo menos de qué fichero vino y cuándo se vio."""
     out = {}
     for t in ESQUEMAS:
-        filas = lago.tabla(t).to_pyarrow_table().drop_columns(["fichero", "visto"]).to_pylist()
+        filas = lago.tabla(t).to_pyarrow_table(engine="datafusion").drop_columns(["fichero", "visto"]).to_pylist()
         out[t] = sorted(filas, key=str)
     return out
 

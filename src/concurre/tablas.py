@@ -132,7 +132,10 @@ class Lago:
     def ya_cargado(self, huella: str) -> bool:
         if not self.existe("cargas"):
             return False
-        return huella in self.tabla("cargas").to_pyarrow_table(columns=["huella"])["huella"].to_pylist()
+        return (
+            huella
+            in self.tabla("cargas").to_pyarrow_table(columns=["huella"], engine="datafusion")["huella"].to_pylist()
+        )
 
     def _insertar(self, nombre: str, t: pa.Table, clave: list[str]) -> int:
         """Inserta solo las filas cuya clave no existe. Devuelve cuántas eran nuevas."""

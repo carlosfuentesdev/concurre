@@ -79,7 +79,7 @@ def test_ida_y_vuelta_de_las_tablas_delta(almacen, tmp_path, zip_mes):
     almacen.publicar(copia.raiz, "segunda")
     otra = Lago(tmp_path / "otra")
     almacen.traer(otra.raiz)
-    assert otra.tabla("versiones").to_pyarrow_table().num_rows == 24
+    assert otra.tabla("versiones").to_pyarrow_table(engine="datafusion").num_rows == 24
 
 
 def _carpeta(d: Path, **tablas) -> Path:
