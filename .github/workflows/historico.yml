@@ -5,8 +5,12 @@ on:
     inputs:
       desde: {description: "Primer mes (AAAA-MM)", default: "2022-01"}
       hasta: {description: "Último mes (AAAA-MM)", required: true}
+      aprovechar: {description: "Ejecución anterior (id) de la que reutilizar los meses ya extraídos", default: ""}
 permissions:
   contents: write
+  actions: read
+# Con bash explícito GitHub activa pipefail: sin él, `extraer | tee` daba por bueno un mes perdido.
+defaults: {run: {shell: bash}}
 env:
   ALMACEN: ${{ vars.ALMACEN || format('releases:{0}', github.repository) }}
   GH_TOKEN: ${{ github.token }}
@@ -16,19 +20,29 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       matriz: ${{ steps.m.outputs.matriz }}
+      faltan: ${{ steps.m.outputs.faltan }}
     steps:
       - uses: actions/checkout@v7
       - id: m
-        env: {DESDE: "${{ inputs.desde }}", HASTA: "${{ inputs.hasta }}"}
+        env: {DESDE: "${{ inputs.desde }}", HASTA: "${{ inputs.hasta }}", ANTERIOR: "${{ inputs.aprovechar }}"}
         run: |
+          : > hechos.txt
+          if [ -n "$ANTERIOR" ]; then
+            gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$ANTERIOR/artifacts?per_page=100" \
+              -q '.artifacts[] | select(.expired | not) | .name' > hechos.txt
+          fi
           PYTHONPATH=src python3 - <<'P' >> "$GITHUB_OUTPUT"
           import json, os
           from concurre.fuentes import FUENTES, meses
           ms = meses(os.environ["DESDE"], os.environ["HASTA"])
-          print("matriz=" + json.dumps({"include": [{"fuente": f, "mes": m} for m in ms for f in FUENTES]}))
+          hechos = set(open("hechos.txt").read().split())
+          faltan = [{"fuente": f, "mes": m} for m in ms for f in FUENTES if f"extraido-{f}-{m}" not in hechos]
+          print("matriz=" + json.dumps({"include": faltan}))
+          print(f"faltan={len(faltan)}")
           P
   extraer:
     needs: plan
+    if: needs.plan.outputs.faltan != '0'
     runs-on: ubuntu-latest
     timeout-minutes: 180
     strategy:
@@ -46,10 +60,12 @@ jobs:
         with:
           name: extraido-${{ matrix.fuente }}-${{ matrix.mes }}
           path: salida/
+          if-no-files-found: error
           retention-days: 7
           compression-level: 0
   consolidar:
-    needs: extraer
+    needs: [plan, extraer]
+    if: ${{ !cancelled() && needs.plan.result == 'success' && contains(fromJson('["success", "skipped"]'), needs.extraer.result) }}
     runs-on: ubuntu-latest
     timeout-minutes: 340
     concurrency: {group: almacen, cancel-in-progress: false}
@@ -62,8 +78,16 @@ jobs:
       - run: pip install -q -e ".[proceso,modelo,spark,hf]"
       - uses: actions/download-artifact@v8
         with: {pattern: "extraido-*", path: extraido, merge-multiple: true}
+      - uses: actions/download-artifact@v8
+        if: inputs.aprovechar != ''
+        with:
+          pattern: "extraido-*"
+          path: extraido
+          merge-multiple: true
+          run-id: ${{ inputs.aprovechar }}
+          github-token: ${{ github.token }}
       - run: df -h / | tail -1; du -sh extraido; ls extraido | wc -l
-      - run: python -m concurre consolidar extraido --comparar /tmp/duck
+      - run: python -m concurre consolidar extraido ${{ inputs.desde }} ${{ inputs.hasta }} --comparar /tmp/duck
       - run: rm -rf extraido /tmp/duck; du -sh lago lago/*
       - run: python -m concurre ted --desde 2024-01
       - run: python -m concurre transformar
@@ -77,6 +101,7 @@ jobs:
         with: {name: modelos, path: salida/, retention-days: 7}
   web:
     needs: consolidar
+    if: ${{ !cancelled() && needs.consolidar.result == 'success' }}
     uses: ./.github/workflows/web.yml
     permissions: {contents: read, pages: write, id-token: write}
     secrets: inherit
