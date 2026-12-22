@@ -1,7 +1,7 @@
 import pytest
 
 from concurre.carga import cargar_mes
-from concurre.historico import CLAVES, comparar, consolidar_duckdb, consolidar_spark, extraer
+from concurre.historico import CLAVES, comparar, comprobar_completo, consolidar_duckdb, consolidar_spark, extraer
 from concurre.tablas import ESQUEMAS, Lago
 from tests.test_carga import _partir, contenido
 
@@ -40,6 +40,12 @@ def test_spark_y_duckdb_dejan_las_mismas_tablas(tmp_path, extraido, zip_mes):
     # Y delta-rs puede seguir escribiendo sobre lo que ha dejado Spark.
     r = cargar_mes(Lago(tmp_path / "spark"), "perfiles", "2026-12", tmp_path, local=zip_mes(), forzar=True)
     assert r.nuevas == 0
+
+
+def test_no_consolida_si_falta_un_mes(extraido):
+    with pytest.raises(RuntimeError, match="agregadas 2026-11"):
+        comprobar_completo(extraido, ["2026-11", "2026-12"])
+    comprobar_completo(extraido, ["2026-12"])
 
 
 def test_toda_tabla_tiene_clave():

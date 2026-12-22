@@ -55,6 +55,8 @@ def main(argv: list[str] | None = None) -> None:
     x.add_argument("salida", type=Path)
     x = s.add_parser("consolidar", help="el histórico extraído, a tablas Delta con PySpark")
     x.add_argument("entrada", type=Path)
+    x.add_argument("desde", type=validar_mes)
+    x.add_argument("hasta", type=validar_mes)
     x.add_argument("--comparar", type=Path, help="consolida también con DuckDB en esta carpeta y compara")
     a = p.parse_args(argv)
 
@@ -123,7 +125,9 @@ def main(argv: list[str] | None = None) -> None:
     elif a.orden == "consolidar":
         from .historico import consolidar
 
-        texto = json.dumps(consolidar(a.entrada, lago.raiz, a.comparar), ensure_ascii=False, indent=1)
+        texto = json.dumps(
+            consolidar(a.entrada, lago.raiz, meses(a.desde, a.hasta), a.comparar), ensure_ascii=False, indent=1
+        )
         print(texto)
         salida = carpeta_salida()
         salida.mkdir(parents=True, exist_ok=True)

@@ -53,6 +53,19 @@ def extraer(fuente: str, mes: str, salida: Path, local: Path | None = None) -> d
     return carga
 
 
+def comprobar_completo(entrada: Path, meses: list[str]) -> None:
+    """Un mes que falta no da error en ninguna consulta: solo deja cifras equivocadas."""
+    faltan = [
+        f"{nombre} {fuente} {mes}"
+        for mes in meses
+        for fuente in FUENTES
+        for nombre in (*ESQUEMAS, "cargas")
+        if not (entrada / f"{nombre}__{fuente}_{mes}.parquet").exists()
+    ]
+    if faltan:
+        raise RuntimeError(f"faltan {len(faltan)} ficheros por extraer: {', '.join(faltan[:12])}")
+
+
 def _anotar_cargas(entrada: Path, lago: Path) -> None:
     t = pa.concat_tables([pq.read_table(f) for f in sorted(entrada.glob("cargas__*.parquet"))])
     write_deltalake(str(lago / "cargas"), t, mode="overwrite", writer_properties=_ZSTD)
@@ -82,6 +95,7 @@ def consolidar_duckdb(entrada: Path, lago: Path) -> dict[str, float]:
 
 def sesion_spark():
     from delta import configure_spark_with_delta_pip
+    from pyspark.errors import PySparkRuntimeError
     from pyspark.sql import SparkSession
 
     b = (
@@ -97,7 +111,14 @@ def sesion_spark():
         .config("spark.sql.shuffle.partitions", "32")
         .config("spark.ui.enabled", "false")
     )
-    return configure_spark_with_delta_pip(b).getOrCreate()
+    # Al arrancar baja Delta de Maven Central, que a veces falla.
+    for intento in range(1, 4):
+        try:
+            return configure_spark_with_delta_pip(b).getOrCreate()
+        except PySparkRuntimeError:
+            if intento == 3:
+                raise
+            time.sleep(30 * intento)
 
 
 def consolidar_spark(entrada: Path, lago: Path) -> dict[str, float]:
@@ -150,7 +171,8 @@ def comparar(a: Path, b: Path) -> dict[str, dict]:
     return out
 
 
-def consolidar(entrada: Path, lago: Path, alternativa: Path | None = None) -> dict:
+def consolidar(entrada: Path, lago: Path, meses: list[str], alternativa: Path | None = None) -> dict:
+    comprobar_completo(entrada, meses)
     t0 = time.monotonic()
     ts = consolidar_spark(entrada, lago)
     r = {"spark": ts, "segundos_spark": round(time.monotonic() - t0, 1)}
