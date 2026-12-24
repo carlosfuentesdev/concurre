@@ -28,6 +28,23 @@ for (const vista of VISTAS) {
   })
 }
 
+test('un enlace que no es web no se puede pulsar, y los scripts ajenos no se ejecutan', async ({ page }) => {
+  await page.route('**/datos/abiertos.json', async (r) => {
+    const cuerpo = await (await r.fetch()).text()
+    await r.fulfill({ contentType: 'application/json', body: cuerpo.replace(/"enlace":\s*"[^"]*"/g, '"enlace":"javascript:document.title=1"') })
+  })
+  await abrir(page, '')
+  await expect(page.locator('.concurso h2 a').first()).toBeAttached()
+  expect(await page.locator('.concurso h2 a[href]').count()).toBe(0)
+  const bloqueado = await page.evaluate(() => new Promise<string>((si) => {
+    document.addEventListener('securitypolicyviolation', (e) => si(e.effectiveDirective))
+    const s = document.createElement('script')
+    s.textContent = 'document.title = "inyectado"'
+    document.body.append(s)
+  }))
+  expect(bloqueado).toBe('script-src-elem')
+})
+
 test('la tabla del mercado se ordena con el teclado', async ({ page }) => {
   await abrir(page, 'mercado')
   await page.getByRole('button', { name: 'Lotes', exact: true }).focus()

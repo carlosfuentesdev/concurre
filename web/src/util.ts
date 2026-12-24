@@ -8,10 +8,13 @@ export function h(nombre: string, attrs: Attrs = {}, ...hijos: Hijo[]): HTMLElem
 export function s(nombre: string, attrs: Attrs = {}, ...hijos: Hijo[]): SVGElement {
   return montar(document.createElementNS('http://www.w3.org/2000/svg', nombre), attrs, hijos)
 }
+const enlaceWeb = (v: string) => /^(https?:\/\/|\.\/|#)/i.test(v)
 function montar<T extends Element>(e: T, attrs: Attrs, hijos: Hijo[]): T {
   for (const [k, v] of Object.entries(attrs)) {
     if (typeof v === 'function') e.addEventListener(k.replace(/^on/, ''), v)
     else if (v === true) e.setAttribute(k, '')
+    // Los enlaces a los concursos vienen de la fuente: uno que no sea web (javascript:…) no se pone.
+    else if (k === 'href' && !enlaceWeb(String(v))) continue
     else if (v !== null && v !== undefined && v !== false) e.setAttribute(k, String(v))
   }
   e.append(...hijos.filter((x): x is Node | string => x !== null && x !== undefined && x !== false))
